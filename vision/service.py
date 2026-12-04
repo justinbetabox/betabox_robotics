@@ -7,6 +7,9 @@ from typing import Self, TypedDict
 
 from typing_extensions import override
 
+from betabox_robotics.config.vision import (
+    VISION_MAX_RECORDING_BYTES,
+)
 from betabox_robotics.vision.detection import DetectionManager
 from betabox_robotics.vision.detectors.color import HSVRangeInput
 from betabox_robotics.vision.frame_source import (
@@ -67,6 +70,7 @@ class VisionServiceConfig:
     host: str = "0.0.0.0"
     port: int = 8080
     fps: int = 20
+    socket_path: Path | None = None
 
     def __post_init__(self) -> None:
         host = self.host.strip()
@@ -85,6 +89,18 @@ class VisionServiceConfig:
             "host",
             host,
         )
+
+        if self.socket_path is not None:
+            socket_path = Path(self.socket_path)
+
+            if not socket_path.is_absolute():
+                raise ValueError("Vision socket path must be absolute")
+
+            object.__setattr__(
+                self,
+                "socket_path",
+                socket_path,
+            )
 
 
 class VisionService(VisionServiceInterface):
@@ -125,10 +141,29 @@ class VisionService(VisionServiceInterface):
             self.metadata_bus,
         )
 
+        recording_directory = None
+
+        if self.config.socket_path is not None:
+            recording_directory = self.config.socket_path.parent / "recordings"
+
+            recording_directory.mkdir(
+                mode=0o700,
+                parents=False,
+                exist_ok=True,
+            )
+
+            recording_directory.chmod(0o700)
+
         self.recording = RecordingService(
+            directory=recording_directory,
             fps=self.config.fps,
             metadata_bus=self.metadata_bus,
             overlay=self.overlay,
+            max_file_bytes=(
+                VISION_MAX_RECORDING_BYTES
+                if self.config.socket_path is not None
+                else None
+            ),
         )
 
         self.streamer = WebRTCStreamer(
@@ -155,6 +190,7 @@ class VisionService(VisionServiceInterface):
             self,
             host=self.config.host,
             port=self.config.port,
+            socket_path=self.config.socket_path,
         )
 
         self._running = False
@@ -330,6 +366,14 @@ class VisionService(VisionServiceInterface):
     @override
     def stop_recording_data(self) -> RecordingData:
         return self.recording.stop_data()
+
+    @override
+    def discard_recording(self) -> None:
+        self.recording.discard()
+
+    @override
+    def recording_active(self) -> bool:
+        return self.recording.is_recording()
 
     @override
     def enable_color_detection(

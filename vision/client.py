@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import http.client
 import json
 import math
+import socket
 from collections.abc import Sequence
 from dataclasses import dataclass
 from email.message import Message
+from functools import partial
 from pathlib import Path
 from time import strftime
 from typing import (
@@ -207,6 +210,69 @@ class ClientVisionStatistics:
     server: ClientVisionServerStatistics
 
 
+class _UnixHTTPConnection(http.client.HTTPConnection):
+    """HTTP connection transported over a Unix domain socket."""
+
+    def __init__(
+        self,
+        host: str,
+        *,
+        socket_path: Path,
+        timeout: float,
+    ) -> None:
+        super().__init__(host, timeout=timeout)
+        self.socket_path = socket_path
+
+    def connect(self) -> None:
+        connection = socket.socket(
+            socket.AF_UNIX,
+            socket.SOCK_STREAM,
+        )
+
+        try:
+            connection.settimeout(self.timeout)
+            connection.connect(str(self.socket_path))
+        except BaseException:
+            connection.close()
+            raise
+
+        self.sock = connection
+
+
+class _UnixHTTPHandler(request.HTTPHandler):
+    """urllib handler for HTTP over Unix domain sockets."""
+
+    def __init__(self, socket_path: Path) -> None:
+        super().__init__()
+        self.socket_path = socket_path
+
+    def http_open(
+        self,
+        req: request.Request,
+    ):
+        connection_factory = partial(
+            _UnixHTTPConnection,
+            socket_path=self.socket_path,
+        )
+
+        return self.do_open(connection_factory, req)
+
+
+class _NoRedirectHandler(request.HTTPRedirectHandler):
+    """Prevent Unix socket requests from being redirected elsewhere."""
+
+    def redirect_request(
+        self,
+        req,
+        fp,
+        code,
+        msg,
+        headers,
+        newurl,
+    ):
+        return None
+
+
 class VisionClient:
     """
     Client for the managed Betabox Vision service.
@@ -223,10 +289,47 @@ class VisionClient:
         base_url: str = "http://127.0.0.1:8080",
         *,
         timeout: float = 10.0,
+        socket_path: str | Path | None = None,
     ) -> None:
         self.base_url = _validate_base_url(base_url)
         self.timeout = _validate_timeout(timeout)
         self._recording_filename = None
+
+        self.socket_path = Path(socket_path) if socket_path is not None else None
+
+        self._unix_opener = None
+
+        if self.socket_path is not None:
+            if not self.socket_path.is_absolute():
+                raise ValueError("Vision socket path must be absolute")
+
+            if parse.urlparse(self.base_url).scheme != "http":
+                raise ValueError("Unix socket transport requires HTTP")
+
+            self._unix_opener = request.build_opener(
+                request.ProxyHandler({}),
+                _UnixHTTPHandler(self.socket_path),
+                _NoRedirectHandler(),
+            )
+
+    def _open(
+        self,
+        req: request.Request,
+    ) -> _HTTPResponse:
+        """Open a request using the configured transport."""
+
+        if self._unix_opener is not None:
+            response = self._unix_opener.open(
+                req,
+                timeout=self.timeout,
+            )
+        else:
+            response = request.urlopen(
+                req,
+                timeout=self.timeout,
+            )
+
+        return cast(_HTTPResponse, response)
 
     @staticmethod
     def _snapshot_format(
@@ -267,16 +370,7 @@ class VisionClient:
         )
 
         try:
-            response = cast(
-                _HTTPResponse,
-                cast(
-                    object,
-                    request.urlopen(
-                        req,
-                        timeout=self.timeout,
-                    ),
-                ),
-            )
+            response = self._open(req)
 
             with response:
                 response_body = response.read()
@@ -317,7 +411,11 @@ class VisionClient:
                 )
             ) from exc
 
-        except error.URLError as exc:
+        except (
+            error.URLError,
+            OSError,
+            http.client.HTTPException,
+        ) as exc:
             raise VisionClientError(
                 "Betabox Vision service is not available. Run: sudo systemctl start betabox-video.service"
             ) from exc
@@ -395,6 +493,7 @@ class VisionClient:
         return cls(
             base_url=config.service_url,
             timeout=config.request_timeout,
+            socket_path=config.socket_path,
         )
 
     def statistics(self) -> ClientVisionStatistics:
@@ -660,16 +759,7 @@ class VisionClient:
         )
 
         try:
-            response = cast(
-                _HTTPResponse,
-                cast(
-                    object,
-                    request.urlopen(
-                        req,
-                        timeout=self.timeout,
-                    ),
-                ),
-            )
+            response = self._open(req)
 
             with response:
                 response_body = response.read().decode("utf-8")
@@ -705,7 +795,11 @@ class VisionClient:
 
             raise VisionClientError(str(message)) from exc
 
-        except error.URLError as exc:
+        except (
+            error.URLError,
+            OSError,
+            http.client.HTTPException,
+        ) as exc:
             raise VisionClientError(
                 "Betabox Vision service is not available. "
                 + "Run: sudo systemctl start betabox-video.service"

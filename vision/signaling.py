@@ -1,13 +1,28 @@
 from __future__ import annotations
 
+import asyncio
+import grp
+import logging
+import os
+import pwd
+import socket
+import struct
 from collections.abc import Mapping
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
+from time import monotonic
 from typing import TypeAlias, cast
+from uuid import uuid4
 
 from aiohttp import web
 from aiohttp.typedefs import Handler
 
+from betabox_robotics.config.vision import (
+    VISION_MAX_RECORDING_SECONDS,
+    VISION_SOCKET_GROUP,
+    VISION_SOCKET_MODE,
+)
+from betabox_robotics.services.accounts import STUDENT_USERNAMES
 from betabox_robotics.vision.detection import DetectionError
 from betabox_robotics.vision.detectors.color import HSVRangeInput
 from betabox_robotics.vision.frame_source import FrameSourceError
@@ -22,6 +37,10 @@ from betabox_robotics.vision.snapshot import (
 )
 from betabox_robotics.vision.stream import StreamError
 from betabox_robotics.vision.webrtc import WebRTCStreamer
+
+logger = logging.getLogger(__name__)
+
+RECORDING_WATCHDOG_INTERVAL = 0.5
 
 JSONScalar: TypeAlias = str | int | float | bool | None
 JSONValue: TypeAlias = JSONScalar | list["JSONValue"] | dict[str, "JSONValue"]
@@ -52,6 +71,31 @@ _FALSE_VALUES = frozenset(
         "false",
         "no",
         "off",
+    }
+)
+
+VISION_ALLOWED_ACCOUNTS = STUDENT_USERNAMES | frozenset({"system", "guest", "admin"})
+
+VISION_TCP_ROUTES = frozenset(
+    {
+        ("GET", "/stats"),
+        ("POST", "/offer"),
+    }
+)
+
+VISION_UNIX_ROUTES = frozenset(
+    {
+        ("GET", "/stats"),
+        ("POST", "/snapshot"),
+        ("POST", "/recording/start"),
+        ("POST", "/recording/stop"),
+        ("GET", "/metadata"),
+        ("GET", "/detection"),
+        ("POST", "/detection/enable"),
+        ("POST", "/detection/disable"),
+        ("POST", "/detection/color/enable"),
+        ("POST", "/stream/overlay/enable"),
+        ("POST", "/stream/overlay/disable"),
     }
 )
 
@@ -209,6 +253,80 @@ async def error_middleware(
             str(exc),
             status=400,
         )
+
+
+@web.middleware
+async def authorization_middleware(
+    request: web.Request,
+    handler: Handler,
+) -> web.StreamResponse:
+    """Authorize Vision requests by transport and Linux identity."""
+
+    transport = request.transport
+
+    if transport is None:
+        return fail("Client transport unavailable", status=403)
+
+    connection = transport.get_extra_info("socket")
+
+    if connection is None:
+        return fail("Client socket unavailable", status=403)
+
+    route = (request.method, request.path)
+
+    if connection.family == socket.AF_UNIX:
+        try:
+            credentials = connection.getsockopt(
+                socket.SOL_SOCKET,
+                socket.SO_PEERCRED,
+                struct.calcsize("iII"),
+            )
+
+            _, uid, _ = struct.unpack("iII", credentials)
+            username = pwd.getpwuid(uid).pw_name
+
+        except (OSError, struct.error, KeyError):
+            return fail(
+                "Unable to authenticate Vision client",
+                status=403,
+            )
+
+        if username not in VISION_ALLOWED_ACCOUNTS:
+            return fail(
+                "Vision client account is not authorized",
+                status=403,
+            )
+
+        if route not in VISION_UNIX_ROUTES:
+            return fail(
+                "Vision command is not authorized",
+                status=403,
+            )
+        request["vision_peer_uid"] = uid
+
+    elif connection.family in (
+        socket.AF_INET,
+        socket.AF_INET6,
+    ):
+        if request.remote not in ("127.0.0.1", "::1"):
+            return fail(
+                "Remote Vision access is not authorized",
+                status=403,
+            )
+
+        if route not in VISION_TCP_ROUTES:
+            return fail(
+                "Vision command requires Unix socket access",
+                status=403,
+            )
+
+    else:
+        return fail(
+            "Unsupported Vision transport",
+            status=403,
+        )
+
+    return await handler(request)
 
 
 def to_json(
@@ -493,6 +611,7 @@ class WebRTCSignalingServer:
         *,
         host: str = "0.0.0.0",
         port: int = 8080,
+        socket_path: Path | None = None,
     ) -> None:
         if not hasattr(
             vision,
@@ -504,12 +623,23 @@ class WebRTCSignalingServer:
         self.streamer = vision.streamer
         self.host = _validate_host(host)
         self.port = _validate_port(port)
+        self.socket_path = socket_path
+        self._recording_owner_uid: int | None = None
+        self._recording_deadline: float | None = None
+        self._recording_lock = asyncio.Lock()
+        self._recording_watchdog_stop = asyncio.Event()
+        self._recording_watchdog_task: asyncio.Task[None] | None = None
         self.app = web.Application(
             middlewares=[
                 error_middleware,
+                authorization_middleware,
             ]
         )
         self.app.on_shutdown.append(self.on_shutdown)
+
+        self.app.on_startup.append(self.start_recording_watchdog)
+
+        self.app.on_cleanup.append(self.stop_recording_watchdog)
 
         _ = self.app.router.add_get(
             "/",
@@ -632,47 +762,179 @@ class WebRTCSignalingServer:
             },
         )
 
+    async def start_recording_watchdog(
+        self,
+        _app: web.Application,
+    ) -> None:
+        self._recording_watchdog_stop.clear()
+
+        self._recording_watchdog_task = asyncio.create_task(
+            self._recording_watchdog(),
+            name="vision-recording-watchdog",
+        )
+
+    async def stop_recording_watchdog(
+        self,
+        _app: web.Application,
+    ) -> None:
+        self._recording_watchdog_stop.set()
+
+        if self._recording_watchdog_task is not None:
+            await self._recording_watchdog_task
+            self._recording_watchdog_task = None
+
+        async with self._recording_lock:
+            if self._recording_owner_uid is not None:
+                await self._discard_owned_recording("Vision service shutdown")
+
+    async def _discard_owned_recording(
+        self,
+        reason: str,
+    ) -> bool:
+        """Discard an owned recording while holding the recording lock."""
+
+        try:
+            await asyncio.to_thread(self.vision.discard_recording)
+
+        except Exception:
+            logger.exception(
+                "Recording cleanup failed: %s",
+                reason,
+            )
+            return False
+
+        self._recording_owner_uid = None
+        self._recording_deadline = None
+
+        logger.info(
+            "Recording discarded: %s",
+            reason,
+        )
+
+        return True
+
+    async def _recording_watchdog(self) -> None:
+        while not self._recording_watchdog_stop.is_set():
+            try:
+                await asyncio.wait_for(
+                    self._recording_watchdog_stop.wait(),
+                    timeout=RECORDING_WATCHDOG_INTERVAL,
+                )
+                break
+
+            except TimeoutError:
+                pass
+
+            async with self._recording_lock:
+                if self._recording_owner_uid is None:
+                    continue
+
+                deadline = self._recording_deadline
+
+                if deadline is not None and monotonic() >= deadline:
+                    await self._discard_owned_recording(
+                        "Recording duration limit exceeded"
+                    )
+
+                elif not self.vision.recording_active():
+                    await self._discard_owned_recording(
+                        "Recording stopped unexpectedly"
+                    )
+
     async def recording_start(
         self,
         request: web.Request,
     ) -> web.Response:
-        overlay = query_bool(
-            request,
-            "overlay",
-        )
-        source = request.query.get("source")
-        filename = request.query.get("filename")
+        uid = request["vision_peer_uid"]
 
-        path = self.vision.start_recording(
-            filename=filename,
-            overlay=overlay,
-            source=source,
-        )
+        async with self._recording_lock:
+            if self._recording_owner_uid is not None:
+                return fail(
+                    "A recording is already active",
+                    status=409,
+                )
 
-        return ok(
-            {
-                "recording": True,
-                "path": path,
-            }
-        )
+            overlay = query_bool(
+                request,
+                "overlay",
+            )
+
+            source = request.query.get("source")
+            filename = f"recording-{uuid4().hex}.mp4"
+
+            path = self.vision.start_recording(
+                filename=filename,
+                overlay=overlay,
+                source=source,
+            )
+
+            self._recording_owner_uid = uid
+
+            self._recording_deadline = monotonic() + VISION_MAX_RECORDING_SECONDS
+
+            return ok(
+                {
+                    "recording": True,
+                    "path": path,
+                }
+            )
 
     async def recording_stop(
         self,
-        _request: web.Request,
+        request: web.Request,
     ) -> web.Response:
-        recording = self.vision.stop_recording_data()
+        uid = request["vision_peer_uid"]
 
-        return web.Response(
-            body=recording.data,
-            content_type="video/mp4",
-            headers={
-                "X-Betabox-Format": recording.format,
-                "X-Betabox-Start-Timestamp": str(recording.start_timestamp),
-                "X-Betabox-End-Timestamp": str(recording.end_timestamp),
-                "X-Betabox-Frame-Count": str(recording.frame_count),
-                "X-Betabox-FPS": str(recording.fps),
-            },
-        )
+        async with self._recording_lock:
+            if self._recording_owner_uid is None:
+                return fail(
+                    "No active recording",
+                    status=409,
+                )
+
+            if self._recording_owner_uid != uid:
+                return fail(
+                    "Recording belongs to another account",
+                    status=403,
+                )
+
+            deadline = self._recording_deadline
+
+            if deadline is not None and monotonic() >= deadline:
+                await self._discard_owned_recording("Recording duration limit exceeded")
+
+                return fail(
+                    "Recording has expired",
+                    status=409,
+                )
+
+            try:
+                recording = await asyncio.to_thread(self.vision.stop_recording_data)
+
+            except (RecordingError, OSError):
+                self._recording_deadline = monotonic()
+
+                await self._discard_owned_recording("Recording finalization failed")
+
+                return fail(
+                    "Recording could not be completed",
+                    status=400,
+                )
+
+            self._recording_owner_uid = None
+            self._recording_deadline = None
+
+            return web.Response(
+                body=recording.data,
+                content_type="video/mp4",
+                headers={
+                    "X-Betabox-Format": recording.format,
+                    "X-Betabox-Start-Timestamp": str(recording.start_timestamp),
+                    "X-Betabox-End-Timestamp": str(recording.end_timestamp),
+                    "X-Betabox-Frame-Count": str(recording.frame_count),
+                    "X-Betabox-FPS": str(recording.fps),
+                },
+            )
 
     async def metadata(
         self,
@@ -789,9 +1051,49 @@ class WebRTCSignalingServer:
         await self.streamer.close_peers()
 
     def run(self, *, handle_signals: bool = True) -> None:
-        web.run_app(
-            self.app,
-            host=self.host,
-            port=self.port,
-            handle_signals=handle_signals,
-        )
+        """Serve Vision over TCP and optionally a Unix socket."""
+
+        if self.socket_path is None:
+            web.run_app(
+                self.app,
+                host=self.host,
+                port=self.port,
+                handle_signals=handle_signals,
+            )
+            return
+
+        socket_path = self.socket_path
+        socket_created = False
+
+        with socket.socket(
+            socket.AF_UNIX,
+            socket.SOCK_STREAM,
+        ) as unix_socket:
+            try:
+                unix_socket.bind(str(socket_path))
+                socket_created = True
+
+                group = grp.getgrnam(VISION_SOCKET_GROUP)
+
+                os.chown(
+                    socket_path,
+                    -1,
+                    group.gr_gid,
+                )
+
+                os.chmod(
+                    socket_path,
+                    VISION_SOCKET_MODE,
+                )
+
+                web.run_app(
+                    self.app,
+                    host=self.host,
+                    port=self.port,
+                    sock=unix_socket,
+                    handle_signals=handle_signals,
+                )
+
+            finally:
+                if socket_created:
+                    socket_path.unlink(missing_ok=True)

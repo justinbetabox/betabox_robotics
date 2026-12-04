@@ -4,6 +4,7 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from betabox_robotics.config.vision import VISION_SOCKET_PATH
 from betabox_robotics.hardware import (
     AnalogChannel,
     DigitalPin,
@@ -357,6 +358,7 @@ class SensorsConfig:
 class VisionConfig:
     service_url: str = "http://127.0.0.1:8080"
     request_timeout: float = 10.0
+    socket_path: Path | None = VISION_SOCKET_PATH
 
     def __post_init__(self) -> None:
         service_url = _validate_string(
@@ -378,6 +380,17 @@ class VisionConfig:
             "request_timeout",
             request_timeout,
         )
+        if self.socket_path is not None:
+            socket_path = Path(self.socket_path)
+
+            if not socket_path.is_absolute():
+                raise ValueError("Vision socket path must be absolute")
+
+            object.__setattr__(
+                self,
+                "socket_path",
+                socket_path,
+            )
 
 
 @dataclass(frozen=True, slots=True)

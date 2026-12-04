@@ -1,0 +1,8 @@
+from pathlib import Path
+
+VISION_SOCKET_PATH = Path("/run/betabox-vision/vision.sock")
+VISION_SOCKET_GROUP = "betabox"
+VISION_SOCKET_MODE = 0o660
+
+VISION_MAX_RECORDING_BYTES = 12 * 1024 * 1024
+VISION_MAX_RECORDING_SECONDS = 60.0

@@ -5,6 +5,8 @@ import logging
 import time
 from typing import cast
 
+from betabox_robotics.config.vision import VISION_SOCKET_PATH
+
 logger = logging.getLogger(__name__)
 
 from betabox_robotics.config import (
@@ -107,6 +109,7 @@ def run_video_service(
         host=selected_host,
         port=selected_port,
         fps=selected_fps,
+        socket_path=VISION_SOCKET_PATH,
     )
 
     service = VisionService(vision_config)

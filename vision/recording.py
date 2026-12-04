@@ -157,6 +157,7 @@ class RecordingService(FrameConsumer):
         filename_prefix: str = "recording",
         metadata_bus: MetadataBus | None = None,
         overlay: OverlayRenderer | None = None,
+        max_file_bytes: int | None = None,
     ) -> None:
         self.directory = (
             Path("/tmp/betabox-video")
@@ -165,6 +166,15 @@ class RecordingService(FrameConsumer):
         )
         self.fps = _validate_fps(fps)
         self.filename_prefix = _validate_filename_prefix(filename_prefix)
+        if max_file_bytes is not None:
+            if (
+                isinstance(max_file_bytes, bool)
+                or not isinstance(max_file_bytes, int)
+                or max_file_bytes <= 0
+            ):
+                raise ValueError("max_file_bytes must be a positive integer")
+
+        self.max_file_bytes = max_file_bytes
         self.metadata_bus = metadata_bus
         self.overlay = overlay if overlay is not None else OverlayRenderer()
         self.overlay_enabled = False
@@ -196,6 +206,8 @@ class RecordingService(FrameConsumer):
             if shutil.which("ffmpeg") is None:
                 raise RecordingError("ffmpeg is not installed")
 
+            if self.max_file_bytes is not None and shutil.which("prlimit") is None:
+                raise RecordingError("prlimit is required for bounded recordings")
             try:
                 self.directory.mkdir(
                     parents=True,
@@ -366,7 +378,14 @@ class RecordingService(FrameConsumer):
         recording = self.stop()
 
         try:
-            data = recording.path.read_bytes()
+            if self.max_file_bytes is None:
+                data = recording.path.read_bytes()
+            else:
+                with recording.path.open("rb") as file:
+                    data = file.read(self.max_file_bytes + 1)
+
+                if len(data) > self.max_file_bytes:
+                    raise RecordingError("Recording exceeds the maximum file size")
         finally:
             try:
                 recording.path.unlink()
@@ -381,6 +400,28 @@ class RecordingService(FrameConsumer):
             frame_count=recording.frame_count,
             fps=recording.fps,
         )
+
+    def discard(self) -> None:
+        """Stop a recording and remove its temporary file."""
+
+        try:
+            self.stop()
+        except RecordingError:
+            # Failed or empty recordings may still require cleanup.
+            pass
+
+        with self._frame_condition:
+            if self._recording or self._worker is not None or self._process is not None:
+                raise RecordingError("Recording resources have not been released")
+
+            path = self._path
+
+            if path is not None:
+                path.unlink(missing_ok=True)
+
+            self._path = None
+            self._pending_frame = None
+            self._last_error = None
 
     def is_recording(self) -> bool:
         with self._frame_condition:
@@ -569,6 +610,16 @@ class RecordingService(FrameConsumer):
             str(self._path),
         ]
 
+        if self.max_file_bytes is not None:
+            limit = self.max_file_bytes
+
+            command = [
+                "prlimit",
+                f"--fsize={limit}:{limit}",
+                "--",
+                *command,
+            ]
+
         try:
             process = subprocess.Popen(
                 command,
@@ -598,14 +649,14 @@ class RecordingService(FrameConsumer):
         if process is None:
             return
 
+        if process.poll() is None:
+            process.kill()
+
         try:
             if process.stdin is not None:
                 process.stdin.close()
         except OSError:
             pass
-
-        if process.poll() is None:
-            process.kill()
 
         try:
             _ = process.wait(timeout=5.0)

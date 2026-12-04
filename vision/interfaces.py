@@ -110,6 +110,10 @@ class VisionServiceInterface(Protocol):
         self,
     ) -> RecordingDataInterface: ...
 
+    def discard_recording(self) -> None: ...
+
+    def recording_active(self) -> bool: ...
+
     def latest_metadata(
         self,
         source: str | None = None,

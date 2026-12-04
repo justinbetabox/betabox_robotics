@@ -1,48 +1,25 @@
-<div
-    class="identity-badge"
-    aria-label="Current Launchpad user"
->
+<div class="identity-badge" aria-label="Current Launchpad user">
     <div class="identity-badge__details">
         <strong class="identity-badge__name">
             {{ identity.display_name }}
         </strong>
 
         <span class="identity-badge__workspace">
-            {% if is_guest %}
-                Temporary Workspace
-            {% else %}
-                Persistent Workspace
-            {% endif %}
+            {% if is_guest %} Temporary Workspace {% else %} Persistent
+            Workspace {% endif %}
         </span>
     </div>
 
-    {% if is_guest %}
+    <form
+        class="identity-badge__form"
+        method="post"
+        action="{{ url('logout-submit') }}"
+    >
         <button
             class="button button-secondary identity-badge__action"
-            type="button"
-            data-login-open
+            type="submit"
         >
-            Login
+            {{ "Exit Guest" if is_guest else "Log Out" }}
         </button>
-    {% else %}
-        <form
-            class="identity-badge__form"
-            method="post"
-            action="/logout"
-        >
-            <input
-                type="hidden"
-                name="return_to"
-                value="/"
-                data-return-to
-            >
-
-            <button
-                class="button button-secondary identity-badge__action"
-                type="submit"
-            >
-                Log Out
-            </button>
-        </form>
-    {% endif %}
+    </form>
 </div>

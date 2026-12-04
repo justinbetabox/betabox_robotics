@@ -7,6 +7,7 @@ from typing import Protocol, cast
 import pamela  # pyright: ignore[reportMissingTypeStubs]
 
 from betabox_robotics.services.accounts import (
+    STUDENT_USERNAMES,
     account_by_username,
 )
 
@@ -118,6 +119,9 @@ def authenticate(
         TypeError,
         ValueError,
     ):
+        return False
+
+    if username_value not in STUDENT_USERNAMES:
         return False
 
     try:

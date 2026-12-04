@@ -115,7 +115,7 @@ def setup_home_routes(
     app: web.Application,
 ) -> None:
     _ = app.router.add_get(
-        "/",
+        "/launchpad",
         home,
         name="home-page",
     )

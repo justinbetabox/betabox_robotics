@@ -92,16 +92,62 @@ LAUNCHPAD_CONTEXT_PROVIDER_KEY = web.AppKey(
     LaunchpadContextProvider,
 )
 
+PUBLIC_ROUTES: frozenset[str] = frozenset(
+    (
+        "welcome-page",
+        "login-submit",
+        "guest-submit",
+        "logout-submit",
+        "health-api",
+        "clock-check-api",
+        "static",
+    )
+)
+
 
 @web.middleware
 async def launchpad_context_middleware(
     request: web.Request,
     handler: RequestHandler,
 ) -> web.StreamResponse:
-    """Attach the current Launchpad context to the request."""
+    """Require an established session for platform access."""
+
+    route_name = request.match_info.route.name
+
+    if route_name in PUBLIC_ROUTES:
+        return await handler(request)
+
+    session_manager = request.app[SESSION_MANAGER_KEY]
+
+    session = session_manager.resolve(request)
+
+    if not session.established:
+        if (
+            request.path.startswith("/api/")
+            or request.path.startswith("/ws/")
+            or request.method not in ("GET", "HEAD")
+        ):
+            return web.json_response(
+                {
+                    "error": "session_required",
+                    "message": ("Please enter Betabox before accessing this resource."),
+                },
+                status=401,
+                headers={"Cache-Control": "no-store"},
+            )
+
+        raise web.HTTPSeeOther(
+            location=request.app.router["welcome-page"].url_for(),
+            headers={"Cache-Control": "no-store"},
+        )
 
     provider = request.app[LAUNCHPAD_CONTEXT_PROVIDER_KEY]
 
     request[LAUNCHPAD_CONTEXT_KEY] = provider.context(request)
 
-    return await handler(request)
+    response = await handler(request)
+
+    if not response.prepared:
+        response.headers["Cache-Control"] = "no-store"
+
+    return response

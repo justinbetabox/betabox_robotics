@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Welcome to Betabox</title>
+
+        <link
+            rel="stylesheet"
+            href="{{ url('static', filename='css/tokens.css') }}"
+        />
+
+        <link
+            rel="stylesheet"
+            href="{{ url('static', filename='css/components.css') }}"
+        />
+
+        <link
+            rel="stylesheet"
+            href="{{ url('static', filename='css/welcome.css') }}"
+        />
+
+        <script src="{{ url('static', filename='js/clock.js') }}"></script>
+    </head>
+
+    <body class="welcome-page">
+        <main id="main-content" class="welcome-layout">
+            <header class="welcome-brand">
+                <p class="eyebrow">Betabox Robotics</p>
+
+                <h1>Welcome to Betabox</h1>
+
+                <p class="welcome-tagline">Learn. Build. Explore.</p>
+            </header>
+
+            <section class="welcome-card" aria-labelledby="login-title">
+                <div class="welcome-card-heading">
+                    <h2 id="login-title">Student Login</h2>
+
+                    <p>
+                        Sign in to save your code, files, preferences, and
+                        learning progress.
+                    </p>
+                </div>
+
+                {% if login_failed %}
+
+                <div class="welcome-error" role="alert">
+                    The username or password was incorrect.
+                </div>
+
+                {% endif %}
+
+                <form
+                    class="welcome-form"
+                    method="post"
+                    action="{{ url('login-submit') }}"
+                >
+                    <label class="welcome-field">
+                        <span>Username</span>
+
+                        <input
+                            type="text"
+                            name="username"
+                            autocomplete="username"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="64"
+                            placeholder="Enter your username"
+                            required
+                            autofocus
+                        />
+                    </label>
+
+                    <label class="welcome-field">
+                        <span>Password</span>
+
+                        <input
+                            type="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        />
+                    </label>
+
+                    <button
+                        class="welcome-button welcome-button-primary"
+                        type="submit"
+                    >
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="welcome-divider" aria-hidden="true">
+                    <span></span>
+                    <small>OR</small>
+                    <span></span>
+                </div>
+
+                <form
+                    class="welcome-guest-form"
+                    method="post"
+                    action="{{ url('guest-submit') }}"
+                >
+                    <button
+                        class="welcome-button welcome-button-secondary"
+                        type="submit"
+                    >
+                        Continue as Guest
+                    </button>
+
+                    <p class="welcome-guest-description">
+                        Explore Betabox without signing in. Guest work is
+                        temporary and shared until the robot restarts.
+                    </p>
+                </form>
+            </section>
+
+            <footer class="welcome-footer">
+                <span class="welcome-local-indicator"></span>
+
+                Local connection · No internet required
+            </footer>
+        </main>
+    </body>
+</html>

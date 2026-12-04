@@ -7,10 +7,7 @@ from uuid import uuid4
 def _validate_username(
     value: object,
 ) -> str:
-    if not isinstance(
-        value,
-        str,
-    ):
+    if not isinstance(value, str):
         raise TypeError("username must be a string")
 
     result = value.strip()
@@ -27,10 +24,7 @@ def _validate_session_id(
     if value is None:
         return None
 
-    if not isinstance(
-        value,
-        str,
-    ):
+    if not isinstance(value, str):
         raise TypeError("id must be a string or None")
 
     result = value.strip()
@@ -51,14 +45,13 @@ class Session:
     id: str | None
     username: str
 
-    def __post_init__(
-        self,
-    ) -> None:
+    def __post_init__(self) -> None:
         object.__setattr__(
             self,
             "id",
             _validate_session_id(self.id),
         )
+
         object.__setattr__(
             self,
             "username",
@@ -66,19 +59,48 @@ class Session:
         )
 
     @property
-    def guest_session(
-        self,
-    ) -> bool:
-        return self.id is None and self.username == "guest"
+    def is_anonymous(self) -> bool:
+        """Whether the visitor has no established session."""
+
+        return self.id is None
+
+    @property
+    def established(self) -> bool:
+        """Whether the visitor has an established session."""
+
+        return self.id is not None
+
+    @property
+    def guest_session(self) -> bool:
+        """Whether this is an established Guest session."""
+
+        return self.established and self.username == "guest"
+
+    @property
+    def student_session(self) -> bool:
+        """Whether this is an established student session."""
+
+        return self.established and self.username != "guest"
 
     @classmethod
-    def guest(
-        cls,
-    ) -> Session:
-        """Return the anonymous guest session."""
+    def anonymous(cls) -> Session:
+        """Return an anonymous visitor.
+
+        The guest username temporarily preserves compatibility
+        with the existing Launchpad context provider.
+        """
 
         return cls(
             id=None,
+            username="guest",
+        )
+
+    @classmethod
+    def guest(cls) -> Session:
+        """Create an explicit Guest session."""
+
+        return cls(
+            id=uuid4().hex,
             username="guest",
         )
 
@@ -87,12 +109,12 @@ class Session:
         cls,
         username: str,
     ) -> Session:
-        """Create a stored session for a managed account."""
+        """Create a stored student session."""
 
         username_value = _validate_username(username)
 
         if username_value == "guest":
-            raise ValueError("guest sessions must use Session.guest()")
+            raise ValueError("Guest sessions must use Session.guest()")
 
         return cls(
             id=uuid4().hex,

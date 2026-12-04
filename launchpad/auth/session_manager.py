@@ -3,6 +3,7 @@ from __future__ import annotations
 from aiohttp import web
 
 from betabox_robotics.services.accounts import (
+    STUDENT_USERNAMES,
     account_by_username,
 )
 
@@ -14,10 +15,7 @@ SESSION_COOKIE_NAME = "betabox_session"
 def _validate_request(
     value: object,
 ) -> web.Request:
-    if not isinstance(
-        value,
-        web.Request,
-    ):
+    if not isinstance(value, web.Request):
         raise TypeError("request must be a web.Request")
 
     return value
@@ -26,10 +24,7 @@ def _validate_request(
 def _validate_session_id(
     value: object,
 ) -> str:
-    if not isinstance(
-        value,
-        str,
-    ):
+    if not isinstance(value, str):
         raise TypeError("session_id must be a string")
 
     result = value.strip()
@@ -43,10 +38,7 @@ def _validate_session_id(
 def _validate_username(
     value: object,
 ) -> str:
-    if not isinstance(
-        value,
-        str,
-    ):
+    if not isinstance(value, str):
         raise TypeError("username must be a string")
 
     result = value.strip()
@@ -60,19 +52,14 @@ def _validate_username(
 class SessionManager:
     """Resolve and manage Launchpad browser sessions."""
 
-    def __init__(
-        self,
-    ) -> None:
-        self._sessions: dict[
-            str,
-            Session,
-        ] = {}
+    def __init__(self) -> None:
+        self._sessions: dict[str, Session] = {}
 
     def resolve(
         self,
         request: web.Request,
     ) -> Session:
-        """Resolve the current session or return the guest session."""
+        """Resolve a stored session or an anonymous visitor."""
 
         request_value = _validate_request(request)
 
@@ -84,31 +71,45 @@ class SessionManager:
             if session is not None:
                 return session
 
-        return Session.guest()
+        return Session.anonymous()
+
+    def _store(
+        self,
+        session: Session,
+    ) -> Session:
+        """Store an established session."""
+
+        session_id = session.id
+
+        if session_id is None:
+            raise ValueError("Cannot store an anonymous session")
+
+        self._sessions[session_id] = session
+
+        return session
 
     def create(
         self,
         username: str,
     ) -> Session:
-        """Create and store a session for a managed account."""
+        """Create a session for a managed student account."""
 
         username_value = _validate_username(username)
+
+        if username_value not in STUDENT_USERNAMES:
+            raise ValueError("Unsupported student account")
 
         account = account_by_username(username_value)
 
         if not account.persistent:
-            raise ValueError("Stored sessions require a persistent account")
+            raise ValueError("Student accounts must be persistent")
 
-        session = Session.for_username(account.username)
+        return self._store(Session.for_username(account.username))
 
-        session_id = session.id
+    def create_guest(self) -> Session:
+        """Create an explicit Guest session."""
 
-        if session_id is None:
-            raise RuntimeError("stored session did not receive an ID")
-
-        self._sessions[session_id] = session
-
-        return session
+        return self._store(Session.guest())
 
     def remove(
         self,
@@ -118,7 +119,7 @@ class SessionManager:
 
         session_id_value = _validate_session_id(session_id)
 
-        _ = self._sessions.pop(
+        self._sessions.pop(
             session_id_value,
             None,
         )
@@ -127,7 +128,7 @@ class SessionManager:
         self,
         request: web.Request,
     ) -> None:
-        """Remove the session referenced by the request cookie."""
+        """Remove the session referenced by a request."""
 
         request_value = _validate_request(request)
 
@@ -136,16 +137,12 @@ class SessionManager:
         if session_id:
             self.remove(session_id)
 
-    def clear(
-        self,
-    ) -> None:
+    def clear(self) -> None:
         """Remove every stored session."""
 
         self._sessions.clear()
 
-    def __len__(
-        self,
-    ) -> int:
+    def __len__(self) -> int:
         return len(self._sessions)
 
 

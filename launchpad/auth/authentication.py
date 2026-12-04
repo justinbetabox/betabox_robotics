@@ -9,6 +9,7 @@ from typing import cast
 from aiohttp import web
 
 from betabox_robotics.services.accounts import (
+    STUDENT_USERNAMES,
     account_by_username,
 )
 
@@ -98,6 +99,9 @@ class AuthenticationService:
             ValueError,
         ) as exc:
             raise AuthenticationError("Username and password are required.") from exc
+
+        if username_value not in STUDENT_USERNAMES:
+            raise AuthenticationError("Invalid username or password.")
 
         try:
             account = account_by_username(username_value)

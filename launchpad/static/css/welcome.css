@@ -1,0 +1,292 @@
+.welcome-page {
+    min-height: 100dvh;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgb(0 125 198 / 16%),
+            transparent 35rem
+        ),
+        var(--color-page);
+
+    color: var(--color-text);
+}
+
+.welcome-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2rem;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    padding: 2rem var(--page-padding);
+}
+
+/* Branding */
+
+.welcome-brand {
+    text-align: center;
+}
+
+.welcome-brand .eyebrow {
+    margin-bottom: 0.75rem;
+
+    color: var(--color-primary);
+
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+}
+
+.welcome-brand h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 6vw, 3.75rem);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.welcome-tagline {
+    margin: 0.75rem 0 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 1.15rem;
+}
+
+/* Login card */
+
+.welcome-card {
+    display: grid;
+    gap: 1.5rem;
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: clamp(1.25rem, 5vw, 2rem);
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-card);
+}
+
+.welcome-card-heading h2 {
+    margin: 0;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.welcome-card-heading p {
+    margin: 0.6rem 0 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Login form */
+
+.welcome-form,
+.welcome-guest-form {
+    display: grid;
+    gap: 1rem;
+
+    margin: 0;
+}
+
+.welcome-field {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.welcome-field > span {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.welcome-field input {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 0.75rem 0.9rem;
+
+    background: var(--color-surface-inset);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-small);
+
+    font: inherit;
+}
+
+.welcome-field input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.welcome-field input:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+
+    border-color: var(--color-primary);
+}
+
+/* Buttons */
+
+.welcome-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 0.75rem 1rem;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    font: inherit;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.welcome-button-primary {
+    margin-top: 0.25rem;
+
+    background: var(--brand-blue-dark);
+    color: var(--brand-white);
+}
+
+.welcome-button-primary:hover {
+    background: var(--brand-blue-darker);
+}
+
+.welcome-button-secondary {
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
+
+    border-color: var(--color-border-strong);
+}
+
+.welcome-button-secondary:hover {
+    background: var(--color-surface-inset);
+    border-color: var(--color-primary);
+}
+
+.welcome-button:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+
+/* Divider */
+
+.welcome-divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    gap: 1rem;
+
+    color: var(--color-text-muted);
+}
+
+.welcome-divider span {
+    height: 1px;
+
+    background: var(--color-border);
+}
+
+.welcome-divider small {
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+/* Guest information */
+
+.welcome-guest-description {
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Authentication errors */
+
+.welcome-error {
+    padding: 0.85rem 1rem;
+
+    background: var(--color-critical-subtle);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-small);
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+.welcome-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.6rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.welcome-local-indicator {
+    flex: 0 0 auto;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--color-healthy);
+
+    border-radius: 50%;
+}
+
+/* Responsive layout */
+
+@media (max-height: 750px) {
+    .welcome-layout {
+        justify-content: flex-start;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-layout {
+        gap: 1.5rem;
+    }
+
+    .welcome-card {
+        padding: 1.25rem;
+    }
+}

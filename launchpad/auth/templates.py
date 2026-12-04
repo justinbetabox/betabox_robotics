@@ -89,7 +89,20 @@ async def launchpad_template_context(
 
     request_value = _validate_request(request)
 
-    context = request_value[LAUNCHPAD_CONTEXT_KEY]
+    context = request_value.get(LAUNCHPAD_CONTEXT_KEY)
+
+    if context is None:
+        return {
+            "launchpad": None,
+            "identity": None,
+            "is_guest": False,
+            "is_student": False,
+            "is_teacher": False,
+            "is_authenticated": False,
+            "can": lambda _permission: False,
+            "login_failed": (request_value.query.get("login") == "failed"),
+            "launchpad_preferences": default_preferences(),
+        }
 
     try:
         launchpad_preferences = read_preferences(context.workspace.preferences)

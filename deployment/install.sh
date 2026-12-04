@@ -546,6 +546,11 @@ for policy in "${SUDOERS_POLICIES[@]}"; do
     fi
 done
 
+echo "Installing the car project portal..."
+
+bash "$SDK_DIR/deployment/portal/install.sh" \
+    || echo "WARNING: Project portal install failed; Launchpad still works without it."
+
 echo "Configuring Betabox Nginx reverse proxy..."
 
 sudo bash "$SDK_DIR/deployment/nginx/install.sh"

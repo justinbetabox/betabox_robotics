@@ -3,6 +3,8 @@ from __future__ import annotations
 import grp
 import os
 import socket
+import time
+from collections import deque
 from pathlib import Path
 
 from betabox_robotics.sensors import SensorError
@@ -23,6 +25,27 @@ from .runtime import RobotRuntime
 REQUEST_LIMIT = 64 * 1024
 
 RUNTIME_POLL_INTERVAL = 0.1
+
+# Read-only activity log for the car project portal: the most recent
+# successful actuator and control commands, without tokens.
+ACTIVITY_LIMIT = 100
+
+ACTIVITY_COMMANDS: frozenset[str] = frozenset(
+    {
+        "acquire_control",
+        "release_control",
+        "drive_forward",
+        "drive_backward",
+        "drive_stop",
+        "steering_left",
+        "steering_right",
+        "steering_center",
+        "steering_angle",
+        "camera_pan",
+        "camera_tilt",
+        "camera_center",
+    }
+)
 
 
 class RobotRuntimeServer:
@@ -45,6 +68,11 @@ class RobotRuntimeServer:
 
         self._socket = None
         self._running = False
+
+        self._activity: deque[dict[str, object]] = deque(
+            maxlen=ACTIVITY_LIMIT,
+        )
+        self._activity_sequence = 0
 
     @staticmethod
     def _string_param(
@@ -280,6 +308,62 @@ class RobotRuntimeServer:
         return decode_request(line)
 
     def _handle_request(
+        self,
+        request: RuntimeRequest,
+    ) -> RuntimeResponse:
+        if request.command == "activity":
+            return RuntimeResponse(
+                version=PROTOCOL_VERSION,
+                ok=True,
+                result={
+                    "control_owner": self.runtime.status().control_owner,
+                    "sequence": self._activity_sequence,
+                    "commands": list(self._activity),
+                },
+            )
+
+        owner_before = self.runtime.status().control_owner
+
+        response = self._dispatch_request(request)
+
+        if response.ok and request.command in ACTIVITY_COMMANDS:
+            self._record_activity(
+                request,
+                owner_before,
+            )
+
+        return response
+
+    def _record_activity(
+        self,
+        request: RuntimeRequest,
+        owner_before: str | None,
+    ) -> None:
+        owner = self.runtime.status().control_owner or owner_before
+
+        if request.command == "acquire_control":
+            owner = self._string_param(
+                request,
+                "owner",
+            )
+
+        self._activity_sequence += 1
+
+        self._activity.append(
+            {
+                "sequence": self._activity_sequence,
+                "time": time.time(),
+                "command": request.command,
+                "owner": owner,
+                "params": {
+                    key: value
+                    for key, value in request.params.items()
+                    if key != "token"
+                },
+            }
+        )
+
+    def _dispatch_request(
         self,
         request: RuntimeRequest,
     ) -> RuntimeResponse:

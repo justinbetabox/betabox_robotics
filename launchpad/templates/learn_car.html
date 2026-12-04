@@ -1,12 +1,617 @@
-{% extends "interior.html" %} {% block body_class %} interior-body learn-page {%
-endblock %} {% block page_content %}
-
+{% extends "interior.html" %}
+{% block body_class %}interior-body learn-page{% endblock %}
+{% block interior_styles %}
+<link rel="stylesheet" href="{{ url('static', filename='css/learn.css') }}" />
+{% endblock %}
+{% block page_content %}
 <section class="page-section">
-    <a href="{{ url('learn-page') }}"> Back to Learn </a>
-
-    <h2>Using Your Car</h2>
-
-    <p>Car curriculum coming soon.</p>
+    <a href="{{ url('learn-page') }}">← Back to Learn</a>
+    <p class="eyebrow">Unit 2 · Lesson 1 · Development smoke test</p>
+    <h2>Using Your Car — Full Capability Test</h2>
+    <p>Use these independent Python programs to check whether your car's hardware can be accessed from Betabox Learn. This is a temporary supervised engineering lesson, not the finished student curriculum.</p>
+    <h3>Before you begin</h3>
+    <ul>
+        <li>Sign in as the designated test student (student1). Close any Drive, calibration, or Jupyter sessions controlling the car.</li>
+        <li>Place the car on a stable stand with both drive wheels clear of the surface. Keep fingers, wires, hair and objects clear of all moving parts. Keep the physical power switch accessible.</li>
+        <li>Run one editor at a time. Do not run motion tests until the connection and sensor checks pass. Motion examples are disabled by default: change the local approval flag only after checking physical clearance.</li>
+        <li>If movement continues unexpectedly, switch off the robot's motor power immediately. The execution time limit is not a physical emergency stop.</li>
+        <li>Each editor starts a fresh Python process. Output appears after the program finishes. A command returning successfully is not proof that a physical component moved or produced a valid reading.</li>
+    </ul>
 </section>
+<section class="page-section">
+    <h2>Connect to your car</h2>
+    <p>Start with the software and runtime connection. These two checks do not command movement.</p>
+    <div class="learn-activity">
+        <h3>1. Import the Robotics SDK</h3>
+        <p>Confirm that the installed Python environment can import the public BetaboxCar class.</p>
+        <label for="sdk-import"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="sdk-import" rows="7" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+import sys
+from betabox_robotics import BetaboxCar, __version__
 
+print("Python:", sys.executable)
+print("SDK version:", __version__)
+print("Class:", BetaboxCar.__name__)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>2. Connect to Robot Runtime</h3>
+        <p>Expect Ping, Ready, and Hardware initialized to be True. Control owner should normally be None before moving anything. If the connection fails, stop and check the execution service configuration.</p>
+        <label for="runtime-connection"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="runtime-connection" rows="9" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics.runtime.client import RobotRuntimeClient
+
+runtime = RobotRuntimeClient(timeout=2.0)
+print("Ping:", runtime.ping())
+status = runtime.status()
+print("Ready:", status.ready)
+print("Hardware initialized:", status.hardware_initialized)
+print("Control owner:", status.control_owner)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>3. Create a car object</h3>
+        <p>This tests the same public API students will use. The context manager closes the car when finished. Keep the wheels raised even for this test, since initialization and cleanup may access the drive subsystem.</p>
+        <label for="car-connection"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="car-connection" rows="8" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    print("Car started:", car.started)
+    print("Capabilities:", car.capability_names())
+
+print("Car closed:", car.closed)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Read the sensors</h2>
+    <p>These checks use the public SDK. Repeat the editors after changing the physical conditions rather than relying on a single reading.</p>
+    <div class="learn-activity">
+        <h3>4. Battery</h3>
+        <p>Check whether the reported voltage is plausible for your battery. Stop hardware testing if the battery is low or critical.</p>
+        <label for="battery"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="battery" rows="8" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    print("Voltage:", round(car.battery_voltage(), 2), "V")
+    print("Status:", car.battery_status())
+    print("Low:", car.is_battery_low())
+    print("Critical:", car.is_battery_critical())</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>5. Ultrasonic distance</h3>
+        <p>Place a flat object roughly 20–50 cm in front of the sensor. Run the editor at two different distances and check whether the readings change appropriately.</p>
+        <label for="ultrasonic"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="ultrasonic" rows="5" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    print("Distance:", car.distance(samples=3), "cm")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>6. Three grayscale sensors</h3>
+        <p>Compare readings over light and dark surfaces, without moving the wheels. Expect three raw readings. Normalized values depend on the existing calibration; do not recalibrate during this smoke test.</p>
+        <label for="grayscale"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="grayscale" rows="7" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    print("Raw (left, middle, right):", car.line_values())
+    reading = car.line_reading(threshold=0.5)
+    if reading.normalized is None:
+        print("Calibration missing: normalized/status test not passed.")
+    else:
+        print("Normalized:", reading.normalized)
+        print("Line status:", reading.status)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Check the servos and motors</h2>
+    <p>Run these tests only with the car secured, all moving parts unobstructed, battery healthy, and the preceding checks successful. The approval flag is a reminder, not a security interlock.</p>
+    <div class="learn-activity">
+        <h3>7. Steering servo</h3>
+        <p>Set approved to True only when ready. Observe a small left movement, a small right movement, and return to center. If motion binds or is abnormal, cut motor power.</p>
+        <label for="steering"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="steering" rows="19" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import sleep
+from betabox_robotics import BetaboxCar
+
+approved = False
+
+if approved:
+    with BetaboxCar() as car:
+        car.stop()
+        try:
+            car.left(10)
+            sleep(0.5)
+            car.right(10)
+            sleep(0.5)
+        finally:
+            car.center()
+    print("Steering commands completed.")
+else:
+    print("Disabled. Confirm clearance first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>8. Camera pan servo</h3>
+        <p>With the camera mount and cable unobstructed, approve and watch for two small horizontal movements and recentering.</p>
+        <label for="camera-pan"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="camera-pan" rows="18" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import sleep
+from betabox_robotics import BetaboxCar
+
+approved = False
+
+if approved:
+    with BetaboxCar() as car:
+        try:
+            car.camera_pan(-10, smooth=False)
+            sleep(0.5)
+            car.camera_pan(10, smooth=False)
+            sleep(0.5)
+        finally:
+            car.camera_pan(0, smooth=False)
+    print("Pan commands completed.")
+else:
+    print("Disabled. Confirm clearance first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>9. Camera tilt servo</h3>
+        <p>With the camera mount and cable unobstructed, approve and watch for two small vertical movements and recentering.</p>
+        <label for="camera-tilt"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="camera-tilt" rows="18" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import sleep
+from betabox_robotics import BetaboxCar
+
+approved = False
+
+if approved:
+    with BetaboxCar() as car:
+        try:
+            car.camera_tilt(-10, smooth=False)
+            sleep(0.5)
+            car.camera_tilt(10, smooth=False)
+            sleep(0.5)
+        finally:
+            car.camera_tilt(0, smooth=False)
+    print("Tilt commands completed.")
+else:
+    print("Disabled. Confirm clearance first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>10. Drive motors</h3>
+        <p>Both drive wheels must be raised and clear. Approve only after checking steering and motor power. Observe both wheels during a brief forward pulse and a brief backward pulse. If either wheel keeps turning after a stop, switch off power immediately. Do not increase speed during this test.</p>
+        <label for="motor-pulse"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="motor-pulse" rows="22" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import sleep
+from betabox_robotics import BetaboxCar
+
+approved = False
+
+if approved:
+    with BetaboxCar() as car:
+        if car.is_battery_low() or car.is_battery_critical():
+            raise RuntimeError("Battery too low for motor test.")
+        car.stop()
+        car.center()
+        try:
+            car.forward(20)
+            sleep(0.4)
+            car.stop()
+            sleep(0.5)
+            car.backward(20)
+            sleep(0.4)
+        finally:
+            car.stop()
+    print("Motor pulses completed. Verify wheels stopped.")
+else:
+    print("Disabled. Raise both drive wheels first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Sound and speech</h2>
+    <p>Run each test separately. Audio needs access to the sound device and amplifier; the existing restricted runner may block these. A returned command is not proof that sound was audible. Keep the car stationary, and stop if any unexpected movement occurs.</p>
+    <div class="learn-activity">
+        <h3>11. Audio status</h3>
+        <p>Inspect the detected audio device and speech backend. An available backend is not proof of audible playback.</p>
+        <label for="audio-status"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="audio-status" rows="6" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    car.stop()
+    print(car.audio_status())</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>12. Play a note</h3>
+        <p>Listen for one brief A4 tone from the car speaker.</p>
+        <label for="speaker-tone"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="speaker-tone" rows="10" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    car.stop()
+    try:
+        car.play_note("A4", 0.3)
+    finally:
+        car.stop_audio()
+print("Note command completed; confirm audible sound.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>13. Play a melody</h3>
+        <p>Listen for three distinct notes. Confirm playback stops when the program finishes.</p>
+        <label for="speaker-melody"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="speaker-melody" rows="10" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    car.stop()
+    try:
+        car.play_melody([("C4", 0.2), ("E4", 0.2), ("G4", 0.3)], gap=0.1)
+        print("Still playing:", car.is_audio_playing())
+    finally:
+        car.stop_audio()</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>14. Text-to-speech</h3>
+        <p>Listen for the words Betabox ready. Synthesis may exceed the current execution budget.</p>
+        <label for="speaker-speech"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="speaker-speech" rows="10" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    car.stop()
+    try:
+        car.say("Betabox ready.")
+    finally:
+        car.stop_audio()
+print("Speech command completed; confirm audible speech.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>15. Play a WAV file</h3>
+        <p>Creates a short quiet test WAV in a temporary directory, plays it through the SDK, then removes it. No download or existing sound file is needed.</p>
+        <label for="speaker-file"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="speaker-file" rows="26" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+import math
+import struct
+import tempfile
+import wave
+from pathlib import Path
+from betabox_robotics import BetaboxCar
+
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "hardware-test.wav"
+    rate = 16000
+    with wave.open(str(path), "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(rate)
+        wav.writeframes(b"".join(
+            struct.pack("&lt;h", int(1800 * math.sin(2 * math.pi * 440 * i / rate)))
+            for i in range(rate // 3)
+        ))
+    with BetaboxCar() as car:
+        car.stop()
+        try:
+            car.play(path)
+        finally:
+            car.stop_audio()
+print("WAV playback completed; confirm audible sound.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Camera and media</h2>
+    <p>These tests use the public SDK and its local Vision service. Private networking may prevent the connection. Use an instructor-approved scene only, keep the robot stationary, and do not run while someone else is recording. Set approved = True for photo, video and detector tests only after preparing the scene and confirming permission. Saved files should be opened in Media to verify the actual image or video.</p>
+    <div class="learn-activity">
+        <h3>16. Camera service and available detectors</h3>
+        <p>Expect the camera service to report running and a current frame. Record the detector names reported by this installation.</p>
+        <label for="vision-status"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="vision-status" rows="9" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    car.vision.timeout = 2.0
+    stats = car.vision_stats()
+    print("Vision running:", stats.running)
+    print("Camera:", stats.camera)
+    print("Detectors:", car.detection_status().detectors)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>17. Capture a photograph</h3>
+        <p>Use a permitted subject. Verify the resulting photo opens and shows the correct scene in Media.</p>
+        <label for="vision-snapshot"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="vision-snapshot" rows="17" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from uuid import uuid4
+from betabox_robotics import BetaboxCar
+
+approved = False
+if approved:
+    with BetaboxCar() as car:
+        car.stop()
+        car.vision.timeout = 2.0
+        photo = car.capture(filename=f"test_{uuid4().hex[:8]}.jpg")
+        print("Saved:", photo.path)
+        size = photo.path.stat().st_size
+        print("Bytes:", size)
+        if size == 0:
+            raise RuntimeError("Empty image file")
+else:
+    print("Prepare the scene and approve first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>18. Record a short video</h3>
+        <p>Capture about one second of video, stop recording, and verify the saved MP4 plays in Media. If the runner times out, inspect the Vision page for an active recording before continuing.</p>
+        <label for="vision-video"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="vision-video" rows="24" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import sleep
+from uuid import uuid4
+from betabox_robotics import BetaboxCar
+
+approved = False
+if approved:
+    with BetaboxCar() as car:
+        car.stop()
+        car.vision.timeout = 2.0
+        if car.is_recording():
+            raise RuntimeError("A recording is already active.")
+        car.start_recording(filename=f"test_{uuid4().hex[:8]}.mp4")
+        try:
+            sleep(1)
+        finally:
+            recording = car.stop_recording()
+        print("Saved:", recording.path)
+        print("Frames:", recording.frame_count)
+        print("Bytes:", recording.path.stat().st_size)
+        if recording.frame_count &lt;= 0 or recording.path.stat().st_size &lt;= 0:
+            raise RuntimeError("Recording has no frames or data.")
+else:
+    print("Prepare the scene and approve first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Computer vision</h2>
+    <p>Each test enables only its own detector, waits briefly for fresh metadata, reports detections, and attempts to disable it before closing the car. A fresh result with no matching target is not a successful target detection. Prepare the target before clicking Run Code. If a timeout occurs, verify the detector is disabled in Launchpad before continuing. The reviewed branch registers color, face and objects; no traffic-sign detector is registered.</p>
+    <div class="learn-activity">
+        <h3>19. Color detection</h3>
+        <p>Place a red object or sheet of paper in view. Look for a red region in the results.</p>
+        <label for="detector-color"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="detector-color" rows="28" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import monotonic, sleep, time
+import math
+from betabox_robotics import BetaboxCar
+
+approved = False
+source = 'color'
+if approved:
+    with BetaboxCar() as car:
+        car.stop()
+        car.vision.timeout = 1.5
+        status = car.detection_status()
+        if source not in status.detectors:
+            raise RuntimeError(f"Detector unavailable: {source}")
+        if status.is_enabled(source):
+            raise RuntimeError("Detector already enabled; stop and check ownership.")
+        try:
+            car.enable_color_detection("red")
+            after = time()
+            deadline = monotonic() + 3.0
+            while monotonic() &lt; deadline:
+                result = car.metadata(source)
+                if (result is not None and result.source == source
+                        and math.isfinite(result.timestamp)
+                        and result.timestamp &gt; after):
+                    if result.data.get("error"):
+                        raise RuntimeError(str(result.data["error"]))
+                    if result.detections:
+                        print("Detections:", len(result.detections))
+                        for item in result.detections:
+                            print(item.label, item.confidence, item.box, item.center)
+                        break
+                sleep(0.2)
+            else:
+                raise RuntimeError("No fresh positive detection; check target or model.")
+        finally:
+            car.disable_detection(source)
+else:
+    print("Prepare the target and approve first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>20. Face detection</h3>
+        <p>Use a consenting adult or approved test image. Look for a face bounding box.</p>
+        <label for="detector-face"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="detector-face" rows="28" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import monotonic, sleep, time
+import math
+from betabox_robotics import BetaboxCar
+
+approved = False
+source = 'face'
+if approved:
+    with BetaboxCar() as car:
+        car.stop()
+        car.vision.timeout = 1.5
+        status = car.detection_status()
+        if source not in status.detectors:
+            raise RuntimeError(f"Detector unavailable: {source}")
+        if status.is_enabled(source):
+            raise RuntimeError("Detector already enabled; stop and check ownership.")
+        try:
+            car.enable_detection(source)
+            after = time()
+            deadline = monotonic() + 3.0
+            while monotonic() &lt; deadline:
+                result = car.metadata(source)
+                if (result is not None and result.source == source
+                        and math.isfinite(result.timestamp)
+                        and result.timestamp &gt; after):
+                    if result.data.get("error"):
+                        raise RuntimeError(str(result.data["error"]))
+                    if result.detections:
+                        print("Detections:", len(result.detections))
+                        for item in result.detections:
+                            print(item.label, item.confidence, item.box, item.center)
+                        break
+                sleep(0.2)
+            else:
+                raise RuntimeError("No fresh positive detection; check target or model.")
+        finally:
+            car.disable_detection(source)
+else:
+    print("Prepare the target and approve first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <div class="learn-activity">
+        <h3>21. Object detection</h3>
+        <p>Place a supported object, such as a bottle, in view. Model availability and inference speed may vary.</p>
+        <label for="detector-objects"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="detector-objects" rows="28" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from time import monotonic, sleep, time
+import math
+from betabox_robotics import BetaboxCar
+
+approved = False
+source = 'objects'
+if approved:
+    with BetaboxCar() as car:
+        car.stop()
+        car.vision.timeout = 1.5
+        status = car.detection_status()
+        if source not in status.detectors:
+            raise RuntimeError(f"Detector unavailable: {source}")
+        if status.is_enabled(source):
+            raise RuntimeError("Detector already enabled; stop and check ownership.")
+        try:
+            car.enable_detection(source)
+            after = time()
+            deadline = monotonic() + 3.0
+            while monotonic() &lt; deadline:
+                result = car.metadata(source)
+                if (result is not None and result.source == source
+                        and math.isfinite(result.timestamp)
+                        and result.timestamp &gt; after):
+                    if result.data.get("error"):
+                        raise RuntimeError(str(result.data["error"]))
+                    if result.detections:
+                        print("Detections:", len(result.detections))
+                        for item in result.detections:
+                            print(item.label, item.confidence, item.box, item.center)
+                        break
+                sleep(0.2)
+            else:
+                raise RuntimeError("No fresh positive detection; check target or model.")
+        finally:
+            car.disable_detection(source)
+else:
+    print("Prepare the target and approve first.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>System information</h2>
+    <p>Verify that the public SDK can report device identity and media locations from the current execution account.</p>
+    <div class="learn-activity">
+        <h3>22. System and workspace</h3>
+        <p>Confirm the reported hostname and media paths. Network addresses may be isolated in the execution sandbox.</p>
+        <label for="system-info"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="system-info" rows="8" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics import BetaboxCar
+
+with BetaboxCar() as car:
+    print("Hostname:", car.hostname())
+    print("IP addresses:", car.ip_addresses())
+    print("Media paths:", car.media_paths())
+    print("System status:", car.system_status())</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Finish and verify cleanup</h2>
+    <p>Keep the robot elevated until you confirm the drive wheels have stopped and the previous control lease has been released.</p>
+    <div class="learn-activity">
+        <h3>23. Verify control release</h3>
+        <p>Run this after the last actuator test. Expect Control owner to be None. If it is not, do not start another motor test until the reason is understood. Physically verify the wheels have stopped.</p>
+        <label for="cleanup"><strong>Python</strong></label>
+        <textarea class="learn-editor" id="cleanup" rows="8" cols="60" spellcheck="false" autocapitalize="none" autocomplete="off">
+from betabox_robotics.runtime.client import RobotRuntimeClient
+
+runtime = RobotRuntimeClient(timeout=2.0)
+status = runtime.status()
+print("Runtime ready:", status.ready)
+print("Control owner:", status.control_owner)
+print("Lease released:", status.control_owner is None)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+<section class="page-section">
+    <h2>Smoke test complete</h2>
+    <p>Record which components responded correctly, which produced an error, and which were deferred. A sensor returning a value or a motor command completing does not prove physical accuracy or safety. This lesson is not full hardware qualification.</p>
+    <p>Check the Vision page for lingering recording or enabled detectors, confirm silence and stopped wheels, and switch off motor power when finished. Do not count an approval-disabled editor or an unavailable subsystem as a pass.</p>
+</section>
+{% endblock %}
+{% block interior_scripts %}
+<script type="module" src="{{ url('static', filename='js/learn.js') }}"></script>
 {% endblock %}

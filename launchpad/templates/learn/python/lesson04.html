@@ -1,0 +1,724 @@
+{% extends "learn/lesson.html" %}
+{% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 4</p>
+    <h2>Functions, Arguments, and Return Values</h2>
+    <p>Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before running an example, then change the code and test your predictions. Each editor is a separate program: include all necessary function definitions and calls in the same editor. Your changes are not saved automatically yet.</p>
+</section>
+
+<section class="page-section">
+<h2>Making Your Code Reusable</h2>
+<p>Imagine you want your Betabox car to perform the same series of actions several times.</p>
+<p>You could write the same instructions every time you need them, but your program would quickly become difficult to read and maintain.</p>
+<p>What if you could give those instructions a name and use that name whenever you needed them?</p>
+<p>That's exactly what functions allow you to do!</p>
+<p>You've already used several Python functions throughout this course. Now you'll learn more about how they work and how to create your own.</p>
+<p><strong>Your goals for this lesson</strong></p>
+<p>By the end, you'll be able to:</p>
+<ul>
+<li>Call Python functions.</li>
+<li>Give functions information using arguments.</li>
+<li>Work with multiple arguments.</li>
+<li>Store and use returned values.</li>
+<li>Define your own functions.</li>
+<li>Understand the difference between parameters and arguments.</li>
+<li>Combine functions with calculations and conditional statements.</li>
+</ul>
+<p>You won't need your physical robot for this lesson.</p>
+</section>
+
+<section class="page-section">
+<h2>What Is a Function?</h2>
+<p>A function is a reusable piece of code designed to perform a particular task.</p>
+<p>Think about a calculator. You give it some information, it performs a calculation, and it provides a result.</p>
+<p>Functions can work in a similar way.</p>
+<p>A function might receive information, perform an action, return a result, or do a combination of these things.</p>
+<p>You've already used one of Python's most common functions:</p>
+<pre><code>print(&quot;Hello!&quot;)
+</code></pre>
+<p>The <code>print()</code> function performs the task of displaying information.</p>
+<p>Instead of writing all the instructions necessary to display text yourself, you simply use a function that already knows how to do it.</p>
+<p>This is one of the reasons functions are so useful. They allow you to focus on what you want your program to accomplish instead of repeatedly writing the instructions needed to accomplish it.</p>
+</section>
+
+<section class="page-section">
+<h2>Calling a Function</h2>
+<p>When you tell Python to execute a function, you are <strong>calling</strong> the function.</p>
+<p>Consider this example:</p>
+<pre><code>print(&quot;Mission ready!&quot;)
+</code></pre>
+<p>The function call contains three important parts:</p>
+<p><strong>Function name</strong></p>
+<p><code>print</code> identifies the function you want to use.</p>
+<p><strong>Parentheses</strong></p>
+<p>The parentheses contain the information you're giving to the function.</p>
+<p><strong>Arguments</strong></p>
+<p>The string <code>&quot;Mission ready!&quot;</code> is the information being supplied to the function.</p>
+<p>When Python encounters this instruction, it calls the function and displays the message.</p>
+</section>
+
+<section class="page-section">
+<h2>Giving Functions Information</h2>
+<p>The information you supply when calling a function is called an <strong>argument</strong>.</p>
+<p>Arguments allow the same function to work with different information.</p>
+<p>For example:</p>
+<pre><code>print(&quot;Good morning!&quot;)
+print(&quot;Good afternoon!&quot;)
+print(&quot;Good evening!&quot;)
+</code></pre>
+<p>Each instruction calls the same function, but supplies a different argument.</p>
+<p>The function performs the same general task each time, while the result depends on the information it receives.</p>
+<h3>Variables as Arguments</h3>
+<p>Arguments don't have to be values written directly inside parentheses.</p>
+<p>You can also use variables.</p>
+<pre><code>robot_name = &quot;Explorer&quot;
+
+print(robot_name)
+</code></pre>
+<p>Python looks up the value stored in <code>robot_name</code> and passes that value to the function.</p>
+<p>This will become especially useful when programming your car.</p>
+<p>Instead of always supplying a fixed speed to a movement command, you might store the speed in a variable and change it as your program runs.</p>
+<h3>Multiple Arguments</h3>
+<p>Some functions accept more than one argument.</p>
+<p>Arguments are separated by commas.</p>
+<pre><code>robot_name = &quot;Explorer&quot;
+speed = 30
+
+print(&quot;Robot:&quot;, robot_name, &quot;Speed:&quot;, speed)
+</code></pre>
+<p>In this example, <code>print()</code> receives four arguments.</p>
+<p>Combining arguments allows you to display information in a more descriptive and organized way.</p>
+<h3>Functions Without Arguments</h3>
+<p>Not every function requires information.</p>
+<p>For example:</p>
+<pre><code>print()
+</code></pre>
+<p>This instruction displays a blank line.</p>
+<p>Even though no arguments are supplied, the parentheses are still necessary to call the function.</p>
+<p>Different functions have different requirements. Some need a specific number of arguments, while others can work with several arguments or none at all.</p>
+<p>Learning how to use a function includes learning what information it expects.</p>
+<div class="learn-activity">
+    <h3>Try it 1: Call a function</h3>
+<p>Run the program. Change the message and speed, then run it again. Add a third argument to the last call, such as a unit or a short description.</p>
+<p>Notice what happens when <code>print()</code> receives no arguments.</p>
+    <label for="call-function"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="call-function"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+message = "Mission ready!"
+speed = 30
+
+print(message)
+print()
+print("Planned speed:", speed)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Python's Built-In Functions</h2>
+<p>Python includes many functions that are ready to use without any additional setup.</p>
+<p>These are called <strong>built-in functions</strong>.</p>
+<p>Here are a few you've already used or will find helpful throughout this course.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Function</strong></th>
+<th><strong>Purpose</strong></th>
+<th><strong>Example</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>print()</td>
+<td>Displays information</td>
+<td>print(&quot;Hello&quot;)</td>
+<td>Displays Hello</td>
+</tr>
+<tr>
+<td>type()</td>
+<td>Identifies a value's data type</td>
+<td>type(42)</td>
+<td>&lt;class 'int'&gt;</td>
+</tr>
+<tr>
+<td>len()</td>
+<td>Determines length</td>
+<td>len(&quot;robot&quot;)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>abs()</td>
+<td>Finds a number's absolute value</td>
+<td>abs(-12)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>round()</td>
+<td>Rounds a number</td>
+<td>round(7.8)</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Each function performs a different task.</p>
+<p>Rather than solving these problems from scratch every time, you can call a function that already knows how to solve them.</p>
+<div class="learn-activity">
+    <h3>Try it 2: Explore built-in functions</h3>
+<p>Predict each result. Then run the program and change the arguments to test your predictions. Try a longer word, a positive number, and a decimal closer to the next whole number.</p>
+<p><strong>Reminder:</strong> <code>len()</code> measures length, <code>abs()</code> gives magnitude without the sign, and <code>round()</code> rounds a number.</p>
+    <label for="built-in-functions"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="built-in-functions"
+        rows="5"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+print(len("car"))
+print(abs(-25))
+print(round(8.2))</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Understanding Return Values</h2>
+<p>Some functions give information back to the program after performing their task.</p>
+<p>This information is called a <strong>return value</strong>.</p>
+<p>Consider the following example:</p>
+<pre><code>name_length = len(&quot;Explorer&quot;)
+</code></pre>
+<p>The <code>len()</code> function counts the characters in the string and returns the number 8.</p>
+<p>Python then stores that returned value in <code>name_length</code>.</p>
+<p>We can display it using another function:</p>
+<pre><code>print(name_length)
+</code></pre>
+<p>The output is:</p>
+<p>8</p>
+<p>Notice that calling <code>len()</code> and displaying its result are two different actions.</p>
+<p>The function provides information, and your program decides what to do with it.</p>
+<h3>Saving a Function's Result</h3>
+<p>You'll frequently encounter this pattern in Python:</p>
+<pre><code>result = function(argument)
+</code></pre>
+<p>The function runs using the information you provide, and its return value is assigned to a variable.</p>
+<p>Saving the result allows you to reuse it throughout your program.</p>
+<p>For example, a future robot program could call a sensor function, store a distance measurement, and use that measurement to decide whether the car should continue moving.</p>
+</section>
+
+<section class="page-section">
+<h2>Using Returned Values in Calculations</h2>
+<p>A function's return value can be used just like any other compatible value.</p>
+<p>For example:</p>
+<pre><code>word_length = len(&quot;robot&quot;)
+
+total = word_length * 3
+
+print(total)
+</code></pre>
+<p>The function returns 5, which is stored in <code>word_length</code>.</p>
+<p>Python then multiplies that value by 3 and displays 15.</p>
+<p>You can also use function calls directly inside expressions:</p>
+<pre><code>print(len(&quot;robot&quot;) * 3)
+</code></pre>
+<p>This produces the same result.</p>
+<p>Storing values in variables is often helpful when you want to reuse a result or make a program easier to understand.</p>
+<div class="learn-activity">
+    <h3>Experiment: Save and reuse a result</h3>
+<p>Change the name and observe how all three outputs change. Replace the multiplier with another number.</p>
+<p>Try displaying the type of <code>name_length</code> using <code>type()</code>.</p>
+    <label for="reuse-result"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="reuse-result"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+car_name = "Scout"
+name_length = len(car_name)
+
+print("Name length:", name_length)
+print("Doubled length:", name_length * 2)
+print("Length plus 10:", len(car_name) + 10)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Using Functions to Make Decisions</h2>
+<p>Functions can also work with the conditional statements you learned in Lesson 3.</p>
+<p>Consider this example:</p>
+<pre><code>robot_name = &quot;Explorer&quot;
+
+if len(robot_name) &gt; 6:
+    print(&quot;That's a long robot name!&quot;)
+else:
+    print(&quot;That's a short robot name!&quot;)
+</code></pre>
+<p>Python calls <code>len()</code> to determine the number of characters in the name.</p>
+<p>It then compares the returned value with 6 and chooses which message to display.</p>
+<p>Notice how several ideas from previous lessons work together:</p>
+<ul>
+<li>Variables store information.</li>
+<li>Functions process information.</li>
+<li>Comparisons evaluate information.</li>
+<li>Conditional statements determine what happens next.</li>
+</ul>
+<p>As you continue learning Python, you'll combine these building blocks to create increasingly capable programs.</p>
+<div class="learn-activity">
+    <h3>Try it 3: Use a function in a decision</h3>
+<p>Test the names <code>Scout</code>, <code>Betabox</code>, and <code>Go</code>. Make both messages appear. What happens when the name has exactly five characters?</p>
+    <label for="function-decision"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="function-decision"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+car_name = "Scout"
+
+if len(car_name) &gt; 5:
+    print("Long name.")
+else:
+    print("Short name.")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Creating Your Own Functions</h2>
+<p>Built-in functions are useful, but they can't perform every task you might need.</p>
+<p>Fortunately, Python allows you to create your own functions.</p>
+<p>To define a function, use the keyword <code>def</code>.</p>
+<pre><code>def announce_start():
+    print(&quot;Preparing for launch.&quot;)
+    print(&quot;Mission starting!&quot;)
+</code></pre>
+<p>You've just defined a function named <code>announce_start</code>.</p>
+<p>Let's look at its structure.</p>
+<p><strong>The <code>def</code> keyword</strong></p>
+<p>This tells Python that you're creating a function.</p>
+<p><strong>The function name</strong></p>
+<p>This is the name you'll use whenever you want to call the function.</p>
+<p><strong>Parentheses</strong></p>
+<p>These contain any parameters that the function requires.</p>
+<p><strong>The colon</strong></p>
+<p>This marks the beginning of the function's body.</p>
+<p><strong>The indented instructions</strong></p>
+<p>These are the instructions Python executes when the function is called.</p>
+<h3>Defining Versus Calling</h3>
+<p>An important detail is that defining a function does not immediately execute the instructions inside it.</p>
+<p>Defining the function tells Python what it should do when the function is called.</p>
+<p>To execute the instructions, you need to write:</p>
+<pre><code>announce_start()
+</code></pre>
+<p>Each time you call the function, Python executes the instructions inside it.</p>
+<p>You can call the same function as many times as you need.</p>
+<div class="learn-activity">
+    <h3>Try it 4: Define a function</h3>
+<p>Run the program below. Does the function display anything? This program only defines the function; it does not call it. A completed program with no output is expected here.</p>
+    <label for="define-function"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="define-function"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+def say_hello():
+    print("Hello, programmer!")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+<div class="learn-activity">
+    <h3>Experiment: Call your function twice</h3>
+<p>This editor includes the definition again because every editor runs independently. Run the program. Then change the message inside the definition and run it again. Notice that one edit changes what happens at both calls.</p>
+    <label for="call-own-function"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="call-own-function"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+def say_hello():
+    print("Hello, programmer!")
+
+
+say_hello()
+say_hello()</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Making Functions Flexible With Parameters</h2>
+<p>Our previous function always displays the same messages.</p>
+<p>But what if we want a function that can work with different names or values?</p>
+<p>We can give it a <strong>parameter</strong>.</p>
+<pre><code>def greet(name):
+    print(&quot;Hello,&quot;, name)
+</code></pre>
+<p>The parameter <code>name</code> acts like a variable inside the function.</p>
+<p>When we call the function, we supply a value for that parameter.</p>
+<pre><code>greet(&quot;Alex&quot;)
+greet(&quot;Jordan&quot;)
+greet(&quot;Explorer&quot;)
+</code></pre>
+<p>Each call produces a different greeting, even though we're using the same function.</p>
+<p>This makes our function much more flexible.</p>
+<h3>Parameters and Arguments</h3>
+<p>These two terms are related, but they describe different things.</p>
+<p>A <strong>parameter</strong> is a named input inside a function's definition.</p>
+<p>An <strong>argument</strong> is the actual value supplied when calling the function.</p>
+<p>In the definition:</p>
+<pre><code>def greet(name):
+</code></pre>
+<p>The parameter is <code>name</code>.</p>
+<p>In the function call:</p>
+<pre><code>greet(&quot;Alex&quot;)
+</code></pre>
+<p>The argument is <code>&quot;Alex&quot;</code>.</p>
+<p>Python assigns the supplied argument to the corresponding parameter while the function runs.</p>
+<h3>Using Multiple Parameters</h3>
+<p>Your functions can also receive more than one piece of information.</p>
+<pre><code>def show_status(name, speed):
+    print(&quot;Robot:&quot;, name)
+    print(&quot;Speed:&quot;, speed)
+</code></pre>
+<p>You can call this function by supplying two arguments:</p>
+<pre><code>show_status(&quot;Explorer&quot;, 30)
+</code></pre>
+<p>The first argument corresponds to <code>name</code>, and the second corresponds to <code>speed</code>.</p>
+<p>The order of these arguments matters.</p>
+<p>Use meaningful parameter names and supply values in the correct order to help avoid mistakes.</p>
+<div class="learn-activity">
+    <h3>Try it 5: Pass information to your function</h3>
+<p>Run the example. Try two different names and mission names of your own. Swap the two arguments in one call and notice what happens.</p>
+<p><strong>Reminder:</strong> <code>name</code> and <code>mission</code> are parameters. The values you pass in are arguments.</p>
+    <label for="function-parameters"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="function-parameters"
+        rows="9"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+def greet(name, mission):
+    print("Hello,", name)
+    print("Your mission:", mission)
+
+
+greet("Alex", "Explore")
+greet("Scout", "Deliver")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+<div class="learn-activity">
+    <h3>Your turn: Show the speed</h3>
+<p>Define a function named <code>show_speed</code> with one parameter, <code>speed</code>. It should display <code>Speed:</code> followed by that value.</p>
+<p>Call it with 10, 25, and 50. You should see three different speed messages.</p>
+    <label for="show-speed"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="show-speed"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# Define show_speed and call it here.</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Returning Values From Your Own Functions</h2>
+<p>You can also create functions that return information to the program.</p>
+<p>To do this, use the <code>return</code> keyword.</p>
+<pre><code>def triple(number):
+    return number * 3
+</code></pre>
+<p>This function receives a number, multiplies it by 3, and returns the result.</p>
+<p>We can call the function and save its return value:</p>
+<pre><code>answer = triple(4)
+
+print(answer)
+</code></pre>
+<p>The output is:</p>
+<p>12</p>
+<p>The function performs the calculation, but the rest of the program gets to decide how to use the result.</p>
+<h3>Returning Boolean Values</h3>
+<p>Functions don't have to return numbers.</p>
+<p>They can return strings, Booleans, and other types of information too.</p>
+<p>For example:</p>
+<pre><code>def is_battery_low(battery_percent):
+    return battery_percent &lt; 25
+</code></pre>
+<p>The function evaluates a comparison and returns either <code>True</code> or <code>False</code>.</p>
+<p>That returned Boolean can be used directly in a decision:</p>
+<pre><code>if is_battery_low(15):
+    print(&quot;Battery needs charging.&quot;)
+else:
+    print(&quot;Battery level is okay.&quot;)
+</code></pre>
+<p>This is a simplified example using imaginary battery percentages, but it demonstrates how functions can help organize decision-making code.</p>
+<div class="learn-activity">
+    <h3>Try it 6: Return a value</h3>
+<p>Predict the output before running the program. Change the argument and try using a negative number. Then use <code>double()</code> to calculate a result directly inside <code>print()</code>.</p>
+<p>The function returns a result that the rest of your program can use.</p>
+    <label for="return-value"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="return-value"
+        rows="9"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+def double(number):
+    return number * 2
+
+
+result = double(5)
+print("Result:", result)
+print("Result plus 3:", result + 3)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Printing Versus Returning</h2>
+<p>One of the most important distinctions in this lesson is the difference between displaying a value and returning a value.</p>
+<p>Compare these two functions:</p>
+<pre><code>def display_total(number):
+    print(number + 10)
+
+def calculate_total(number):
+    return number + 10
+</code></pre>
+<p>Both functions calculate a number, but they do different things with it.</p>
+<p><code>display_total()</code> shows the result on the screen.</p>
+<p><code>calculate_total()</code> gives the result back to the program.</p>
+<p>If you save the result of <code>calculate_total()</code> in a variable, you can use it in another calculation or decision.</p>
+<p>However, if you save the result of <code>display_total()</code> in a variable, you'll receive a special Python value called <code>None</code>.</p>
+<p><code>None</code> represents the absence of a value.</p>
+<p>Functions that finish without returning a specific value automatically return <code>None</code>.</p>
+<p>Remember that <code>print()</code> displays information for people to see, while <code>return</code> provides information for another part of the program to use.</p>
+<div class="learn-activity">
+    <h3>Experiment: Displaying versus returning</h3>
+<p>Compare these two functions. One displays its result, and the other returns it. Run the program and inspect what is stored in <code>displayed</code> and <code>returned</code>.</p>
+<p>Try using each stored value in a calculation. If you encounter an error, remove that experiment before moving on. Both function definitions are included so this editor works on its own.</p>
+    <label for="print-versus-return"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="print-versus-return"
+        rows="15"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+def show_double(number):
+    print(number * 2)
+
+
+def double(number):
+    return number * 2
+
+
+displayed = show_double(4)
+returned = double(4)
+
+print("Saved from show_double:", displayed)
+print("Saved from double:", returned)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Debugging Functions</h2>
+<p>When creating functions, you may encounter some familiar mistakes.</p>
+<p>Here are a few things to check when your function isn't working:</p>
+<ul>
+<li>Did you include the <code>def</code> keyword?</li>
+<li>Does the function definition end with a colon?</li>
+<li>Are the instructions inside the function indented?</li>
+<li>Did you call the function after defining it?</li>
+<li>Did you supply the correct number of arguments?</li>
+<li>Did you use <code>return</code> if the program needs to receive a result?</li>
+</ul>
+<p>Each Run Code click starts a fresh Python program. If you change a function definition, run the editor again to use the updated definition. Include the definition and its calls in that same editor.</p>
+<div class="learn-activity">
+    <h3>Debugging lab: Repair a function</h3>
+<ol>
+<li>Remove the <code># </code> prefixes from the three lines containing Python code. Leave the comment-only line unchanged.</li>
+<li>Run the program to see the error.</li>
+<li>Fix the missing punctuation and indentation.</li>
+<li>Call the repaired function with two different names.</li>
+</ol>
+<p>The broken example is commented out initially so the starter program runs without errors.</p>
+    <label for="debugging-functions"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="debugging-functions"
+        rows="6"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# def welcome(name)
+# print("Welcome,", name)
+#
+# welcome("Betabox")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Why Functions Matter for Your Robot</h2>
+<p>When you begin programming your Betabox car, many of the commands you use will involve calling functions.</p>
+<p>You'll use them to control movement, measure distance, read sensors, operate the camera, and play sounds.</p>
+<p>You'll also be able to create your own reusable functions that combine several actions.</p>
+<p>Imagine designing a parking maneuver for your car.</p>
+<p>Instead of rewriting the movement instructions whenever you need to park, you could organize them inside a reusable function.</p>
+<p>This makes your programs easier to understand, test, and improve.</p>
+<p>Functions help programmers break complex problems into smaller, more manageable tasks.</p>
+</section>
+
+<section class="page-section">
+<h2>Time to Experiment!</h2>
+<p>You've experimented with built-in functions, supplied arguments, saved returned values, and created functions of your own. Now combine those skills to create three helper functions for an imaginary robot mission. These exercises use simulated information and will not move the physical robot.</p>
+<div class="learn-activity">
+    <h3>Your challenge: Mission Helper Functions</h3>
+<p>Create three functions that could help an imaginary robot prepare for a mission.</p>
+<ul>
+<li><code>show_mission(mission)</code>: display the mission name.</li>
+<li><code>is_close(distance)</code>: return <code>True</code> if the distance is less than 20, otherwise return <code>False</code>.</li>
+<li><code>double_speed(speed)</code>: return twice the given speed.</li>
+</ul>
+<p>Call <code>show_mission()</code> with a name of your choice. Store the results of the other two functions in variables and display them with descriptive labels.</p>
+<p>Use these test cases to check your functions:</p>
+<table>
+<thead>
+<tr>
+<th>Function call</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is_close(12)</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>is_close(20)</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>is_close(35)</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>double_speed(15)</code></td>
+<td><code>30</code></td>
+</tr>
+<tr>
+<td><code>double_speed(25)</code></td>
+<td><code>50</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extra challenge:</strong> Use the Boolean returned by <code>is_close()</code> in an <code>if</code> statement to display an appropriate mission warning. These are pretend readings and settings, not physical robot commands.</p>
+    <label for="mission-helpers"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="mission-helpers"
+        rows="5"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# Define your three mission helper functions here.
+
+# Call your functions, save their results, and display them here.</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+<h3>Final check</h3>
+<p>Finish your exercises and repair the debugging example. Run each of your mission helper test cases and compare the results with the table. Run each completed editor again to check for unexpected errors. Remember that every execution starts fresh. Correct any issues before moving on.</p>
+</section>
+
+<section class="page-section">
+<h2>Let's Reflect.</h2>
+<p>You've now created your own reusable Python functions.</p>
+<p>Think about what you discovered while working through the activities on this page.</p>
+<p><strong>Reflection 1: Defining and Calling</strong></p>
+<p>What happened when you defined your first function? How was that different from calling it?</p>
+<p><strong>Reflection 2: Parameters and Arguments</strong></p>
+<p>Choose one function from the activities on this page. What were its parameters, and what arguments did you supply when calling it?</p>
+<p><strong>Reflection 3: Printing and Returning</strong></p>
+<p>What happened when you tried to store the result of a function that used <code>print()</code> instead of <code>return</code>?</p>
+<p><strong>Reflection 4: Your Mission Helpers</strong></p>
+<p>How did you verify that your mission helper functions worked correctly? What happened when you tested a distance of exactly 20?</p>
+<p><strong>Reflection 5: Thinking Like a Programmer</strong></p>
+<p>Imagine your robot needs to perform the same complicated task several times. How could creating a function make that program easier to write and maintain?</p>
+</section>
+
+<section class="page-section">
+<h2>Lesson Complete!</h2>
+<p>Congratulations! You can now create reusable pieces of code that receive information, perform tasks, and return results.</p>
+<p>Functions will become an essential part of nearly every program you write for your Betabox car.</p>
+<p>In <strong>Lesson 5: Loops and Repetition</strong>, you'll learn how to repeat instructions automatically without writing the same code over and over again.</p>
+<p>Ready to continue? Head to Lesson 5!</p>
+</section>
+
+{% endblock %}

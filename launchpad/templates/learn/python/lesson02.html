@@ -1,0 +1,938 @@
+{% extends "learn/lesson.html" %} {% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 2</p>
+    <h2>Variables and Values</h2>
+    <p>
+        Use the Run Code button beneath each editor to execute your program and
+        see its output. Each editor is a separate program. Your changes are not
+        saved automatically yet.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Teaching Python to Remember</h2>
+    <p>
+        In the last lesson, you learned how to write Python instructions,
+        perform calculations, display messages, and find mistakes in your code.
+    </p>
+    <p>Now we're going to make those programs more flexible.</p>
+    <p>
+        Imagine you're writing a program for your Betabox car. The program might
+        need to remember the car's name, how fast it should travel, how far away
+        an obstacle is, or whether it's ready to begin a mission.
+    </p>
+    <p>
+        You could write these values directly into every instruction, but what
+        happens when something changes?
+    </p>
+    <p>That's where <strong>variables</strong> come in!</p>
+    <p>
+        Variables let programs store information, give it a meaningful name, and
+        use that information again later.
+    </p>
+    <p>
+        In this lesson, you'll learn how Python remembers values and how
+        changing those values can change what your program does.
+    </p>
+    <p><strong>Your goals for this lesson</strong></p>
+    <p>By the end, you'll be able to:</p>
+    <ul>
+        <li>Create and use Python variables.</li>
+        <li>Store different kinds of information.</li>
+        <li>Recognize strings, integers, floats, and Booleans.</li>
+        <li>Change the values stored in variables.</li>
+        <li>Use variables in calculations.</li>
+        <li>Display variables alongside descriptive messages.</li>
+        <li>Choose meaningful variable names.</li>
+        <li>Identify and correct common variable mistakes.</li>
+    </ul>
+    <p>
+        You won't need your robot just yet. We'll practice using information
+        that a future robot program might need.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>What Is a Variable?</h2>
+    <p>Imagine you're preparing your robot for a mission.</p>
+    <p>You decide to name it Betabox.</p>
+    <p>
+        Rather than typing the name every time your program needs it, you can
+        give that information a label.
+    </p>
+    <p>In Python, you could write:</p>
+    <pre><code>car_name = &quot;Betabox&quot;
+</code></pre>
+    <p>Congratulations! You've just created a variable.</p>
+    <p>
+        The variable is called <code>car_name</code>, and its value is the text
+        <code>&quot;Betabox&quot;</code>.
+    </p>
+    <p>
+        Think of a variable as a label attached to a piece of information.
+        Whenever your program uses that label, Python can find the value
+        associated with it.
+    </p>
+    <p>For example:</p>
+    <pre><code>print(car_name)
+</code></pre>
+    <p>Python looks up the value of <code>car_name</code> and displays:</p>
+    <p>Betabox</p>
+    <p>
+        Notice that we didn't need to type the word Betabox again. We simply
+        used the variable's name.
+    </p>
+    <p>
+        This is especially helpful in larger programs, where the same
+        information might be needed many times.
+    </p>
+    <h3>Understanding the Equals Sign</h3>
+    <p>
+        You probably recognize the equals sign (<code>=</code>) from
+        mathematics.
+    </p>
+    <p>But in Python, it has a special job.</p>
+    <p>It's called the <strong>assignment operator</strong>.</p>
+    <p>When you write:</p>
+    <pre><code>speed = 50
+</code></pre>
+    <p>
+        You're telling Python to assign the value <code>50</code> to the
+        variable named <code>speed</code>.
+    </p>
+    <p>
+        You're not asking Python whether two things are equal. You're giving
+        information a name.
+    </p>
+    <p>We can describe the instruction as:</p>
+    <p>Store 50 in a variable called speed.</p>
+    <p>
+        Once the assignment has been executed, the program can use
+        <code>speed</code> wherever it needs that value.
+    </p>
+    <p>
+        You'll learn how Python checks whether values are equal in the next
+        lesson.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 1: Give information a name</h3>
+        <p>Run the program. Change the car's name and run it again.</p>
+        <p>
+            <strong>Notice:</strong> The name <code>car_name</code> stays the
+            same even when you give it a different value.
+        </p>
+        <label for="name-information"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="name-information"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+car_name = "Betabox"
+print("Car name:", car_name)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <div class="learn-activity">
+        <h3>Your turn: Make it personal</h3>
+        <p>
+            Create a variable named <code>student_name</code> containing your
+            name. Display it with <code>print()</code>.
+        </p>
+        <label for="personal-name"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="personal-name"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Create student_name and display it.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Different Kinds of Information</h2>
+    <p>Not all information is the same.</p>
+    <p>
+        A robot's name is text. Its speed might be a whole number. A sensor
+        measurement might include decimals. Its readiness might be represented
+        by a yes-or-no value.
+    </p>
+    <p>
+        Python recognizes these differences using something called
+        <strong>data types</strong>.
+    </p>
+    <p>
+        Let's explore four common types you'll encounter throughout the course.
+    </p>
+    <h3>Strings: Text</h3>
+    <p>A string is a piece of text.</p>
+    <p>In Python, strings are represented by the type <code>str</code>.</p>
+    <p>For example:</p>
+    <pre><code>car_name = &quot;Betabox&quot;
+</code></pre>
+    <p>
+        Strings are written inside quotation marks. They can contain letters,
+        numbers, spaces, and other characters.
+    </p>
+    <p>You might use strings to store names, messages, or descriptions.</p>
+    <h3>Integers: Whole Numbers</h3>
+    <p>An integer is a whole number without a decimal part.</p>
+    <p>Python calls this type <code>int</code>.</p>
+    <p>For example:</p>
+    <pre><code>speed = 50
+</code></pre>
+    <p>
+        Integers are useful for counting, keeping scores, recording whole-number
+        settings, and many other tasks.
+    </p>
+    <h3>Floats: Decimal Numbers</h3>
+    <p>
+        A float is a number that can represent a fractional value, such as a
+        number written with a decimal point.
+    </p>
+    <p>Python calls this type <code>float</code>.</p>
+    <p>For example:</p>
+    <pre><code>distance = 25.5
+</code></pre>
+    <p>
+        Floats are useful when a measurement needs more precision than a whole
+        number.
+    </p>
+    <p>
+        A robot might measure a distance of 25.5 centimeters, for instance,
+        rather than exactly 25 or 26.
+    </p>
+    <h3>Booleans: True or False</h3>
+    <p>Sometimes a program needs to remember whether something is true.</p>
+    <p>Is the robot ready?</p>
+    <p>Has an obstacle been detected?</p>
+    <p>Is a particular feature enabled?</p>
+    <p>
+        Python uses the Boolean type, called <code>bool</code>, for this
+        information.
+    </p>
+    <p>For example:</p>
+    <pre><code>ready = True
+</code></pre>
+    <p>A Boolean can have one of two values:</p>
+    <p><code>True</code> or <code>False</code></p>
+    <p>Notice the capital letters and the absence of quotation marks.</p>
+    <p>
+        The value <code>True</code> is different from the string
+        <code>&quot;True&quot;</code>.
+    </p>
+    <p>One is a Boolean, while the other is ordinary text.</p>
+    <p>
+        This distinction will become especially important when you begin writing
+        programs that make decisions.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 2: Explore different values</h3>
+        <p>Run the program. Change one value and run it again.</p>
+        <p>
+            <strong>Look for:</strong> Which values have quotation marks? Which
+            ones don't?
+        </p>
+        <label for="different-values"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="different-values"
+            rows="10"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+car_name = "Betabox"
+speed = 50
+distance = 25.5
+ready = True
+
+print("Name:", car_name)
+print("Speed:", speed)
+print("Distance:", distance)
+print("Ready:", ready)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>How Does Python Know the Type?</h2>
+    <p>
+        You don't usually have to tell Python what type of information you're
+        storing.
+    </p>
+    <p>Python determines the type from the value you assign.</p>
+    <p>But what if you want to check?</p>
+    <p>Python provides a built-in function called <code>type()</code>.</p>
+    <p>For example:</p>
+    <pre><code>speed = 50
+print(type(speed))
+</code></pre>
+    <p>Python reports that the value is an integer.</p>
+    <p>
+        If you changed the value to <code>50.5</code>, Python would recognize it
+        as a float instead.
+    </p>
+    <p>
+        This is useful when debugging because different types of information
+        don't always behave the same way.
+    </p>
+    <p>
+        Remember how adding numbers produced a calculation in Lesson 1, while
+        adding strings joined the text together?
+    </p>
+    <p>Data types help explain why that happens.</p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Ask Python what type it is</h3>
+        <p>
+            Run the program to inspect each type. Then change
+            <code>speed</code> to <code>50.5</code> in this editor and run
+            again.
+        </p>
+        <p>
+            <strong>Extra experiment:</strong> Change <code>ready</code> from
+            <code>True</code> to <code>&quot;True&quot;</code>. What changes?
+        </p>
+        <label for="inspect-types"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="inspect-types"
+            rows="10"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+car_name = "Betabox"
+speed = 50
+distance = 25.5
+ready = True
+
+print("car_name:", type(car_name))
+print("speed:", type(speed))
+print("distance:", type(distance))
+print("ready:", type(ready))</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Variables Can Change</h2>
+    <p>
+        Here's one of the most useful things about variables:
+        <strong>their values can change while a program runs.</strong>
+    </p>
+    <p>Imagine you're keeping track of your robot's planned speed.</p>
+    <p>At first, you might write:</p>
+    <pre><code>speed = 20
+</code></pre>
+    <p>Later, you decide to increase the speed:</p>
+    <pre><code>speed = 40
+</code></pre>
+    <p>The second instruction assigns a new value to the same variable.</p>
+    <p>
+        Now, when your program uses <code>speed</code>, it gets <code>40</code>.
+    </p>
+    <p>
+        The name hasn't changed. Only the information associated with it has
+        changed.
+    </p>
+    <p>This is called <strong>reassignment</strong>.</p>
+    <h3>Why Changing Values Matters</h3>
+    <p>Imagine a robot that measures the distance to an obstacle.</p>
+    <p>At one moment, the distance might be 100 centimeters.</p>
+    <p>A little later, it might be 60 centimeters.</p>
+    <p>Eventually, it could be just 15 centimeters.</p>
+    <p>
+        If the robot's program stores the latest measurement in a variable, it
+        can work with changing information rather than relying on a fixed
+        number.
+    </p>
+    <p>This is one of the foundations of responsive programming.</p>
+    <p>
+        Later, you'll use changing values to help your car react to the world
+        around it.
+    </p>
+    <h3>Variables and Independent Programs</h3>
+    <p>
+        Each editor on this page runs as a separate Python program. Python
+        remembers variables while that program is running, but a new run starts
+        fresh.
+    </p>
+    <p>
+        Define a variable before you use it in the same editor. Changing the
+        text of a program does not change its output until you run it again.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 3: Give a variable a new value</h3>
+        <p>Predict what the program will display. Then run it.</p>
+        <p>Change the final assignment to another number and try again.</p>
+        <label for="reassign-speed"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="reassign-speed"
+            rows="6"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+speed = 20
+print("First speed:", speed)
+
+speed = 40
+print("Updated speed:", speed)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <div class="learn-activity">
+        <h3>Experiment: A value that changes within a program</h3>
+        <p>Predict the three outputs. Run the program, then run it again.</p>
+        <p>
+            Notice that the count starts at 1 on every run. Add another update
+            and print statement to make the count reach 4 within one run.
+        </p>
+        <label for="changing-count"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="changing-count"
+            rows="9"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+count = 1
+print("Starting count:", count)
+
+count = count + 1
+print("Current count:", count)
+
+count = count + 1
+print("Current count:", count)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Using Variables in Calculations</h2>
+    <p>Variables can do much more than hold information.</p>
+    <p>You can use them in mathematical expressions, just like numbers.</p>
+    <p>Suppose you're planning a fictional robot mission.</p>
+    <p>You know the distance of the route and the speed you want to use.</p>
+    <p>You could write:</p>
+    <pre><code>distance = 10
+speed = 2
+</code></pre>
+    <p>
+        These values represent a distance of 10 meters and a speed of 2 meters
+        per second.
+    </p>
+    <p>
+        To calculate the time needed to travel that distance at a constant
+        speed, divide distance by speed:
+    </p>
+    <pre><code>travel_time = distance / speed
+</code></pre>
+    <p>Now the variable <code>travel_time</code> stores the result.</p>
+    <p>In this example, the calculation gives 5 seconds.</p>
+    <p>
+        This works because Python looks up the values of
+        <code>distance</code> and <code>speed</code>, performs the calculation,
+        and assigns the result to <code>travel_time</code>.
+    </p>
+    <p>
+        If either value changes, you can run the calculation again to produce a
+        new result.
+    </p>
+    <p>You can even store the results of more complicated expressions.</p>
+    <p>
+        This is useful because meaningful variable names make calculations
+        easier to read and understand.
+    </p>
+    <p>
+        <strong>Important:</strong> The example above is a simplified
+        calculation for planning a mission. Real robot movement depends on
+        factors such as motor performance, the surface, and the robot's
+        hardware.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 4: Calculate with named values</h3>
+        <p>
+            This fictional mission travels a distance in meters at a constant
+            speed in meters per second. Predict the travel time, then run the
+            program.
+        </p>
+        <p>
+            Try different positive values for <code>distance_m</code> and
+            <code>speed_m_s</code>. Keep <code>speed_m_s</code> greater than
+            zero.
+        </p>
+        <label for="travel-time"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="travel-time"
+            rows="6"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+distance_m = 12.5
+speed_m_s = 2.5
+
+travel_time_s = distance_m / speed_m_s
+print("Travel time (seconds):", travel_time_s)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Updating a Variable Using Its Own Value</h2>
+    <p>There's another useful way to change a variable.</p>
+    <p>
+        Consider a game in which your robot earns points for completing tasks.
+    </p>
+    <p>At the beginning, you have 10 points:</p>
+    <pre><code>score = 10
+</code></pre>
+    <p>Then you earn 5 more:</p>
+    <pre><code>score = score + 5
+</code></pre>
+    <p>At first, that instruction might look strange.</p>
+    <p>How can something equal itself plus five?</p>
+    <p>
+        Remember that Python uses <code>=</code> for assignment, not for stating
+        a mathematical equality.
+    </p>
+    <p>Python follows these steps:</p>
+    <ol>
+        <li>Find the current value stored in <code>score</code>.</li>
+        <li>Add 5 to that value.</li>
+        <li>Store the result back in <code>score</code>.</li>
+    </ol>
+    <p>Now the variable contains 15.</p>
+    <p>
+        The same technique works for counting completed tasks, updating
+        measurements, and keeping track of changing information.
+    </p>
+    <p>You'll use it again when learning about loops.</p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Update a score</h3>
+        <p>
+            Predict the final score before running this program. Then change the
+            starting score and the number of bonus points.
+        </p>
+        <label for="update-score"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="update-score"
+            rows="6"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+score = 10
+score = score + 5
+score = score + 2
+
+print("Final score:", score)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Displaying Information Clearly</h2>
+    <p>
+        When a program becomes more complicated, simply printing numbers isn't
+        always enough.
+    </p>
+    <p>Imagine seeing this output:</p>
+    <p>50</p>
+    <p>25.5</p>
+    <p>True</p>
+    <p>What does each value represent?</p>
+    <p>It might be difficult to tell.</p>
+    <p>
+        One easy solution is to display a description alongside each variable.
+    </p>
+    <p>For example:</p>
+    <pre><code>print(&quot;Speed:&quot;, speed)
+</code></pre>
+    <p>Python displays the label and the variable's current value.</p>
+    <p>You can do the same for distance, readiness, and other information.</p>
+    <p>
+        Clear output helps other people understand your program and makes
+        debugging much easier.
+    </p>
+    <p>
+        Later, when you begin reading actual sensor data, descriptive messages
+        will help you understand what your car is detecting.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Choosing Good Variable Names</h2>
+    <p>A variable name should help explain the information it represents.</p>
+    <p>Consider these two examples:</p>
+    <pre><code>x = 25
+distance = 25
+</code></pre>
+    <p>Both are valid Python instructions.</p>
+    <p>But which one tells you more about the meaning of the number?</p>
+    <p>The name <code>distance</code> is more descriptive.</p>
+    <p>
+        Good variable names make programs easier to read, understand, and
+        maintain.
+    </p>
+    <p>This becomes increasingly important as your programs grow.</p>
+    <h3>Rules for Variable Names</h3>
+    <p>Python has some rules about variable names.</p>
+    <ul>
+        <li>Names can contain letters, numbers, and underscores.</li>
+        <li>Names cannot begin with a number.</li>
+        <li>Names cannot contain spaces.</li>
+        <li>Names are case-sensitive.</li>
+        <li>Names cannot be Python reserved keywords.</li>
+    </ul>
+    <p>
+        For example, <code>car_name</code> and <code>battery_voltage</code> are
+        valid names.
+    </p>
+    <p>But <code>car name</code> is invalid because it contains a space.</p>
+    <p>And <code>2speed</code> is invalid because it begins with a number.</p>
+    <h3>What Is Snake Case?</h3>
+    <p>
+        Python programmers commonly use a naming style called
+        <strong>snake_case</strong>.
+    </p>
+    <p>
+        In snake case, words are written in lowercase and separated by
+        underscores.
+    </p>
+    <p>Examples include:</p>
+    <pre><code>car_name
+sensor_distance
+battery_voltage
+</code></pre>
+    <p>The underscores make multiword names easier to read.</p>
+    <p>We'll use this style throughout our Betabox lessons.</p>
+    <h3>Capitalization Matters</h3>
+    <p>Python treats uppercase and lowercase letters as different.</p>
+    <p>For example:</p>
+    <pre><code>speed
+</code></pre>
+    <p>and</p>
+    <pre><code>Speed
+</code></pre>
+    <p>are two different variable names.</p>
+    <p>
+        If you create one but accidentally use the other, Python may report a
+        <code>NameError</code>.
+    </p>
+    <p>Consistent naming can prevent many frustrating mistakes.</p>
+
+    <div class="learn-activity">
+        <h3>Try it 5: Choose readable names</h3>
+        <p>
+            Run this example, then add another clearly named variable of your
+            own. Print it with a useful label.
+        </p>
+        <p>
+            Use lowercase names and underscores, such as
+            <code>battery_level</code>.
+        </p>
+        <label for="readable-names"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="readable-names"
+            rows="6"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+battery_level = 85
+obstacle_detected = False
+
+print("Battery level:", battery_level)
+print("Obstacle detected:", obstacle_detected)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Debugging Variables</h2>
+    <p>
+        As you experiment, you'll occasionally use a name that Python doesn't
+        recognize or write an assignment incorrectly.
+    </p>
+    <p>That's normal.</p>
+    <p>Here are two mistakes to watch for.</p>
+    <h3>Invalid Variable Names</h3>
+    <p>If you write:</p>
+    <pre><code>car name = &quot;Betabox&quot;
+</code></pre>
+    <p>
+        Python will report a syntax error because variable names can't contain
+        spaces.
+    </p>
+    <p>Changing the name to <code>car_name</code> fixes the problem.</p>
+    <h3>Using a Name That Doesn't Exist</h3>
+    <p>Suppose you've created:</p>
+    <pre><code>battery_level = 85
+</code></pre>
+    <p>But later you try to display:</p>
+    <pre><code>print(battery)
+</code></pre>
+    <p>
+        Python doesn't automatically know that <code>battery</code> is supposed
+        to refer to <code>battery_level</code>.
+    </p>
+    <p>
+        It may report a <code>NameError</code> because that name hasn't been
+        defined.
+    </p>
+    <p>To fix it, you need to use the correct variable name.</p>
+    <p>
+        When debugging, check spelling, capitalization, and whether the variable
+        was created before being used.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Debugging lab: Repair variable names</h3>
+        <p>
+            The program contains three challenges. Each faulty line is commented
+            out so the program runs normally.
+        </p>
+        <p>For each challenge:</p>
+        <ol>
+            <li>
+                Remove the <code>#</code> and space from one faulty code line,
+                not the explanatory comment.
+            </li>
+            <li>Run the program to see the error.</li>
+            <li>Fix the name or spelling so it works.</li>
+            <li>Repeat with the next challenge.</li>
+        </ol>
+        <p>
+            <strong>Tip:</strong> Check spaces, leading digits, capitalization,
+            and whether a variable was created before it was used.
+        </p>
+        <label for="debug-variable-names"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="debug-variable-names"
+            rows="10"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# BUG 1: Variable names cannot contain spaces.
+# car name = "Betabox"
+
+# BUG 2: Variable names cannot start with a digit.
+# 2speed = 50
+
+# BUG 3: Use the same capitalization as the defined variable.
+robot_name = "Betabox"
+# print(Robot_name)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Why Variables Matter for Your Robot</h2>
+    <p>
+        You might be wondering why we're spending so much time learning to store
+        information when our goal is to program a robotic car.
+    </p>
+    <p>
+        It's because almost everything an interesting robot does involves
+        information.
+    </p>
+    <p>
+        A robot might need to remember its current speed, the latest distance
+        measurement, whether an obstacle has been detected, or what action it
+        should perform next.
+    </p>
+    <p>
+        Variables allow that information to be represented and updated inside a
+        program.
+    </p>
+    <p>
+        The next step is teaching the program to make decisions using those
+        values.
+    </p>
+    <p>
+        Soon, you'll be able to combine variables with comparisons and
+        conditions to create programs that behave differently depending on
+        what's happening around them.
+    </p>
+    <p>But first, let's practice!</p>
+</section>
+
+<section class="page-section">
+    <h2>Time to Experiment!</h2>
+    <p>
+        You've practiced creating variables, checking data types, updating
+        values, calculating results, and debugging names. Now combine those
+        skills in a small program for an imaginary car mission.
+    </p>
+    <p>
+        Don't worry about making everything perfect on the first attempt.
+        Experiment with different values, predict what will happen, and use the
+        results to improve your code.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Your challenge: Car Mission Data</h3>
+        <p>
+            Create a small program that records information for an
+            <strong>imaginary</strong> car mission. This is a planning exercise,
+            not a command to the physical robot.
+        </p>
+        <p>Your program should:</p>
+        <ol>
+            <li>Create <code>car_name</code> as a string.</li>
+            <li>
+                Create <code>speed</code> as a positive number representing
+                meters per second.
+            </li>
+            <li>
+                Create <code>distance</code> as a positive number representing
+                meters.
+            </li>
+            <li>
+                Create <code>ready</code> as a Boolean (<code>True</code> or
+                <code>False</code>).
+            </li>
+            <li>Calculate <code>travel_time = distance / speed</code>.</li>
+            <li>Display all five values using clear labels.</li>
+        </ol>
+        <p>
+            <strong>Extra challenge:</strong> Add another named value, such as
+            <code>battery_level</code>, and update it once before displaying it.
+        </p>
+        <p>Keep <code>speed</code> greater than zero.</p>
+        <label for="car-mission-data"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="car-mission-data"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Your Car Mission Data program goes here.
+# Write your own variables, calculation, and print() statements below.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <h3>Final check</h3>
+    <p>
+        Run each completed exercise again and make sure it produces the expected
+        output without unexpected errors. Check that any debugging lines you
+        enabled are fixed, and that your mission program displays all five
+        values.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Let's Reflect.</h2>
+    <p>
+        Now that you've experimented with variables in the editors on this page,
+        think about what you discovered.
+    </p>
+    <p><strong>Reflection 1: Changing Values</strong></p>
+    <p>
+        What happened as the count was updated within one run? What happened
+        when you ran the entire program again? Why?
+    </p>
+    <p><strong>Reflection 2: Different Data Types</strong></p>
+    <p>
+        What did you discover when using <code>type()</code>? How did changing a
+        value affect the type Python reported?
+    </p>
+    <p><strong>Reflection 3: Debugging Names</strong></p>
+    <p>
+        Which variable naming mistake did you find most interesting or
+        challenging? How did you correct it?
+    </p>
+    <p><strong>Reflection 4: Your Car Mission</strong></p>
+    <p>
+        What information did you store in your mission program? What estimated
+        travel time did your program calculate?
+    </p>
+    <p><strong>Reflection 5: Thinking Ahead</strong></p>
+    <p>
+        Imagine your robot is driving toward an obstacle. What information might
+        it need to store and update to decide when to stop?
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Lesson Complete!</h2>
+    <p>
+        Congratulations! You now know how to use variables to make your Python
+        programs more flexible.
+    </p>
+    <p>
+        You've learned how to store information, work with different data types,
+        update values, perform calculations, and choose names that make your
+        code easier to understand.
+    </p>
+    <p>
+        In <strong>Lesson 3: Comparisons and Decisions</strong>, you'll discover
+        how Python can compare information and choose what to do based on the
+        results.
+    </p>
+    <p>
+        You'll be taking another important step toward programming a robot that
+        can respond to its surroundings.
+    </p>
+    <p>Ready to continue? Head to Lesson 3!</p>
+</section>
+
+{% endblock %}

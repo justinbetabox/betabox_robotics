@@ -1,0 +1,1092 @@
+{% extends "learn/lesson.html" %} {% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 3</p>
+    <h2>Comparisons and Decisions</h2>
+    <p>
+        Use the Run Code button beneath each editor to execute your program and
+        see its output. Predict the result before you run each example, then
+        change values and test your predictions. Each editor is a separate
+        program. Your changes are not saved automatically yet.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Teaching Your Program to Make Decisions</h2>
+    <p>
+        So far, your Python programs have followed instructions from top to
+        bottom. You've learned how to display information, perform calculations,
+        and store values in variables.
+    </p>
+    <p>
+        But what happens when a program needs to choose between different
+        actions?
+    </p>
+    <p>
+        Imagine your Betabox car is driving toward a wall. Continuing forward
+        without considering what's ahead would probably result in a collision.
+    </p>
+    <p>Instead, the car needs to answer questions about its surroundings.</p>
+    <ul>
+        <li>Is an obstacle nearby?</li>
+        <li>Is the battery running low?</li>
+        <li>Is the car ready to begin its mission?</li>
+    </ul>
+    <p>
+        The answers to these questions can help the program decide what to do
+        next.
+    </p>
+    <p>
+        In this lesson, you'll learn how to give your programs the ability to
+        make decisions.
+    </p>
+    <p><strong>Your goals for this lesson</strong></p>
+    <p>By the end, you'll be able to:</p>
+    <ul>
+        <li>Compare numbers and variables.</li>
+        <li>Understand the results of Boolean expressions.</li>
+        <li>
+            Use <code>if</code>, <code>else</code>, and
+            <code>elif</code> statements.
+        </li>
+        <li>Organize instructions using indentation.</li>
+        <li>
+            Combine conditions using <code>and</code>, <code>or</code>, and
+            <code>not</code>.
+        </li>
+        <li>
+            Create programs that respond differently to changing information.
+        </li>
+    </ul>
+    <p>You won't need your physical robot for this lesson.</p>
+</section>
+
+<section class="page-section">
+    <h2>Asking Questions With Comparisons</h2>
+    <p>A comparison is an expression that asks a question about two values.</p>
+    <p>For example:</p>
+    <pre><code>12 &gt; 8
+</code></pre>
+    <p>This expression asks whether 12 is greater than 8.</p>
+    <p>Python evaluates the expression and produces:</p>
+    <pre><code>True
+</code></pre>
+    <p>What if we reversed the numbers?</p>
+    <pre><code>8 &gt; 12
+</code></pre>
+    <p>The result would be:</p>
+    <pre><code>False
+</code></pre>
+    <p>
+        Remember Booleans from the previous lesson? Comparisons are one of the
+        main ways programs generate Boolean values.
+    </p>
+    <h3>Comparison Operators</h3>
+    <p>Python provides six common comparison operators.</p>
+    <table>
+        <thead>
+            <tr>
+                <th><strong>Operator</strong></th>
+                <th><strong>Meaning</strong></th>
+                <th><strong>Example</strong></th>
+                <th><strong>Result</strong></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>==</td>
+                <td>Equal to</td>
+                <td>6 == 6</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>!=</td>
+                <td>Not equal to</td>
+                <td>4 != 9</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>&lt;</td>
+                <td>Less than</td>
+                <td>3 &lt; 7</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>&gt;</td>
+                <td>Greater than</td>
+                <td>5 &gt; 10</td>
+                <td>False</td>
+            </tr>
+            <tr>
+                <td>&lt;=</td>
+                <td>Less than or equal to</td>
+                <td>8 &lt;= 8</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>&gt;=</td>
+                <td>Greater than or equal to</td>
+                <td>2 &gt;= 5</td>
+                <td>False</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        These operators allow Python to evaluate information and determine
+        whether something is true or false.
+    </p>
+    <h3>Assignment Is Not Comparison</h3>
+    <p>
+        Pay special attention to the difference between <code>=</code> and
+        <code>==</code>.
+    </p>
+    <p>
+        In the previous lesson, you learned how to assign values to variables.
+    </p>
+    <pre><code>speed = 30
+</code></pre>
+    <p>This instruction assigns the value 30 to <code>speed</code>.</p>
+    <p>However:</p>
+    <pre><code>speed == 30
+</code></pre>
+    <p>
+        This expression asks whether the value stored in <code>speed</code> is
+        equal to 30.
+    </p>
+    <p>
+        A single equals sign assigns information. Two equals signs compare
+        information.
+    </p>
+    <p>Mixing these up is a common mistake when learning Python.</p>
+
+    <div class="learn-activity">
+        <h3>Try it 1: Make comparisons</h3>
+        <p>
+            Predict the six results, then run the program. Change the two
+            numbers so some of your results become different.
+        </p>
+        <p>
+            <strong>Reminder:</strong> Use <code>==</code> to compare two
+            values, not <code>=</code>.
+        </p>
+        <label for="make-comparisons"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="make-comparisons"
+            rows="10"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+a = 9
+b = 12
+
+print("Equal:", a == b)
+print("Not equal:", a != b)
+print("Less than:", a &lt; b)
+print("Greater than:", a &gt; b)
+print("Less than or equal:", a &lt;= b)
+print("Greater than or equal:", a &gt;= b)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Comparing Variables</h2>
+    <p>
+        Comparisons become much more useful when information is stored in
+        variables.
+    </p>
+    <p>Imagine a robot has measured the distance to an object.</p>
+    <pre><code>distance = 35
+
+print(distance &lt; 20)
+</code></pre>
+    <p>
+        Python uses the value stored in <code>distance</code> to evaluate the
+        comparison.
+    </p>
+    <p>
+        Because 35 is not less than 20, the program displays <code>False</code>.
+    </p>
+    <p>
+        However, if the distance changes to 12, the same comparison produces
+        <code>True</code>.
+    </p>
+    <p>
+        The comparison itself doesn't need to change. Only the information being
+        compared changes.
+    </p>
+    <p>
+        This is particularly useful in robotics because sensor measurements are
+        constantly changing.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Making Decisions With If Statements</h2>
+    <p>
+        A comparison can tell us whether something is true or false, but how can
+        we use that information to perform an action?
+    </p>
+    <p>Python provides the <code>if</code> statement.</p>
+    <p>
+        An <code>if</code> statement runs a group of instructions only when its
+        condition is true.
+    </p>
+    <p>For example:</p>
+    <pre><code>temperature = 85
+
+if temperature &gt; 80:
+    print(&quot;Temperature is high!&quot;)
+</code></pre>
+    <p>
+        Python first checks whether <code>temperature</code> is greater than 80.
+    </p>
+    <p>Because the condition is true, Python displays the message.</p>
+    <p>
+        If the temperature were 65 instead, Python would skip that instruction.
+    </p>
+    <p>Nothing would be displayed, and that would be perfectly normal.</p>
+    <p>The program is following the condition you gave it.</p>
+    <h3>Understanding the Structure</h3>
+    <p>An <code>if</code> statement has three important parts.</p>
+    <p><strong>The keyword</strong></p>
+    <p>
+        The word <code>if</code> tells Python that you're describing a
+        condition.
+    </p>
+    <p><strong>The condition</strong></p>
+    <p>
+        The expression following <code>if</code> determines whether the
+        instructions should run.
+    </p>
+    <p><strong>The colon</strong></p>
+    <p>
+        The colon (<code>:</code>) marks the beginning of the instructions
+        associated with the condition.
+    </p>
+    <p>The instructions themselves must be indented.</p>
+</section>
+
+<section class="page-section">
+    <h2>Why Indentation Matters</h2>
+    <p>Indentation refers to the spaces at the beginning of a line of code.</p>
+    <p>
+        Unlike some programming languages, Python uses indentation to understand
+        how instructions are grouped together.
+    </p>
+    <p>Consider this example:</p>
+    <pre><code>temperature = 85
+
+if temperature &gt; 80:
+    print(&quot;Temperature is high!&quot;)
+    print(&quot;Cooling recommended.&quot;)
+
+print(&quot;Temperature check complete.&quot;)
+</code></pre>
+    <p>
+        The first two messages are indented beneath the
+        <code>if</code> statement.
+    </p>
+    <p>They only appear when the temperature is greater than 80.</p>
+    <p>
+        The final message is not indented, so it appears regardless of the
+        temperature.
+    </p>
+    <p>
+        Python programmers typically use four spaces for each level of
+        indentation.
+    </p>
+    <p>
+        Incorrect indentation can cause errors or make your program behave
+        differently than intended.
+    </p>
+    <p>
+        Pay attention to how your code lines up as you complete the editor
+        activities.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 2: Run an instruction conditionally</h3>
+        <p>
+            Run the program, then change <code>distance</code> to 35 and run it
+            again. Which messages disappear? Which message remains?
+        </p>
+        <p>
+            Try indenting the final <code>print()</code> to match the other two.
+            Run the experiment again, then restore its original indentation.
+        </p>
+        <label for="conditional-instructions"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="conditional-instructions"
+            rows="8"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+distance = 12
+
+if distance &lt; 20:
+    print("Object nearby!")
+    print("Slow down.")
+
+print("Distance check finished.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Choosing Between Two Actions</h2>
+    <p>
+        Sometimes you want your program to perform one action when a condition
+        is true and another when it is false.
+    </p>
+    <p>That's where <code>else</code> comes in.</p>
+    <pre><code>distance = 45
+
+if distance &lt; 25:
+    print(&quot;Obstacle nearby.&quot;)
+else:
+    print(&quot;Path is clear.&quot;)
+</code></pre>
+    <p>Python evaluates the condition.</p>
+    <p>If it is true, Python runs the instructions beneath <code>if</code>.</p>
+    <p>Otherwise, Python runs the instructions beneath <code>else</code>.</p>
+    <p>Only one of these two groups of instructions will execute.</p>
+    <h3>What Is a Branch?</h3>
+    <p>Each possible path through a decision is called a branch.</p>
+    <p>You can think of a decision as a fork in a road.</p>
+    <p>
+        Depending on the condition, the program follows one path or the other.
+    </p>
+    <p>
+        In robotics, branching allows the same program to respond appropriately
+        to different situations.
+    </p>
+    <p>
+        A car might continue moving when its path is clear or stop when an
+        obstacle is detected.
+    </p>
+    <p>
+        For now, we'll practice displaying messages instead of controlling
+        motors.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 3: Choose between two actions</h3>
+        <p>
+            Change the distance until you see both possible messages, one at a
+            time. Test exactly 20 as well.
+        </p>
+        <p>
+            Can you make the warning include 20 without changing the threshold?
+        </p>
+        <label for="two-actions"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="two-actions"
+            rows="7"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+distance = 25
+
+if distance &lt; 20:
+    print("Stop!")
+else:
+    print("Path is clear.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <div class="learn-activity">
+        <h3>Your turn: Temperature alert</h3>
+        <p>
+            Create a variable called <code>temperature</code>. Write an
+            <code>if</code> and <code>else</code> statement that displays
+            <code>Temperature is high!</code> when the value is greater than 80,
+            and <code>Temperature is okay.</code> otherwise.
+        </p>
+        <p>Test 75, 80, and 85. Make sure both branches work.</p>
+        <label for="temperature-alert"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="temperature-alert"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Write your temperature alert here.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Making More Than Two Choices</h2>
+    <p>What if your program needs more than two possible responses?</p>
+    <p>
+        Python provides <code>elif</code>, which stands for &quot;else if.&quot;
+    </p>
+    <p>
+        An <code>elif</code> statement lets you check another condition when the
+        previous condition is false.
+    </p>
+    <p>
+        Imagine a program that classifies the amount of charge remaining in a
+        battery.
+    </p>
+    <pre><code>battery_percent = 35
+
+if battery_percent &lt; 10:
+    print(&quot;Battery critical!&quot;)
+elif battery_percent &lt; 40:
+    print(&quot;Battery low.&quot;)
+else:
+    print(&quot;Battery okay.&quot;)
+</code></pre>
+    <p>Python checks the conditions from top to bottom.</p>
+    <p>First, it checks whether the battery percentage is below 10.</p>
+    <p>
+        That condition is false, so it checks whether the percentage is below
+        40.
+    </p>
+    <p>That condition is true, so it displays:</p>
+    <p>Battery low.</p>
+    <p>The remaining branch is skipped.</p>
+    <h3>Why the Order Matters</h3>
+    <p>
+        What would happen if we checked whether the battery percentage was below
+        40 before checking whether it was below 10?
+    </p>
+    <p>A battery percentage of 5 satisfies both conditions.</p>
+    <p>
+        However, Python runs only the first matching branch in an
+        <code>if</code>, <code>elif</code>, and <code>else</code> structure.
+    </p>
+    <p>
+        The program might display the low battery message instead of the more
+        urgent critical battery message.
+    </p>
+    <p>
+        When designing decisions, consider which conditions should be checked
+        first.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 4: Choose between three actions</h3>
+        <p>
+            These pretend battery voltages use example thresholds, not real
+            battery safety settings.
+        </p>
+        <p>
+            Try 6.8, 7.0, 7.2, 7.4, and 7.6. Make each message appear at least
+            once.
+        </p>
+        <p>
+            Now swap the two conditions and their messages. What happens to a
+            reading of 6.8? Restore the original order before moving on.
+        </p>
+        <label for="three-actions"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="three-actions"
+            rows="9"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+battery_voltage = 7.5
+
+if battery_voltage &lt; 7.0:
+    print("Battery critical!")
+elif battery_voltage &lt; 7.4:
+    print("Battery low.")
+else:
+    print("Battery okay.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Using Boolean Variables as Conditions</h2>
+    <p>A condition doesn't always need a comparison.</p>
+    <p>
+        Remember that a Boolean variable already contains either
+        <code>True</code> or <code>False</code>.
+    </p>
+    <p>For example:</p>
+    <pre><code>mission_ready = True
+
+if mission_ready:
+    print(&quot;Mission approved!&quot;)
+</code></pre>
+    <p>
+        Because <code>mission_ready</code> contains <code>True</code>, Python
+        runs the indented instruction.
+    </p>
+    <p>If the value changes to <code>False</code>, Python skips it.</p>
+    <p>You don't need to write:</p>
+    <pre><code>if mission_ready == True:
+</code></pre>
+    <p>
+        Although that comparison is valid, using the Boolean variable directly
+        is simpler and easier to read.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 5: Use Boolean variables</h3>
+        <p>
+            Change <code>car_ready</code> between <code>True</code> and
+            <code>False</code>. Observe which message appears.
+        </p>
+        <p>
+            <strong>Reminder:</strong> Boolean values do not need quotation
+            marks.
+        </p>
+        <label for="boolean-conditions"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="boolean-conditions"
+            rows="7"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+car_ready = True
+
+if car_ready:
+    print("Car is ready!")
+else:
+    print("Car is not ready.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Combining Multiple Conditions</h2>
+    <p>Some decisions depend on more than one piece of information.</p>
+    <p>
+        For example, a robot might need enough battery power and a clear path
+        before beginning a mission.
+    </p>
+    <p>
+        Python allows us to combine conditions using three logical operators:
+        <code>and</code>, <code>or</code>, and <code>not</code>.
+    </p>
+    <h3>And: Both Conditions Must Be True</h3>
+    <p>
+        Use <code>and</code> when all the conditions involved must be true for
+        an action to happen.
+    </p>
+    <pre><code>battery_okay = True
+path_clear = True
+
+if battery_okay and path_clear:
+    print(&quot;Begin mission!&quot;)
+</code></pre>
+    <p>
+        If either variable becomes false, the program will not display the
+        message.
+    </p>
+    <p>Both requirements must be satisfied.</p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Combine conditions with and</h3>
+        <p>
+            Try all four combinations of <code>car_ready</code> and
+            <code>battery_voltage &gt;= 7.4</code>. For the voltage, use 7.2 and
+            7.8. Find the combination that allows the mission to start. These
+            are practice values only.
+        </p>
+        <label for="logical-and"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="logical-and"
+            rows="8"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+battery_voltage = 7.8
+car_ready = True
+
+if battery_voltage &gt;= 7.4 and car_ready:
+    print("Ready to start!")
+else:
+    print("Wait before starting.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <h3>Or: At Least One Condition Must Be True</h3>
+    <p>
+        Use <code>or</code> when any one of the conditions is enough to trigger
+        an action.
+    </p>
+    <pre><code>obstacle_detected = True
+emergency_stop = False
+
+if obstacle_detected or emergency_stop:
+    print(&quot;Stop the car!&quot;)
+</code></pre>
+    <p>
+        The message appears if an obstacle is detected, an emergency stop is
+        requested, or both happen.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Combine conditions with or</h3>
+        <p>
+            Test every combination of the two Boolean variables. Which
+            combination allows the car to continue?
+        </p>
+        <label for="logical-or"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="logical-or"
+            rows="8"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+object_close = True
+battery_low = False
+
+if object_close or battery_low:
+    print("Car should stop.")
+else:
+    print("Car can continue.")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <h3>Not: Reverse a Boolean Value</h3>
+    <p>
+        The operator <code>not</code> reverses the result of a Boolean
+        expression.
+    </p>
+    <p><code>not True</code> produces <code>False</code>.</p>
+    <p><code>not False</code> produces <code>True</code>.</p>
+    <p>For example:</p>
+    <pre><code>path_clear = False
+
+if not path_clear:
+    print(&quot;Find another route.&quot;)
+</code></pre>
+    <p>
+        Because <code>path_clear</code> is false,
+        <code>not path_clear</code> becomes true.
+    </p>
+    <p>The program displays the message.</p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Reverse a condition with not</h3>
+        <p>
+            Run the program twice, once with <code>car_ready</code> set to
+            <code>True</code> and once with it set to <code>False</code>. Notice
+            how <code>not</code> affects the decision.
+        </p>
+        <label for="logical-not"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="logical-not"
+            rows="7"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+car_ready = False
+
+if not car_ready:
+    print("Check the car before starting.")
+else:
+    print("Ready!")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <h3>Comparing Logical Operators</h3>
+    <table>
+        <thead>
+            <tr>
+                <th><strong>First value</strong></th>
+                <th><strong>Second value</strong></th>
+                <th><strong>and</strong></th>
+                <th><strong>or</strong></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>True</td>
+                <td>True</td>
+                <td>True</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>True</td>
+                <td>False</td>
+                <td>False</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>False</td>
+                <td>True</td>
+                <td>False</td>
+                <td>True</td>
+            </tr>
+            <tr>
+                <td>False</td>
+                <td>False</td>
+                <td>False</td>
+                <td>False</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        A table like this is called a truth table. It shows the possible
+        combinations of Boolean values and their results.
+    </p>
+    <p>
+        Understanding these operators will help you create more flexible robot
+        programs.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Testing Your Decisions</h2>
+    <p>Writing a decision is only part of the programming process.</p>
+    <p>
+        You also need to make sure it behaves correctly in different situations.
+    </p>
+    <p>
+        Imagine you've programmed a warning that appears when the distance to an
+        object is less than 20 centimeters.
+    </p>
+    <p>You could test it with three values:</p>
+    <ul>
+        <li>10 centimeters</li>
+        <li>20 centimeters</li>
+        <li>30 centimeters</li>
+    </ul>
+    <p>Notice that the middle value is especially interesting.</p>
+    <p>Is 20 less than 20?</p>
+    <p>No, it isn't.</p>
+    <p>
+        If you wanted the warning to appear at exactly 20 centimeters as well,
+        you would need to use <code>&lt;=</code> instead of <code>&lt;</code>.
+    </p>
+    <p>
+        Values near the point where a decision changes are called boundary
+        values. Testing them can help you discover mistakes that might otherwise
+        go unnoticed.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Test the boundary</h3>
+        <p>
+            The imaginary obstacle warning uses a distance threshold of 20 cm.
+        </p>
+        <p>
+            Try <code>distance</code> values of 15, 20, and 25. Notice what
+            happens at exactly 20. Change <code>&lt;</code> to
+            <code>&lt;=</code> and test again.
+        </p>
+        <label for="test-boundary"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="test-boundary"
+            rows="5"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+distance = 20
+warning_distance = 20
+
+print("Warning:", distance &lt; warning_distance)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Debugging Conditional Statements</h2>
+    <p>When a decision doesn't work as expected, check the following:</p>
+    <ul>
+        <li>Did you use <code>==</code> when comparing values for equality?</li>
+        <li>Did you include a colon after the condition?</li>
+        <li>Are the instructions indented correctly?</li>
+        <li>Are your conditions written in the correct order?</li>
+        <li>Did you use the correct comparison or logical operator?</li>
+    </ul>
+    <p>
+        A program can run without reporting an error and still make the wrong
+        decision.
+    </p>
+    <p>That's why testing different situations is so important.</p>
+
+    <div class="learn-activity">
+        <h3>Debugging lab: Repair the decision</h3>
+        <p>The commented lines below contain a broken conditional statement.</p>
+        <ol>
+            <li>
+                Remove the <code># </code> at the beginning of the two
+                <code>if</code> and <code>print</code> lines.
+            </li>
+            <li>Run the program to see the error.</li>
+            <li>Fix the missing punctuation and indentation. Run it again.</li>
+            <li>
+                Test whether the message disappears when
+                <code>distance</code> is 30.
+            </li>
+        </ol>
+        <p>
+            The broken lines are commented out at first so the starter program
+            can run without errors.
+        </p>
+        <label for="debug-decision"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="debug-decision"
+            rows="5"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+distance = 10
+
+# if distance &lt; 20
+# print("Stop!")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Why Decisions Matter for Your Robot</h2>
+    <p>
+        Without decisions, a robot would simply follow a predetermined set of
+        instructions.
+    </p>
+    <p>
+        It might drive forward, turn, and stop, but it wouldn't necessarily
+        respond to changes in its surroundings.
+    </p>
+    <p>
+        By combining variables, sensor readings, and conditional statements, we
+        can begin creating programs that react to the environment.
+    </p>
+    <p>
+        These skills will eventually help your car avoid obstacles, follow
+        lines, recognize objects, and perform more complex tasks.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Time to Experiment!</h2>
+    <p>
+        You've experimented with comparisons, branches, Boolean expressions,
+        logical operators, and boundary values. Now combine those ideas in a
+        mission-check program.
+    </p>
+    <p>
+        Test your program with different values and make sure every possible
+        branch works. The readings and thresholds used in this activity are
+        practice values, not instructions for operating the physical robot.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Your challenge: Mission Check</h3>
+        <p>
+            Write a program to help an <strong>imaginary</strong> car decide if
+            it is ready to start a mission. Use the variables
+            <code>car_ready</code>, <code>battery_voltage</code>, and
+            <code>distance</code>.
+        </p>
+        <p>Check these requirements <strong>in order</strong>:</p>
+        <ol>
+            <li>
+                If the car is not ready, display <code>Car is not ready.</code>
+            </li>
+            <li>
+                Otherwise, if the battery voltage is below 7.0, display
+                <code>Battery too low.</code>
+            </li>
+            <li>
+                Otherwise, if the distance is below 20, display
+                <code>Obstacle detected.</code>
+            </li>
+            <li>Otherwise, display <code>Ready for mission!</code></li>
+        </ol>
+        <p>
+            Exactly one message should appear per run. Use an <code>if</code>,
+            <code>elif</code>, and <code>else</code> structure.
+        </p>
+        <p>Try these test cases by changing the values in your program:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Car ready</th>
+                    <th style="text-align: right">Battery voltage</th>
+                    <th style="text-align: right">Distance (cm)</th>
+                    <th>Expected message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>False</code></td>
+                    <td style="text-align: right">6.5</td>
+                    <td style="text-align: right">10</td>
+                    <td>Car is not ready.</td>
+                </tr>
+                <tr>
+                    <td><code>True</code></td>
+                    <td style="text-align: right">6.5</td>
+                    <td style="text-align: right">10</td>
+                    <td>Battery too low.</td>
+                </tr>
+                <tr>
+                    <td><code>True</code></td>
+                    <td style="text-align: right">7.5</td>
+                    <td style="text-align: right">10</td>
+                    <td>Obstacle detected.</td>
+                </tr>
+                <tr>
+                    <td><code>True</code></td>
+                    <td style="text-align: right">7.5</td>
+                    <td style="text-align: right">30</td>
+                    <td>Ready for mission!</td>
+                </tr>
+                <tr>
+                    <td><code>True</code></td>
+                    <td style="text-align: right">7.0</td>
+                    <td style="text-align: right">20</td>
+                    <td>Ready for mission!</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            <strong>Extra challenge:</strong> Add a Boolean variable named
+            <code>emergency_stop</code>. If it is true, the program should
+            display <code>Emergency stop!</code> before considering any other
+            condition. Test it when all the other requirements are satisfied.
+        </p>
+        <p>
+            These readings and thresholds are for practice only, not real robot
+            operating or battery safety settings.
+        </p>
+        <label for="mission-check"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="mission-check"
+            rows="7"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Start your mission-check program here.
+car_ready = True
+battery_voltage = 7.5
+distance = 30
+
+# Write your decision statements below.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+    <h3>Final check</h3>
+    <p>
+        Run each completed exercise again. Check that the debugging exercise is
+        fixed and your mission-check program produces the expected message for
+        each of the five test cases. Each run starts fresh, so include all
+        required variables and conditions in the same editor. Correct any
+        unexpected errors before moving on.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Let's Reflect.</h2>
+    <p>
+        Now that you've experimented with Python decisions, think about what you
+        discovered.
+    </p>
+    <p><strong>Reflection 1: Making Comparisons</strong></p>
+    <p>
+        What is the difference between using <code>=</code> and <code>==</code>?
+        Why is that distinction important?
+    </p>
+    <p><strong>Reflection 2: Following Different Paths</strong></p>
+    <p>
+        Describe an example from the activities on this page where changing a
+        variable caused your program to follow a different branch.
+    </p>
+    <p><strong>Reflection 3: Testing Boundaries</strong></p>
+    <p>
+        What happened when you tested a value exactly equal to the number in one
+        of your conditions? How would changing the comparison operator affect
+        the result?
+    </p>
+    <p><strong>Reflection 4: Combining Conditions</strong></p>
+    <p>
+        Describe a situation where a robot should use <code>and</code> and
+        another situation where it should use <code>or</code>.
+    </p>
+    <p><strong>Reflection 5: Your Mission Check</strong></p>
+    <p>
+        How did you test that every possible mission-check message could appear?
+        Why did the order of your conditions matter?
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Lesson Complete!</h2>
+    <p>
+        Congratulations! Your programs can now do more than follow a fixed
+        sequence of instructions.
+    </p>
+    <p>
+        You can compare information, combine conditions, and create programs
+        that make decisions.
+    </p>
+    <p>
+        These skills are essential for building robots that respond to the world
+        around them.
+    </p>
+    <p>
+        In <strong>Lesson 4: Functions, Arguments, and Return Values</strong>,
+        you'll learn how to organize instructions into reusable pieces of code,
+        give them information, and receive results.
+    </p>
+    <p>Ready to continue? Head to Lesson 4!</p>
+</section>
+
+{% endblock %}

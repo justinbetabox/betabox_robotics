@@ -1,0 +1,783 @@
+{% extends "learn/lesson.html" %}
+{% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 5</p>
+    <h2>Loops and Repetition</h2>
+    <p>Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before running an example, then change the code and test your predictions. Each editor is a separate program and starts fresh each time you run it. Your changes are not saved automatically yet.</p>
+</section>
+
+<section class="page-section">
+<h2>Teaching Your Program to Repeat</h2>
+<p>Imagine your Betabox car needs to check for obstacles as it drives around a room.</p>
+<p>Checking for an obstacle once isn't enough. The car needs to keep checking because its surroundings can change at any moment.</p>
+<p>You could write the same instructions hundreds of times, but that would make your program unnecessarily long and difficult to manage.</p>
+<p>Instead, Python allows you to repeat instructions using <strong>loops</strong>.</p>
+<p>Loops are one of the most useful tools in programming. They allow you to perform repetitive tasks, process information, and continue running instructions until something changes.</p>
+<p><strong>Your goals for this lesson</strong></p>
+<p>By the end, you'll be able to:</p>
+<ul>
+<li>Repeat instructions using <code>for</code> loops.</li>
+<li>Generate sequences of numbers using <code>range()</code>.</li>
+<li>Work with loop variables.</li>
+<li>Update variables inside loops.</li>
+<li>Repeat instructions using <code>while</code> loops.</li>
+<li>Stop loops using <code>break</code>.</li>
+<li>Recognize infinite loops and understand how the execution limits stop them.</li>
+<li>Combine loops with conditional statements.</li>
+</ul>
+<p>You won't need your physical robot for this lesson.</p>
+</section>
+
+<section class="page-section">
+<h2>What Is a Loop?</h2>
+<p>A loop is a programming structure that allows a group of instructions to run repeatedly.</p>
+<p>Imagine you want Python to display a message three times.</p>
+<p>You could write:</p>
+<pre><code>print(&quot;Hello!&quot;)
+print(&quot;Hello!&quot;)
+print(&quot;Hello!&quot;)
+</code></pre>
+<p>This works, but what if you wanted to display the message 100 times?</p>
+<p>Writing 100 separate instructions would take a lot of time.</p>
+<p>Instead, you could write:</p>
+<pre><code>for number in range(100):
+    print(&quot;Hello!&quot;)
+</code></pre>
+<p>Python repeats the indented instruction 100 times.</p>
+<p>With just two lines of code, you've accomplished something that would otherwise require 100 separate instructions.</p>
+<p>Loops make programs shorter, more flexible, and easier to update.</p>
+</section>
+
+<section class="page-section">
+<h2>Your First For Loop</h2>
+<p>A <code>for</code> loop is especially useful when you know how many times you want something to repeat or when you want to work through a group of values.</p>
+<p>Consider this example:</p>
+<pre><code>for number in range(3):
+    print(&quot;Mission in progress!&quot;)
+</code></pre>
+<p>The message appears three times.</p>
+<p>Let's explore the different parts of this instruction.</p>
+<p><strong>The <code>for</code> keyword</strong></p>
+<p>This tells Python that you're creating a loop.</p>
+<p><strong>The loop variable</strong></p>
+<p>The variable <code>number</code> receives a different value during each repetition.</p>
+<p><strong>The <code>in</code> keyword</strong></p>
+<p>This tells Python where to get those values.</p>
+<p><strong>The <code>range()</code> function</strong></p>
+<p>This provides a sequence of numbers for the loop to work through.</p>
+<p><strong>The colon and indentation</strong></p>
+<p>Just like conditional statements and functions, loops use a colon followed by indented instructions.</p>
+<p>Each time the loop repeats, Python executes the instructions inside it.</p>
+<p>One repetition of a loop is called an <strong>iteration</strong>.</p>
+
+<div class="learn-activity">
+    <h3>Try it 1: Repeat a message</h3>
+<p>Run the example. Change the loop so the message appears six times, then only once. What happens when you use <code>range(0)</code>?</p>
+    <label for="repeat-message"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="repeat-message"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+for step in range(3):
+    print("Checking systems...")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Understanding Range</h2>
+<p>The <code>range()</code> function provides a sequence of integers.</p>
+<p>For example:</p>
+<pre><code>range(5)
+</code></pre>
+<p>Provides the following values:</p>
+<p>0, 1, 2, 3, 4</p>
+<p>Notice that the sequence begins at 0 and ends at 4.</p>
+<p>Even though the number 5 isn't included, there are still five values in the sequence.</p>
+<p>This means a loop using <code>range(5)</code> runs five times.</p>
+<h3>Why Does Python Start at Zero?</h3>
+<p>Python often starts counting positions at zero.</p>
+<p>Imagine four objects arranged in a row.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Position</strong></th>
+<th><strong>0</strong></th>
+<th><strong>1</strong></th>
+<th><strong>2</strong></th>
+<th><strong>3</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+</tr>
+</tbody>
+</table>
+<p>The first object is at position 0 because you don't need to move forward from the starting position to reach it.</p>
+<p>The second object is one position away, the third is two positions away, and so on.</p>
+<p>This convention is called <strong>zero-based indexing</strong>.</p>
+<p>You'll encounter it again when learning about collections of information in Lesson 6.</p>
+<h3>Choosing a Starting Value</h3>
+<p>You can also give <code>range()</code> two arguments to choose where the sequence begins and ends.</p>
+<pre><code>for number in range(1, 6):
+    print(number)
+</code></pre>
+<p>This produces:</p>
+<p>1, 2, 3, 4, 5</p>
+<p>When you write <code>range(start, stop)</code>, Python begins at the starting value and stops before reaching the stopping value.</p>
+<p>The stopping value itself is not included.</p>
+<p>Keep this in mind when deciding how many times you want a loop to run.</p>
+
+<div class="learn-activity">
+    <h3>Try it 2: Choose your sequence</h3>
+<p>Predict the first and last numbers produced by each loop. Run the program to check your predictions.</p>
+<p>Change the second loop so it displays the numbers 3 through 7. Then try a range with the same starting and stopping value.</p>
+<p><strong>Reminder:</strong> The stopping value is excluded.</p>
+    <label for="choose-sequence"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="choose-sequence"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+for number in range(4):
+    print(number)
+
+print("Next sequence:")
+
+for number in range(2, 5):
+    print(number)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Working With the Loop Variable</h2>
+<p>A loop variable changes automatically during each iteration.</p>
+<p>Consider this program:</p>
+<pre><code>for step in range(1, 4):
+    print(&quot;Starting step&quot;, step)
+</code></pre>
+<p>The output is:</p>
+<p>Starting step 1</p>
+<p>Starting step 2</p>
+<p>Starting step 3</p>
+<p>Python assigns a new value to <code>step</code> each time the loop repeats.</p>
+<p>This allows the same instructions to work with different information.</p>
+<p>You can also use the loop variable in calculations.</p>
+<pre><code>for number in range(1, 5):
+    print(number * 2)
+</code></pre>
+<p>Python doubles each number in the sequence.</p>
+<p>The results are 2, 4, 6, and 8.</p>
+<p>Instead of writing a separate calculation for every number, the loop performs each calculation automatically.</p>
+
+<div class="learn-activity">
+    <h3>Experiment: Calculate with each value</h3>
+<p>The loop displays a planned speed setting for each stage of an imaginary mission. Change the calculation so the settings are 5, 10, 15, and 20.</p>
+<p>These are numbers for practice, not motor commands.</p>
+    <label for="calculate-stage"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="calculate-stage"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+for stage in range(1, 5):
+    speed = stage * 10
+    print("Stage", stage, "Speed setting:", speed)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Repeating Multiple Instructions</h2>
+<p>A loop can contain more than one instruction.</p>
+<pre><code>for step in range(1, 4):
+    print(&quot;Starting step&quot;, step)
+    print(&quot;Step complete&quot;)
+
+print(&quot;Mission complete!&quot;)
+</code></pre>
+<p>Both indented instructions repeat during each iteration.</p>
+<p>The final instruction is outside the loop because it isn't indented.</p>
+<p>It only runs once, after the loop finishes.</p>
+<p>Indentation determines which instructions belong to the loop, so pay close attention to the structure of your code.</p>
+
+<div class="learn-activity">
+    <h3>Try it 3: Work with the loop variable</h3>
+<p>Run this simulated mission sequence. Add another indented message that displays the current step multiplied by 10.</p>
+<p>Move the last message inside the loop and run it again. Observe how the output changes, then move it back.</p>
+    <label for="mission-steps"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="mission-steps"
+        rows="6"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+for step in range(1, 4):
+    print("Beginning step", step)
+    print("Step complete")
+
+print("All steps complete!")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Updating Variables Inside Loops</h2>
+<p>Remember how you learned to update variables in Lesson 2?</p>
+<p>Loops allow you to perform those updates repeatedly.</p>
+<p>Imagine a robot earns two points every time it completes a task.</p>
+<pre><code>score = 0
+
+for task in range(3):
+    score = score + 2
+
+print(&quot;Final score:&quot;, score)
+</code></pre>
+<p>Let's follow what happens.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Iteration</strong></th>
+<th><strong>Score</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the loop</td>
+<td>0</td>
+</tr>
+<tr>
+<td>First iteration</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Second iteration</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Third iteration</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>Each iteration uses the current value of <code>score</code>, adds two, and stores the result.</p>
+<p>By the time the loop finishes, the variable contains the final score.</p>
+<p>This pattern is useful for counting events, keeping track of totals, and processing measurements.</p>
+<p>Notice that <code>score = 0</code> appears before the loop. If we placed it inside the loop, the score would reset during every iteration instead of accumulating.</p>
+
+<div class="learn-activity">
+    <h3>Try it 4: Keep a running total</h3>
+<p>Predict the final total. Run the code, then change the number of tasks and the points earned per task.</p>
+<p>Experiment by printing <code>total</code> inside the loop to watch it change. Keep the initialization outside the loop.</p>
+    <label for="running-total"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="running-total"
+        rows="7"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+total = 0
+
+for task in range(4):
+    total = total + 3
+
+print("Points earned:", total)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Repeating While Something Is True</h2>
+<p>A <code>for</code> loop is useful when you have a sequence of values to work through.</p>
+<p>But sometimes you don't know exactly how many repetitions your program will need.</p>
+<p>Imagine your robot is waiting for an obstacle to move out of its path. It doesn't know how long that will take.</p>
+<p>Instead of repeating a fixed number of times, it could continue checking while the obstacle remains nearby.</p>
+<p>Python provides a different type of loop for situations like this: the <code>while</code> loop.</p>
+</section>
+
+<section class="page-section">
+<h2>Your First While Loop</h2>
+<p>A <code>while</code> loop repeats instructions as long as its condition remains true.</p>
+<pre><code>count = 0
+
+while count &lt; 3:
+    print(&quot;Count:&quot;, count)
+    count = count + 1
+</code></pre>
+<p>Python checks the condition before each iteration.</p>
+<p>If the condition is true, Python runs the indented instructions.</p>
+<p>If the condition is false, Python skips or exits the loop.</p>
+<p>Let's follow this example step by step.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Current count</strong></th>
+<th><strong>Is count less than 3?</strong></th>
+<th><strong>Action</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>True</td>
+<td>Display 0 and increase count</td>
+</tr>
+<tr>
+<td>1</td>
+<td>True</td>
+<td>Display 1 and increase count</td>
+</tr>
+<tr>
+<td>2</td>
+<td>True</td>
+<td>Display 2 and increase count</td>
+</tr>
+<tr>
+<td>3</td>
+<td>False</td>
+<td>Exit the loop</td>
+</tr>
+</tbody>
+</table>
+<p>Unlike a <code>for</code> loop using <code>range()</code>, this <code>while</code> loop requires us to update the counting variable ourselves.</p>
+<p>Without that update, the condition might never become false.</p>
+
+<div class="learn-activity">
+    <h3>Try it 5: Repeat while a condition is true</h3>
+<p>Before you run the program, predict the last displayed attempt number and the value of <code>attempt</code> after the loop finishes.</p>
+<p>Change the condition so the program performs five attempts. Then change the starting value to 10 and observe what happens.</p>
+<p><strong>Reminder:</strong> Keep the update inside the loop so the condition can eventually become false.</p>
+    <label for="repeat-while"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="repeat-while"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+attempt = 1
+
+while attempt &lt;= 3:
+    print("Attempt:", attempt)
+    attempt = attempt + 1
+
+print("Final attempt variable:", attempt)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+<div class="learn-activity">
+    <h3>Your turn: Count upward</h3>
+<p>Write a <code>while</code> loop that starts with <code>count = 0</code>, displays the current value, and increases it by one each time. Stop when <code>count</code> reaches 5.</p>
+<p>Expected output:</p>
+<pre><code>0
+1
+2
+3
+4
+</code></pre>
+<p>Check that the counter update is indented inside the loop before running your code.</p>
+    <label for="count-up"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="count-up"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# Write your counting loop here.</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>For Loops Versus While Loops</h2>
+<p>Both types of loops repeat instructions, but they're useful in different situations.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Loop</strong></th>
+<th><strong>When to use it</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>for</td>
+<td>You know how many times to repeat or have a group of values</td>
+<td>Repeat a task five times</td>
+</tr>
+<tr>
+<td>while</td>
+<td>Repetition depends on a condition</td>
+<td>Keep checking until an obstacle moves</td>
+</tr>
+</tbody>
+</table>
+<p>Sometimes either type of loop could solve the same problem.</p>
+<p>Choosing the right one can make your code easier to understand and maintain.</p>
+</section>
+
+<section class="page-section">
+<h2>Infinite Loops</h2>
+<p>What happens if a <code>while</code> loop's condition never becomes false?</p>
+<p>Consider this example:</p>
+<pre><code>count = 0
+
+while count &lt; 3:
+    print(count)
+</code></pre>
+<p>There's something missing.</p>
+<p>The value of <code>count</code> never changes!</p>
+<p>Because <code>count</code> remains 0, the condition is always true. The loop continues repeating until something interrupts it.</p>
+<p>This is called an <strong>infinite loop</strong>.</p>
+<p>Infinite loops can happen accidentally, but programmers sometimes create them intentionally.</p>
+<p>For example, a robot might need to continuously check its sensors while it's operating.</p>
+<p>However, it's important to have a reliable way to stop a running program, especially when physical hardware is involved.</p>
+<h3>When a program runs too long</h3>
+<p>Each editor on this page runs its program independently. Betabox currently limits a Python run to 10 seconds and also limits how much output a program can produce. If a program runs continuously, the execution service stops it when one of those limits is reached.</p>
+<p>Output appears after the run finishes. If the time limit is reached, you'll see the output collected so far and an execution-time-limit message. There is not yet a manual Stop Code button.</p>
+<p>You can then correct the loop and run the program again. A new run starts from the beginning.</p>
+<p>Later, when working with your car, you'll also learn how to stop its motors safely. Stopping Python code alone should not be treated as a guarantee that physical movement has stopped.</p>
+
+<div class="learn-activity">
+    <h3>Optional experiment: Observe the execution time limit</h3>
+<p>This example contains an intentionally endless loop. It is commented out so you can safely run the starter program.</p>
+<ol>
+<li>Remove the <code># </code> from all four code lines below.</li>
+<li>Run the program. It prints one message per second internally, but the editor displays output only after execution finishes.</li>
+<li>Observe the execution-time-limit message when the runner stops the program after about 10 seconds.</li>
+<li>Comment out all four lines again before continuing.</li>
+</ol>
+<p>The <code>time.sleep(1)</code> instruction waits for one second between messages. You'll learn more about imports in Lesson 7.</p>
+<p>This experiment only prints text. Never use an unbounded movement loop as a stopping experiment with the physical car.</p>
+    <label for="execution-time-limit"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="execution-time-limit"
+        rows="5"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# import time
+# while True:
+#     print("Running...")
+#     time.sleep(1)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Stopping a Loop With Break</h2>
+<p>Python also provides a way to exit a loop from within the program itself.</p>
+<p>The <code>break</code> keyword immediately exits the current loop.</p>
+<pre><code>count = 0
+
+while True:
+    print(count)
+
+    if count == 3:
+        break
+
+    count = count + 1
+
+print(&quot;Loop stopped!&quot;)
+</code></pre>
+<p>The condition <code>True</code> would normally cause this loop to repeat indefinitely.</p>
+<p>However, once <code>count</code> reaches 3, the conditional statement executes <code>break</code>.</p>
+<p>Python exits the loop and continues with the instructions that follow it.</p>
+<p>You can use <code>break</code> inside both <code>for</code> and <code>while</code> loops.</p>
+<p>This is particularly helpful when your program needs to stop repeating as soon as a specific event occurs.</p>
+
+<div class="learn-activity">
+    <h3>Try it 6: Exit a for loop with break</h3>
+<p>Predict how many checks will appear. Change the target check number and run the example again.</p>
+<p>The loop includes a maximum of 10 checks. Try a target of 12 to see what happens when the target is never reached.</p>
+    <label for="break-for"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="break-for"
+        rows="11"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+target = 3
+
+for check in range(1, 11):
+    print("Check:", check)
+
+    if check == target:
+        print("Target reached!")
+        break
+
+print("Checks finished.")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+<div class="learn-activity">
+    <h3>Try it 7: Break out of a while loop</h3>
+<p>Run this example. Change the stopping value from 4 to 2 and observe which numbers appear.</p>
+<p>Keep the counter update and the <code>break</code> condition reachable. Use a stopping value between 1 and 10.</p>
+    <label for="break-while"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="break-while"
+        rows="12"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+count = 0
+stop_at = 4
+
+while True:
+    count = count + 1
+    print("Checking:", count)
+
+    if count &gt;= stop_at or count &gt;= 10:
+        break
+
+print("Done!")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Combining Loops and Decisions</h2>
+<p>Loops become even more powerful when combined with conditional statements.</p>
+<p>Imagine your program receives several distance measurements from a sensor.</p>
+<pre><code>distances = [50, 35, 18, 10]
+
+for distance in distances:
+    if distance &lt; 20:
+        print(&quot;Obstacle detected!&quot;)
+    else:
+        print(&quot;Path is clear.&quot;)
+</code></pre>
+<p>For now, think of <code>distances</code> as a group of values. You'll learn more about the square brackets in Lesson 6.</p>
+<p>The loop examines each measurement.</p>
+<p>During every iteration, the conditional statement decides which message to display.</p>
+<p>This introduces an important pattern in robotics:</p>
+<ol>
+<li>Receive information.</li>
+<li>Evaluate the information.</li>
+<li>Decide what to do.</li>
+<li>Repeat.</li>
+</ol>
+<p>Many robotic systems use variations of this pattern to respond to their surroundings.</p>
+<p>The distance measurements and threshold in this example are imaginary practice values. No physical robot is being controlled.</p>
+
+<div class="learn-activity">
+    <h3>Try it 8: Check simulated sensor readings</h3>
+<p>These four pretend distance readings represent an object getting closer. Don't worry about the square brackets yet; you'll learn about lists in Lesson 6.</p>
+<p>Run the program. Change one reading to exactly 20 and observe the message. Then add <code>break</code> inside the obstacle branch so the program stops checking at the first detected obstacle.</p>
+<p>How many readings does the program process after your change?</p>
+    <label for="simulated-sensor"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="simulated-sensor"
+        rows="10"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+distances = [60, 30, 15, 8]
+
+for distance in distances:
+    print("Distance:", distance, "cm")
+
+    if distance &lt; 20:
+        print("Obstacle detected!")
+    else:
+        print("Path is clear.")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Debugging Loops</h2>
+<p>When a loop doesn't behave as expected, consider these questions:</p>
+<ul>
+<li>Did you include a colon at the end of the loop declaration?</li>
+<li>Are the instructions inside the loop indented correctly?</li>
+<li>Does <code>range()</code> generate the values you expected?</li>
+<li>Are you updating the correct variable?</li>
+<li>Can your <code>while</code> condition eventually become false?</li>
+<li>Does your <code>break</code> statement execute at the right time?</li>
+</ul>
+<p>A helpful debugging technique is to display the value of a variable during every iteration.</p>
+<p>This allows you to see how the program changes as it runs and helps you identify where something goes wrong.</p>
+
+<div class="learn-activity">
+    <h3>Debugging lab: Fix the loop</h3>
+<p>The commented code should display 0, 1, and 2. Uncomment both lines and correct the two mistakes. Run the program to test your fix.</p>
+<p>Once it works, change the loop to display five numbers instead.</p>
+    <label for="debug-loop"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="debug-loop"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# for number in range(3)
+# print(number)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+</section>
+
+<section class="page-section">
+<h2>Your final challenge: Countdown Program</h2>
+<p>You've experimented with different types of loops, changed the number of repetitions, updated variables, and processed simulated sensor readings. Now put those skills together in a countdown for an imaginary mission launch.</p>
+
+<div class="learn-activity">
+    <h3>Build your countdown</h3>
+<p>Your program must:</p>
+<ol>
+<li>Set <code>countdown</code> to 5.</li>
+<li>Use a <code>while</code> loop to display the current countdown value while it is greater than 0.</li>
+<li>Subtract 1 from <code>countdown</code> during each iteration.</li>
+<li>Display <code>&quot;Go!&quot;</code> once, after the loop finishes.</li>
+</ol>
+<p>Expected output:</p>
+<pre><code>5
+4
+3
+2
+1
+Go!
+</code></pre>
+<p><strong>Test your program:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Starting value</th>
+<th>Expected output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>5, 4, 3, 2, 1, Go!</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3, 2, 1, Go!</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1, Go!</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Go! only</td>
+</tr>
+</tbody>
+</table>
+<p>Change the starting value to test each case. Before running your solution, check that the countdown decreases inside the loop and the launch message is outside it.</p>
+<p><strong>Extra challenge:</strong> Try writing a second countdown using a <code>for</code> loop and subtraction instead of <code>while</code>.</p>
+    <label for="countdown"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="countdown"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# Write your countdown program here.</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+<h3>Final check</h3>
+<p>Finish your exercises and repair the debugging example. Make sure the optional endless loop is fully commented out again. Test your countdown with all four starting values, then restore the starting value to 5. Run each completed editor again and check for unexpected errors before moving on.</p>
+</section>
+
+<section class="page-section">
+<h2>Let's Reflect.</h2>
+<p>You've now experimented with programs that repeat instructions automatically.</p>
+<p>Think about what you discovered while completing the activities on this page.</p>
+<p><strong>Reflection 1: Choosing a Loop</strong></p>
+<p>What is the difference between a <code>for</code> loop and a <code>while</code> loop? Describe a situation where you would use each one.</p>
+<p><strong>Reflection 2: Working With Range</strong></p>
+<p>What happened when you changed the starting and stopping values of <code>range()</code>? Did the stopping value ever appear in the output?</p>
+<p><strong>Reflection 3: Knowing When to Stop</strong></p>
+<p>What could happen if you forgot to update a variable inside a <code>while</code> loop? What happens when a program reaches the execution time limit? How could you fix the loop so it stops by itself?</p>
+<p><strong>Reflection 4: Your Countdown</strong></p>
+<p>How did your countdown program know when to stop? What happened when you changed its starting value?</p>
+<p><strong>Reflection 5: Thinking Like a Robot</strong></p>
+<p>Imagine your car needs to continuously check for obstacles. How could you combine a loop and a conditional statement to help the car respond to its surroundings?</p>
+</section>
+
+<section class="page-section">
+<h2>Lesson Complete!</h2>
+<p>Congratulations! Your Python programs can now repeat instructions, process multiple values, and continue working until a condition changes.</p>
+<p>Loops will become an important part of making your Betabox car behave intelligently and respond to the world around it.</p>
+<p>In <strong>Lesson 6: Lists and Collections</strong>, you'll discover how to organize groups of information and use loops to process multiple values in a single program.</p>
+<p>Ready to continue? Head to Lesson 6!</p>
+</section>
+
+{% endblock %}

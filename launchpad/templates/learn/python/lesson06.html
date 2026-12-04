@@ -1,0 +1,840 @@
+{% extends "learn/lesson.html" %}
+{% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 6</p>
+    <h2>Lists and Collections</h2>
+    <p>Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before running an example, then change the code and test your predictions. Each editor is a separate program and starts fresh each time you run it. Your changes are not saved automatically yet.</p>
+</section>
+
+<section class="page-section">
+<h2>Organizing Information</h2>
+<p>Throughout this unit, you've used variables to store information in your Python programs.</p>
+<p>But what happens when you need to store an entire group of values?</p>
+<p>Imagine your Betabox car collects five distance measurements while exploring a room. You could create a separate variable for every measurement, but what if your car collected 100 measurements instead?</p>
+<p>Managing all those individual variables would quickly become difficult.</p>
+<p>Python provides a better way to organize related information using <strong>collections</strong>.</p>
+<p>In this lesson, you'll explore lists and become familiar with two other useful collections: tuples and dictionaries.</p>
+<p><strong>Your goals for this lesson</strong></p>
+<p>By the end, you'll be able to:</p>
+<ul>
+<li>Create lists containing multiple values.</li>
+<li>Access items using indexes.</li>
+<li>Determine the length of a collection.</li>
+<li>Change and add items in a list.</li>
+<li>Process collections using loops.</li>
+<li>Recognize the differences between lists, tuples, and dictionaries.</li>
+<li>Analyze a collection of simulated sensor readings.</li>
+</ul>
+<p>You won't need your physical robot for this lesson.</p>
+
+</section>
+
+<section class="page-section">
+<h2>What Is a List?</h2>
+<p>A list is a collection that stores multiple values together under one name.</p>
+<p>Imagine your robot collects three distance measurements.</p>
+<p>Instead of creating three separate variables, you could write:</p>
+<pre><code>distances = [42, 36, 28]
+</code></pre>
+<p>You've just created a list!</p>
+<p>The variable <code>distances</code> contains three numbers. Each number is separated by a comma, and the entire collection is surrounded by square brackets.</p>
+<p>Each individual value in a list is called an <strong>item</strong> or <strong>element</strong>.</p>
+<p>You can display the entire list by writing:</p>
+<pre><code>print(distances)
+</code></pre>
+<p>Python displays:</p>
+<pre><code>[42, 36, 28]
+</code></pre>
+<p>Lists make it possible to organize and process related information without creating a separate variable for every value.</p>
+
+</section>
+
+<section class="page-section">
+<h2>What Can a List Contain?</h2>
+<p>Lists aren't limited to numbers. They can contain different kinds of information.</p>
+<p>Here is a list of whole numbers:</p>
+<pre><code>speeds = [20, 40, 60]
+</code></pre>
+<p>Here is a list of strings:</p>
+<pre><code>directions = [&quot;left&quot;, &quot;forward&quot;, &quot;right&quot;]
+</code></pre>
+<p>Here is a list of Booleans:</p>
+<pre><code>sensor_states = [True, False, True]
+</code></pre>
+<p>Python even allows different data types within the same list.</p>
+<p>However, lists are often easier to work with when their items represent the same kind of information.</p>
+<p>For example, a collection of distance measurements would typically contain numbers rather than a mixture of numbers and unrelated text.</p>
+
+<div class="learn-activity">
+    <h3>Try it 1: Create collections</h3>
+<p>Run the program. Add a fourth item to each list and run it again. Choose a value of the same type as the other items.</p>
+    <label for="create-collections"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="create-collections"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+speeds = [15, 25, 35]
+colors = ["yellow", "purple", "orange"]
+sensor_states = [False, True, False]
+
+print(speeds)
+print(colors)
+print(sensor_states)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Accessing Individual Items</h2>
+<p>Sometimes you'll want to work with an entire list. Other times, you'll only need one particular item.</p>
+<p>Python identifies each item in a list using its position, called an <strong>index</strong>.</p>
+<p>Remember zero-based indexing from Lesson 5?</p>
+<p>Python begins counting positions at zero.</p>
+<p>Consider this list:</p>
+<pre><code>colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]
+</code></pre>
+<p>Each item has an index:</p>
+<table>
+<thead>
+<tr>
+  <th><strong>Index</strong></th>
+  <th><strong>0</strong></th>
+  <th><strong>1</strong></th>
+  <th><strong>2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Value</td>
+  <td>red</td>
+  <td>green</td>
+  <td>blue</td>
+</tr>
+</tbody>
+</table>
+<p>To access an individual item, write the variable name followed by its index inside square brackets.</p>
+<pre><code>print(colors[0])
+</code></pre>
+<p>The output is:</p>
+<p>red</p>
+<p>If you wanted to access the second item, you would use:</p>
+<pre><code>print(colors[1])
+</code></pre>
+<p>The output would be:</p>
+<p>green</p>
+<p>Notice that the second item has an index of 1, not 2.</p>
+<p>This is one of the most important details to remember when working with lists.</p>
+
+<div class="learn-activity">
+    <h3>Try it 2: Pick a reading</h3>
+<p>Predict the three outputs before running. Then change the indexes so the readings appear in their original order. Try adding another measurement and displaying it too.</p>
+    <label for="pick-reading"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="pick-reading"
+        rows="6"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+sensor_values = [315, 420, 275]
+
+print(sensor_values[2])
+print(sensor_values[0])
+print(sensor_values[1])</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Finding the Length of a List</h2>
+<p>Sometimes you need to know how many items a collection contains.</p>
+<p>In Lesson 4, you used the <code>len()</code> function to determine the length of a string.</p>
+<p>The same function works with lists.</p>
+<pre><code>distances = [42, 36, 28, 15]
+
+print(len(distances))
+</code></pre>
+<p>The output is:</p>
+<p>4</p>
+<p>The list contains four items.</p>
+<p>However, its nonnegative indexes are 0, 1, 2, and 3.</p>
+<p>The length of a nonempty list is always one greater than its final nonnegative index.</p>
+<p>This means you can calculate the final index using:</p>
+<pre><code>len(distances) - 1
+</code></pre>
+
+<div class="learn-activity">
+    <h3>Try it 3: Find the final item</h3>
+<p>Add or remove an item from <code>readings</code> while keeping at least one item. Does the final line still display the last reading?</p>
+    <label for="final-item"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="final-item"
+        rows="6"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+readings = [24, 38, 51, 63]
+
+print("Number of readings:", len(readings))
+print("Final index:", len(readings) - 1)
+print("Final reading:", readings[len(readings) - 1])</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>What Happens When an Index Doesn't Exist?</h2>
+<p>Imagine you have this list:</p>
+<pre><code>colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]
+</code></pre>
+<p>What would happen if you tried to access <code>colors[3]</code>?</p>
+<p>Although the list contains three items, none of them has an index of 3.</p>
+<p>Python would report an error called an <code>IndexError</code>.</p>
+<p>This means you've requested a position that doesn't exist.</p>
+<p>When you encounter an <code>IndexError</code>, check how many items the collection contains and remember that indexing starts at zero.</p>
+<p>You'll practice identifying and correcting this mistake in the editor below.</p>
+
+<div class="learn-activity">
+    <h3>Debugging lab: Fix a missing index</h3>
+<p>The commented instruction should display the first reading. Remove the <code># </code> before <code>print()</code> and run the program. Read the error and fix the index. Once it works, display all three readings individually.</p>
+    <label for="debug-index"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="debug-index"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+sensor_values = [150, 300, 225]
+
+# print(sensor_values[3])</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Changing Items in a List</h2>
+<p>Lists are designed to be changed.</p>
+<p>Imagine you've created a collection of planned speed settings for your robot.</p>
+<pre><code>speeds = [20, 40, 60]
+</code></pre>
+<p>You decide that the second speed should be 30 instead of 40.</p>
+<p>You can update that individual item using its index.</p>
+<pre><code>speeds[1] = 30
+
+print(speeds)
+</code></pre>
+<p>The updated list is:</p>
+<pre><code>[20, 30, 60]
+</code></pre>
+<p>Notice that the other items remain unchanged.</p>
+<p>Just as you can assign a new value to a variable, you can assign a new value to a particular position in a list.</p>
+
+<div class="learn-activity">
+    <h3>Try it 4: Edit a list</h3>
+<p>Run the example and compare the two outputs. Change the assignment so it updates the third speed instead.</p>
+    <label for="edit-list"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="edit-list"
+        rows="7"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+speeds = [15, 25, 35]
+print("Before:", speeds)
+
+speeds[1] = 45
+
+print("After:", speeds)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+<div class="learn-activity">
+    <h3>Your turn: Change two items</h3>
+<p>Use two index assignments to change the first value to <code>15</code> and the third to <code>35</code>. Leave the middle value alone. Expected output: <code>[15, 20, 35]</code>.</p>
+    <label for="change-values"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="change-values"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+values = [10, 20, 30]
+
+# Change the first value here.
+
+# Change the third value here.
+
+print(values)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Adding New Items</h2>
+<p>Sometimes your program needs to collect additional information as it runs.</p>
+<p>Python provides a tool called <code>append()</code> that adds a new item to the end of a list.</p>
+<pre><code>distances = [42, 36]
+
+distances.append(28)
+
+print(distances)
+</code></pre>
+<p>The result is:</p>
+<pre><code>[42, 36, 28]
+</code></pre>
+<p>The original items remain in the collection, and the new item appears at the end.</p>
+<h3>What Is a Method?</h3>
+<p>Notice how we called <code>append()</code>:</p>
+<pre><code>distances.append(28)
+</code></pre>
+<p>The period (<code>.</code>) tells Python to access a tool associated with the value stored in <code>distances</code>.</p>
+<p>Here, <code>append()</code> is a tool provided by the list itself, rather than a built-in function like <code>print()</code>.</p>
+<p>A function associated with an object is called a <strong>method</strong>.</p>
+<p>You'll see this same pattern frequently when programming your Betabox car. Many of its commands will involve calling methods associated with a robot object.</p>
+
+</section>
+
+<section class="page-section">
+<h2>Starting With an Empty List</h2>
+<p>A list doesn't need to contain any information when it's first created.</p>
+<p>You can create an empty list using:</p>
+<pre><code>readings = []
+</code></pre>
+<p>Your program can then add information whenever it becomes available.</p>
+<pre><code>readings.append(35)
+readings.append(29)
+readings.append(17)
+
+print(readings)
+</code></pre>
+<p>The result is:</p>
+<pre><code>[35, 29, 17]
+</code></pre>
+<p>This is particularly useful when you don't know how much information your program will collect ahead of time.</p>
+<p>For example, a robot could begin with an empty list and add a new distance measurement each time it checks its surroundings.</p>
+
+<div class="learn-activity">
+    <h3>Try it 5: Collect new readings</h3>
+<p>Predict the output and run the program. Add two more <code>append()</code> instructions before the final two lines. Run again and compare the list and its length. Each run starts with an empty list, so running the unchanged code twice does not accumulate readings.</p>
+    <label for="collect-readings"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="collect-readings"
+        rows="7"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+readings = []
+print("Starting list:", readings)
+
+readings.append(37)
+print(readings)
+print("Total readings:", len(readings))</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Looping Through a List</h2>
+<p>Lists become especially useful when combined with loops.</p>
+<p>In Lesson 5, you used <code>for</code> loops and <code>range()</code> to repeat instructions.</p>
+<p>A <code>for</code> loop can also work directly with a list.</p>
+<pre><code>directions = [&quot;left&quot;, &quot;forward&quot;, &quot;right&quot;]
+
+for direction in directions:
+    print(direction)
+</code></pre>
+<p>The output is:</p>
+<p>left</p>
+<p>forward</p>
+<p>right</p>
+<p>Each time the loop repeats, Python takes the next item from the list and assigns it to the loop variable.</p>
+<p>You don't need to specify how many times the loop should repeat. Python automatically works through every item in the collection.</p>
+<p>If you add more directions to the list, the same loop will process them without requiring any changes.</p>
+<p>This makes loops a powerful tool for working with collections of different sizes.</p>
+
+<div class="learn-activity">
+    <h3>Try it 6: Process a sequence</h3>
+<p>Add two more directions to the list. Does the loop need to change? These are text labels, not movement commands.</p>
+    <label for="process-sequence"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="process-sequence"
+        rows="5"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+directions = ["forward", "left", "right"]
+
+for direction in directions:
+    print("Next direction:", direction)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Building Lists With Loops</h2>
+<p>Loops can also help you create collections.</p>
+<p>Imagine you want a list containing the first four multiples of five, beginning with zero.</p>
+<p>Rather than entering every number yourself, you could write:</p>
+<pre><code>numbers = []
+
+for number in range(4):
+    numbers.append(number * 5)
+
+print(numbers)
+</code></pre>
+<p>The result is:</p>
+<pre><code>[0, 5, 10, 15]
+</code></pre>
+<p>Each iteration performs a calculation and adds the result to the list.</p>
+<p>Notice how several concepts you've already learned work together:</p>
+<ul>
+<li>Variables store information.</li>
+<li>Loops repeat instructions.</li>
+<li>Calculations produce new values.</li>
+<li>Lists collect the results.</li>
+</ul>
+<p>Combining these tools allows you to solve increasingly complicated problems.</p>
+
+<div class="learn-activity">
+    <h3>Try it 7: Generate a collection</h3>
+<p>Experiment with the number of repetitions and the value added on each iteration. Predict your resulting list before running.</p>
+    <label for="generate-collection"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="generate-collection"
+        rows="7"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+numbers = []
+
+for number in range(4):
+    numbers.append(number + 2)
+
+print(numbers)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+<div class="learn-activity">
+    <h3>Your turn: Build a list</h3>
+<p>Create an empty list named <code>readings</code>. Use a <code>for</code> loop with <code>range(5)</code> to add <code>number * 10</code> each time. Display the finished list. Expected output: <code>[0, 10, 20, 30, 40]</code>.</p>
+    <label for="build-list"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="build-list"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# Build your list here.</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Analyzing Information With Loops and Decisions</h2>
+<p>Imagine your robot has collected several distance measurements.</p>
+<p>Your program needs to determine whether any of those measurements represent a nearby obstacle.</p>
+<pre><code>distances = [65, 40, 15, 30]
+
+for distance in distances:
+    print(&quot;Distance:&quot;, distance)
+
+    if distance &lt; 20:
+        print(&quot;Obstacle detected!&quot;)
+</code></pre>
+<p>Python examines each distance individually.</p>
+<p>Whenever a distance is less than 20, the program displays an additional warning.</p>
+<p>The program doesn't need a separate conditional statement for every measurement. The loop applies the same decision to every item.</p>
+<p>This is a simple example of <strong>data analysis</strong>, which involves examining information to discover something useful.</p>
+<p>The measurements and threshold here are imaginary training values. Your physical car will not move during this activity.</p>
+
+<div class="learn-activity">
+    <h3>Try it 8: Simulate a sensor check</h3>
+<p>Change the distances and test values just below, exactly at, and just above the practice threshold of 20 cm. Which produce a warning? These are simulated readings, not hardware commands.</p>
+    <label for="simulate-sensor"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="simulate-sensor"
+        rows="7"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+distances = [55, 19, 20, 21]
+
+for distance in distances:
+    print("Distance:", distance, "cm")
+    if distance &lt; 20:
+        print("Obstacle detected!")</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Meet the Tuple</h2>
+<p>Lists aren't the only way to organize groups of values.</p>
+<p>Another useful Python collection is called a <strong>tuple</strong>.</p>
+<p>Tuples look similar to lists, but they're commonly written using parentheses.</p>
+<pre><code>position = (10, 20, 30)
+</code></pre>
+<p>Just like a list, a tuple can contain multiple values.</p>
+<p>You can access individual items using indexes:</p>
+<pre><code>print(position[0])
+</code></pre>
+<p>You can also determine its length using <code>len()</code> or process its items using a loop.</p>
+<h3>How Are Tuples Different?</h3>
+<p>The most important difference is that tuples cannot have their individual items replaced after they are created.</p>
+<p>Lists are mutable, meaning their contents can be changed.</p>
+<p>Tuples are immutable, meaning their items cannot be reassigned.</p>
+<p>Tuples are useful for representing groups of values that belong together, such as coordinates or a set of measurements returned by a sensor.</p>
+<p>You don't need to master tuples just yet. For now, focus on recognizing them and understanding how to access their values.</p>
+
+<div class="learn-activity">
+    <h3>Try it 9: Explore a tuple</h3>
+<p>Change an index to select a different reading. Add another value inside the tuple definition and see how the loop behaves.</p>
+    <label for="tuple-example"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="tuple-example"
+        rows="8"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+sensor_values = (120, 250, 180)
+
+print("Type:", type(sensor_values))
+print("Selected reading:", sensor_values[1])
+
+for value in sensor_values:
+    print(value)</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Meet the Dictionary</h2>
+<p>Lists and tuples organize information using numbered positions.</p>
+<p>Sometimes it's more useful to organize information using descriptive names.</p>
+<p>Python provides another collection called a <strong>dictionary</strong>.</p>
+<p>Consider this example:</p>
+<pre><code>robot_info = {
+    &quot;name&quot;: &quot;Explorer&quot;,
+    &quot;speed&quot;: 30,
+    &quot;ready&quot;: True
+}
+</code></pre>
+<p>A dictionary is surrounded by curly brackets and contains pairs of information.</p>
+<p>Each pair consists of a <strong>key</strong> and a <strong>value</strong>.</p>
+<p>In this example:</p>
+<table>
+<thead>
+<tr>
+  <th><strong>Key</strong></th>
+  <th><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>&quot;name&quot;</td>
+  <td>&quot;Explorer&quot;</td>
+</tr>
+<tr>
+  <td>&quot;speed&quot;</td>
+  <td>30</td>
+</tr>
+<tr>
+  <td>&quot;ready&quot;</td>
+  <td>True</td>
+</tr>
+</tbody>
+</table>
+<p>Instead of using a numbered index, you access information using its key.</p>
+<pre><code>print(robot_info[&quot;name&quot;])
+</code></pre>
+<p>The output is:</p>
+<p>Explorer</p>
+<p>Similarly:</p>
+<pre><code>print(robot_info[&quot;speed&quot;])
+</code></pre>
+<p>The output is:</p>
+<p>30</p>
+<p>Dictionaries can make programs easier to understand because the keys describe what each value represents.</p>
+<p>Later, you may encounter dictionaries containing information returned by your robot's sensors or vision system.</p>
+
+<div class="learn-activity">
+    <h3>Try it 10: Explore a dictionary</h3>
+<p>Change the selected key in the first <code>print()</code> that accesses the dictionary. Then edit the dictionary’s initial speed and run it again.</p>
+    <label for="dictionary-example"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="dictionary-example"
+        rows="11"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+car_info = {
+    "name": "Scout",
+    "speed": 25,
+    "ready": True,
+}
+
+print(type(car_info))
+print(car_info["name"])
+print(car_info["speed"])
+print(car_info["ready"])</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+
+</section>
+
+<section class="page-section">
+<h2>Comparing Python Collections</h2>
+<p>You've now been introduced to three different ways of organizing information.</p>
+<table>
+<thead>
+<tr>
+  <th><strong>Feature</strong></th>
+  <th><strong>List</strong></th>
+  <th><strong>Tuple</strong></th>
+  <th><strong>Dictionary</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Common symbols</td>
+  <td>[]</td>
+  <td>()</td>
+  <td>{}</td>
+</tr>
+<tr>
+  <td>Access items using</td>
+  <td>Indexes</td>
+  <td>Indexes</td>
+  <td>Keys</td>
+</tr>
+<tr>
+  <td>Can replace individual values?</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Example use</td>
+  <td>Distance readings</td>
+  <td>Coordinates</td>
+  <td>Robot information</td>
+</tr>
+</tbody>
+</table>
+<p>There are many more things you can do with Python collections, but these basics will prepare you for the activities ahead.</p>
+<p>When choosing a collection, consider how you want to organize and access your information.</p>
+
+</section>
+
+<section class="page-section">
+<h2>Common Collection Mistakes</h2>
+<p>As you begin using collections, watch for a few common mistakes.</p>
+<p><strong>Using an incorrect index</strong></p>
+<p>Remember that the first item is at index 0. Check that the requested position exists.</p>
+<p><strong>Forgetting commas</strong></p>
+<p>Items in a list or tuple must be separated correctly.</p>
+<p><strong>Using incorrect brackets</strong></p>
+<p>Lists normally use square brackets, tuples commonly use parentheses, and dictionaries use curly brackets.</p>
+<p><strong>Confusing indexes and keys</strong></p>
+<p>Lists and tuples use numbered positions. Dictionaries use keys to identify values.</p>
+<p><strong>Trying to change a tuple</strong></p>
+<p>If you need to replace individual items in a collection, a list may be a better choice.</p>
+<p>When working with an unfamiliar collection, displaying it with <code>print()</code> can help you understand its structure.</p>
+
+</section>
+
+<section class="page-section">
+<h2>Why Collections Matter for Robotics</h2>
+<p>Robots often work with large amounts of information.</p>
+<p>Your Betabox car might need to remember:</p>
+<ul>
+<li>A series of distance measurements.</li>
+<li>Multiple readings from its grayscale sensors.</li>
+<li>A sequence of sounds to play.</li>
+<li>Information about objects detected by its camera.</li>
+<li>A collection of movements that form a complete route.</li>
+</ul>
+<p>Collections give you a way to organize that information and work with it efficiently.</p>
+<p>Combined with loops, functions, and conditional statements, they provide the foundation for many more advanced robotics programs.</p>
+
+</section>
+
+<section class="page-section">
+<h2>Final Challenge: Sensor Reading Analyzer</h2>
+<p>Imagine your car collected these distances in centimeters: <code>[45, 32, 18, 27, 12]</code>.</p>
+<p>Write a program that:</p>
+<ol>
+<li>Stores the readings in a list named <code>distances</code>.</li>
+<li>Displays the number of readings.</li>
+<li>Uses a <code>for</code> loop to display every distance.</li>
+<li>Displays <code>Obstacle detected!</code> whenever a reading is below 20.</li>
+<li>Counts those detections and displays the total after the loop.</li>
+</ol>
+<p><strong>Hint:</strong> Start your obstacle counter at zero before the loop. Update it only when the warning condition is true.</p>
+<p>Each qualifying reading counts as one detection in this simulation, even if multiple readings could represent the same real object. These are imaginary readings, not hardware commands.</p>
+
+<div class="learn-activity">
+    <h3>Your program</h3>
+<p>Use the requirements above to write and test your own analyzer.</p>
+    <label for="sensor-analyzer"><strong>Python</strong></label>
+    <textarea
+        class="learn-editor"
+        id="sensor-analyzer"
+        rows="4"
+        cols="60"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+    >
+# Write your Sensor Reading Analyzer here.</textarea>
+    <p><button class="button" type="button" disabled>Run Code</button></p>
+    <p><strong>Output</strong></p>
+    <pre class="learn-output" aria-live="polite">Ready.</pre>
+</div>
+<h3>Test your analyzer</h3>
+<p>Change only your list of distances and rerun your program for these cases. Check the number of readings, warning messages, and final count.</p>
+<table>
+<thead>
+<tr>
+  <th>Distances (cm)</th>
+  <th style="text-align:right">Readings</th>
+  <th style="text-align:right">Expected detections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>[45, 32, 18, 27, 12]</code></td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td><code>[19, 20, 21]</code></td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td><code>[5, 10, 15]</code></td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td><code>[20, 30, 50]</code></td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td><code>[]</code></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Run your program twice with the same list. Make sure the count doesn't carry over from the previous run. Restore the original readings when finished.</p>
+<h3>Before you finish</h3>
+<p>Complete both practice exercises and the final challenge. Make sure your debugging exercise no longer causes an error. Run each completed editor independently and check for unexpected errors. Your edits are not saved automatically yet; copy any code you want to keep before leaving the page.</p>
+
+</section>
+
+<section class="page-section">
+<h2>Let's Reflect.</h2>
+<p>You've now experimented with several ways of organizing information in Python.</p>
+<p>Think about what you discovered while completing the activities on this page.</p>
+<p><strong>Reflection 1: Organizing Information</strong></p>
+<p>Why might storing several sensor measurements in a list be more useful than creating a separate variable for every measurement?</p>
+<p><strong>Reflection 2: Working With Indexes</strong></p>
+<p>What caused the <code>IndexError</code> in your debugging exercise, and how did you correct it?</p>
+<p><strong>Reflection 3: Choosing a Collection</strong></p>
+<p>What is one important difference between a list, a tuple, and a dictionary? When might you use each one?</p>
+<p><strong>Reflection 4: Your Sensor Reading Analyzer</strong></p>
+<p>How many obstacles did your original program detect? What happened when you changed the distance measurements?</p>
+<p><strong>Reflection 5: Combining Your Skills</strong></p>
+<p>Which Python concepts from earlier lessons did you use to complete the final challenge? How did those concepts work together?</p>
+
+</section>
+
+<section class="page-section">
+<h2>Lesson Complete!</h2>
+<p>Congratulations! You can now organize information using lists, tuples, and dictionaries, and process collections using loops and decisions.</p>
+<p>You've brought together many of the Python skills you've learned so far in your Sensor Reading Analyzer.</p>
+<p>In <strong>Lesson 7: Imports and Libraries</strong>, you'll discover how to extend your programs using reusable tools and meet the Betabox Robotics library you'll use in Unit 2.</p>
+<p>Ready to continue? Head to Lesson 7!</p>
+</section>
+
+{% endblock %}

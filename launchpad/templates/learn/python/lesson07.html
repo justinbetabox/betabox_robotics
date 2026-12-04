@@ -1,0 +1,1002 @@
+{% extends "learn/lesson.html" %} {% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 7</p>
+    <h2>Imports and Libraries</h2>
+    <p>
+        Use the Run Code button beneath each editor to execute your program and
+        see its output. Predict what will happen before running an example, then
+        change the code and test your predictions. Each editor is a separate
+        program and starts fresh each time you run it. Your changes are not
+        saved automatically yet.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Expanding Your Programming Toolbox</h2>
+    <p>
+        Throughout this unit, you've learned how to write instructions, store
+        information, make decisions, create functions, repeat tasks, and
+        organize collections of information.
+    </p>
+    <p>
+        But what happens when you need your program to do something more
+        complicated?
+    </p>
+    <p>
+        Imagine you want to work with a camera, communicate with a sensor, or
+        control a robot's motors.
+    </p>
+    <p>
+        Writing all the code needed to perform these tasks from scratch would
+        take a lot of time.
+    </p>
+    <p>
+        Fortunately, Python allows you to use tools that other programmers have
+        already created.
+    </p>
+    <p>
+        In this lesson, you'll discover how to access these tools using imports,
+        modules, and libraries.
+    </p>
+    <p><strong>Your goals for this lesson</strong></p>
+    <p>By the end, you'll be able to:</p>
+    <ul>
+        <li>Understand what modules and libraries provide.</li>
+        <li>Import modules into your Python programs.</li>
+        <li>Access functions and values from imported modules.</li>
+        <li>Import specific tools from a module.</li>
+        <li>Recognize different import styles.</li>
+        <li>Understand how imports work in independent Python editors.</li>
+        <li>Recognize the library you'll use to program your Betabox car.</li>
+    </ul>
+    <p>You won't need your physical robot for this lesson.</p>
+</section>
+
+<section class="page-section">
+    <h2>Python Has More Tools Than You Think</h2>
+    <p>You've already used several functions that come with Python.</p>
+    <p>These include:</p>
+    <ul>
+        <li><code>print()</code> to display information.</li>
+        <li><code>len()</code> to determine length.</li>
+        <li><code>type()</code> to identify data types.</li>
+        <li><code>abs()</code> to calculate absolute values.</li>
+        <li><code>round()</code> to round numbers.</li>
+    </ul>
+    <p>
+        These are called built-in functions because Python makes them available
+        automatically.
+    </p>
+    <p>
+        However, Python contains many additional tools that aren't automatically
+        available by name when you begin writing a program.
+    </p>
+    <p>These tools are organized into modules.</p>
+</section>
+
+<section class="page-section">
+    <h2>What Is a Module?</h2>
+    <p>
+        A module is a unit of Python code that provides functions, values, and
+        other tools your program can use.
+    </p>
+    <p>
+        Think of a module as a toolbox designed for a particular kind of work.
+    </p>
+    <p>
+        Just as a mechanical toolbox might contain screwdrivers, wrenches, and
+        pliers, a Python module might contain several functions designed for
+        related tasks.
+    </p>
+    <p>For example, Python includes a module called <code>math</code>.</p>
+    <p>
+        The <code>math</code> module provides tools for performing mathematical
+        operations beyond basic addition, subtraction, multiplication, and
+        division.
+    </p>
+    <p>
+        Other modules provide tools for working with dates, generating random
+        numbers, and performing many additional tasks.
+    </p>
+    <p>
+        Before we can use the tools inside a module, we need to tell Python that
+        our program needs them.
+    </p>
+    <p>This is called importing.</p>
+</section>
+
+<section class="page-section">
+    <h2>Importing a Module</h2>
+    <p>
+        Python uses the <code>import</code> keyword to make a module available
+        to your program.
+    </p>
+    <p>For example:</p>
+    <pre><code>import math
+</code></pre>
+    <p>
+        This instruction makes the <code>math</code> module available under the
+        name <code>math</code>.
+    </p>
+    <p>If you run this instruction by itself, you won't see any output.</p>
+    <p>That's perfectly normal!</p>
+    <p>
+        Python has made the module available, but we haven't asked it to display
+        anything yet.
+    </p>
+    <p>We can now access the mathematical tools that the module provides.</p>
+
+    <div class="learn-activity">
+        <h3>Try it 1: Import your first module</h3>
+        <p>
+            Run this program. Does anything appear in the output? An import by
+            itself does not display information.
+        </p>
+        <label for="import-math"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="import-math"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+import math</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Using Tools From a Module</h2>
+    <p>Imagine you want to calculate the square root of a number.</p>
+    <p>
+        The square root of a number is a value that, when multiplied by itself,
+        produces the original number.
+    </p>
+    <p>For example, the square root of 64 is 8 because:</p>
+    <p>8 × 8 = 64</p>
+    <p>
+        Python's <code>math</code> module contains a function called
+        <code>sqrt()</code> that performs this calculation.
+    </p>
+    <p>Once you've imported the module, you can use it like this:</p>
+    <pre><code>import math
+
+answer = math.sqrt(64)
+
+print(answer)
+</code></pre>
+    <p>The output is:</p>
+    <p>8.0</p>
+    <p>Notice how the function call is written:</p>
+    <pre><code>math.sqrt(64)
+</code></pre>
+    <p>The name <code>math</code> tells Python which module you want to use.</p>
+    <p>
+        The period (<code>.</code>) connects the module to the tool you're
+        accessing.
+    </p>
+    <p>
+        The name <code>sqrt</code> identifies the function, and the parentheses
+        contain its argument.
+    </p>
+    <p>You can read this instruction as:</p>
+    <p>Use the square root function from the math module.</p>
+    <p>
+        This way of accessing tools will appear frequently when you begin
+        programming your robot.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 2: Use an imported function</h3>
+        <p>
+            Run the example. Change the number to <code>121</code>, then
+            <code>144</code>, and predict the result before each run. Notice
+            that the import is included in this editor too.
+        </p>
+        <label for="square-root"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="square-root"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+import math
+
+print(math.sqrt(81))</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>One Module, Many Tools</h2>
+    <p>A module can provide many different functions.</p>
+    <p>Here are three examples from Python's <code>math</code> module.</p>
+    <table>
+        <thead>
+            <tr>
+                <th><strong>Function</strong></th>
+                <th><strong>Purpose</strong></th>
+                <th><strong>Example</strong></th>
+                <th><strong>Result</strong></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>math.sqrt()</td>
+                <td>Calculates a square root</td>
+                <td>math.sqrt(36)</td>
+                <td>6.0</td>
+            </tr>
+            <tr>
+                <td>math.floor()</td>
+                <td>Rounds down to an integer</td>
+                <td>math.floor(7.9)</td>
+                <td>7</td>
+            </tr>
+            <tr>
+                <td>math.ceil()</td>
+                <td>Rounds up to an integer</td>
+                <td>math.ceil(7.1)</td>
+                <td>8</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        After importing <code>math</code>, you can access all three functions
+        without importing the module again.
+    </p>
+    <pre><code>import math
+
+print(math.sqrt(9))
+print(math.floor(5.7))
+print(math.ceil(5.7))
+</code></pre>
+    <p>
+        Each function performs a different task, but all three belong to the
+        same module.
+    </p>
+    <p>You don't need to memorize every function that a module provides.</p>
+    <p>
+        Learning how to discover and use the right tools is an important part of
+        becoming a programmer.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Explore the math toolbox</h3>
+        <p>
+            Compare how <code>floor()</code> and <code>ceil()</code> handle the
+            same number.
+        </p>
+        <ul>
+            <li>
+                Change <code>measurement</code> to <code>3.9</code>, then
+                <code>3.0</code>.
+            </li>
+            <li>Try <code>-3.2</code>. Predict both results before running.</li>
+            <li>Change <code>number</code> to another nonnegative number.</li>
+        </ul>
+        <label for="math-toolbox"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="math-toolbox"
+            rows="9"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+import math
+
+number = 49
+measurement = 6.4
+
+print("Square root:", math.sqrt(number))
+print("Floor:", math.floor(measurement))
+print("Ceiling:", math.ceil(measurement))</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Modules Can Provide Values Too</h2>
+    <p>
+        Modules don't just contain functions. They can also provide useful
+        values.
+    </p>
+    <p>
+        For example, the <code>math</code> module contains an approximation of
+        the mathematical constant pi (π).
+    </p>
+    <p>You can access it using:</p>
+    <pre><code>import math
+
+print(math.pi)
+</code></pre>
+    <p>The output begins with:</p>
+    <p>3.141592653589793</p>
+    <p>Notice that <code>math.pi</code> doesn't have parentheses.</p>
+    <p>That's because <code>pi</code> is a value rather than a function.</p>
+    <p>Compare these two expressions:</p>
+    <pre><code>math.sqrt(25)
+math.pi
+</code></pre>
+    <p>The first calls a function.</p>
+    <p>The second accesses a value.</p>
+    <p>
+        Recognizing this distinction will help you understand other Python
+        modules and libraries.
+    </p>
+    <h3>Combining Module Values With Calculations</h3>
+    <p>
+        Once you've accessed a value from a module, you can use it in your
+        program just like other values.
+    </p>
+    <p>
+        For example, the circumference of a circle can be calculated by
+        multiplying its diameter by pi.
+    </p>
+    <pre><code>import math
+
+diameter = 10
+
+circumference = math.pi * diameter
+
+print(circumference)
+</code></pre>
+    <p>
+        Python uses the value provided by the <code>math</code> module to
+        perform the calculation.
+    </p>
+    <p>This saves us from having to type an approximation of pi ourselves.</p>
+    <p>
+        You'll use a similar approach in your final challenge to calculate the
+        area of a circle.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 3: Use a value from a module</h3>
+        <p>
+            Run the program to find the circumference of a circle. The diameter
+            is measured in centimeters. Change the diameter to <code>12</code>,
+            then double it and compare the results.
+        </p>
+        <label for="circumference"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="circumference"
+            rows="8"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+import math
+
+diameter = 6
+circumference = math.pi * diameter
+
+print("Pi:", math.pi)
+print("Circumference:", round(circumference, 2), "cm")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <div class="learn-activity">
+        <h3>Your turn: Square root calculator</h3>
+        <p>Write your own code:</p>
+        <ol>
+            <li>Import <code>math</code>.</li>
+            <li>
+                Store <code>81</code> in a variable named <code>number</code>.
+            </li>
+            <li>
+                Calculate its square root using <code>math.sqrt()</code> and
+                save the result as <code>answer</code>.
+            </li>
+            <li>Display <code>answer</code>.</li>
+        </ol>
+        <p>
+            Your result should be <code>9.0</code>. Change
+            <code>number</code> to <code>144</code> and check for
+            <code>12.0</code>.
+        </p>
+        <label for="square-root-calculator"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="square-root-calculator"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Write your square root calculator here.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Importing a Specific Tool</h2>
+    <p>
+        Sometimes your program only needs one particular function from a module.
+    </p>
+    <p>
+        Instead of importing the entire module under its name, Python allows you
+        to make a specific tool available directly.
+    </p>
+    <p>For example:</p>
+    <pre><code>from math import sqrt
+
+print(sqrt(49))
+</code></pre>
+    <p>
+        The instruction <code>from math import sqrt</code> tells Python to make
+        the <code>sqrt</code> function available directly.
+    </p>
+    <p>
+        Because we've imported the function by name, we can call
+        <code>sqrt()</code> without writing <code>math.</code> first.
+    </p>
+    <p>
+        Both approaches accomplish the same calculation, but they make different
+        names available in your program.
+    </p>
+    <h3>Comparing Import Styles</h3>
+    <table>
+        <thead>
+            <tr>
+                <th><strong>Import instruction</strong></th>
+                <th><strong>Function call</strong></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>import math</td>
+                <td>math.sqrt(49)</td>
+            </tr>
+            <tr>
+                <td>from math import sqrt</td>
+                <td>sqrt(49)</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Both styles are valid Python.</p>
+    <p>
+        Importing a module under its name makes it easy to see where a function
+        comes from.
+    </p>
+    <p>
+        Importing a specific function directly can make your code shorter when
+        you only need a particular tool.
+    </p>
+    <p>
+        The important thing is to understand how your import statement affects
+        the way you access that tool later.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 4: Import a specific function</h3>
+        <p>
+            Both calculations use the same starting value. Run the program and
+            compare their results. Change <code>number</code> to
+            <code>169</code>. Then add a third calculation using
+            <code>sqrt()</code> directly with a different nonnegative argument.
+        </p>
+        <label for="direct-import"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="direct-import"
+            rows="8"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+import math
+from math import sqrt
+
+number = 100
+
+print("Module:", math.sqrt(number))
+print("Direct import:", sqrt(number))</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <div class="learn-activity">
+        <h3>Experiment: Know what you are importing</h3>
+        <p>
+            Predict which names you can use after the two import statements. Run
+            the program. Try changing the second import to
+            <code>from math import ceil</code> and replacing the corresponding
+            function call with <code>ceil(4.2)</code>.
+        </p>
+        <label for="import-names"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="import-names"
+            rows="6"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+import math
+from math import floor
+
+print(math.ceil(4.2))
+print(floor(4.2))</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Where Should Imports Go?</h2>
+    <p>
+        Programmers usually place imports near the beginning of their programs.
+    </p>
+    <p>For example:</p>
+    <pre><code>import math
+
+number = 100
+result = math.sqrt(number)
+
+print(result)
+</code></pre>
+    <p>
+        Organizing code this way makes it easy to see which modules a program
+        depends on before reading the rest of its instructions.
+    </p>
+    <p>
+        As your programs become more advanced, you might see several import
+        statements grouped together at the beginning.
+    </p>
+    <p>These imports tell you which additional tools the program needs.</p>
+</section>
+
+<section class="page-section">
+    <h2>Import Once, Use Many Times</h2>
+    <p>
+        You don't need to import a module every time you call one of its
+        functions.
+    </p>
+    <p>
+        Once you've imported <code>math</code>, you can continue using its tools
+        during the same program run.
+    </p>
+    <p>Each editor on this page runs as a separate Python program.</p>
+    <p>
+        Every time you click Run Code, Python starts fresh. Imports, variables,
+        and functions from another editor or earlier run are not available
+        automatically. Include the necessary imports at the beginning of each
+        editor that needs them. Within that editor, you can use the imported
+        tools as many times as you like.
+    </p>
+    <p>
+        If Python reports that a module name isn't defined, check whether you've
+        included the necessary import in that program.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Modules and Libraries</h2>
+    <p>You'll often hear programmers use the words module and library.</p>
+    <p>
+        Although these terms are related, they describe slightly different
+        ideas.
+    </p>
+    <p><strong>Module</strong></p>
+    <p>
+        A unit of Python code that provides reusable functions, values, or other
+        tools.
+    </p>
+    <p><strong>Library</strong></p>
+    <p>
+        A broader collection of reusable code that may contain multiple modules
+        and other components.
+    </p>
+    <p>
+        Think of a module as one toolbox and a library as a collection of
+        toolboxes.
+    </p>
+    <p>
+        Python comes with a large collection of modules called the
+        <strong>standard library</strong>.
+    </p>
+    <p>The <code>math</code> module is part of this collection.</p>
+    <p>
+        Other libraries can be installed separately to give Python additional
+        capabilities.
+    </p>
+    <p>These libraries can provide tools for:</p>
+    <ul>
+        <li>Creating graphics and animations.</li>
+        <li>Processing images and video.</li>
+        <li>Working with large amounts of information.</li>
+        <li>Communicating with other computers.</li>
+        <li>Reading electronic sensors.</li>
+        <li>Controlling robotic hardware.</li>
+    </ul>
+    <p>
+        Libraries are one of the reasons Python is used in so many different
+        fields.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Meet the Betabox Robotics Library</h2>
+    <p>
+        The Betabox platform includes a Python library designed specifically for
+        programming your robot.
+    </p>
+    <p>It's called <code>betabox_robotics</code>.</p>
+    <p>
+        This library contains the tools that allow your Python programs to
+        communicate with your car's hardware.
+    </p>
+    <p>Soon, you'll encounter this import statement:</p>
+    <pre><code>from betabox_robotics import BetaboxCar
+</code></pre>
+    <p>
+        You already know enough Python to understand what this instruction
+        means.
+    </p>
+    <p>
+        From the <code>betabox_robotics</code> library, import
+        <code>BetaboxCar</code>.
+    </p>
+    <p>
+        <code>BetaboxCar</code> provides the main programming interface you'll
+        use to interact with your car.
+    </p>
+    <p>In Unit 2, you'll use the library to perform tasks such as:</p>
+    <ul>
+        <li>Driving forward and backward.</li>
+        <li>Adjusting the steering.</li>
+        <li>Measuring distances.</li>
+        <li>Reading sensor information.</li>
+        <li>Playing sounds.</li>
+        <li>Working with the camera.</li>
+    </ul>
+    <p>
+        Instead of writing the complicated code needed to communicate with each
+        electronic component, you'll use the tools provided by the library.
+    </p>
+    <p>This allows you to concentrate on designing your robot's behavior.</p>
+    <p>We'll explore how to use <code>BetaboxCar</code> in Unit 2.</p>
+
+    <div class="learn-activity">
+        <h3>Preview: Read a Betabox import</h3>
+        <p>
+            Identify the library name and the name being imported. This is a
+            preview of Unit 2, not a hardware exercise. Leave the import
+            commented out for now; hardware support in these editors will be
+            introduced later.
+        </p>
+        <label for="betabox-preview"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="betabox-preview"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# from betabox_robotics import BetaboxCar</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Debugging Import Problems</h2>
+    <p>
+        Sometimes Python reports an error when you try to use an imported tool.
+    </p>
+    <p>Here are two common errors to recognize.</p>
+    <h3>NameError</h3>
+    <p>Suppose you try to run:</p>
+    <pre><code>print(math.sqrt(36))
+</code></pre>
+    <p>
+        If you haven't imported <code>math</code>, Python may report a
+        <code>NameError</code>.
+    </p>
+    <p>
+        Python doesn't recognize the name <code>math</code> because it hasn't
+        been made available in your current program.
+    </p>
+    <p>
+        Adding and running the appropriate import statement solves this problem.
+    </p>
+    <p>
+        You might also encounter this error if you've used one import style but
+        written a function call that belongs to another.
+    </p>
+    <h3>ModuleNotFoundError</h3>
+    <p>Imagine you try to import a module that Python can't find.</p>
+    <p>Python may report a <code>ModuleNotFoundError</code>.</p>
+    <p>
+        This could happen because the module's name is misspelled or because the
+        required library isn't installed in your Python environment.
+    </p>
+    <p>
+        The standard-library modules used in these activities already come with
+        Python, so you do not need to install anything. The Betabox Robotics
+        library will be explored in Unit 2.
+    </p>
+    <h3>A Helpful Debugging Strategy</h3>
+    <p>When an imported tool doesn't work, check:</p>
+    <ul>
+        <li>Is the module name spelled correctly?</li>
+        <li>Have you executed the import statement?</li>
+        <li>Are you using the correct function name?</li>
+        <li>Does your function call match the import style?</li>
+        <li>Is the module available in your Python environment?</li>
+    </ul>
+    <p>These checks can help you identify many common import problems.</p>
+
+    <div class="learn-activity">
+        <h3>Debugging lab: Missing import</h3>
+        <p>
+            Remove the <code># </code> from all three Python lines. Run this
+            editor and read the error. Repair the program so it calculates the
+            square root of 49. Test with 64 as well. Your results should be
+            <code>7.0</code> and <code>8.0</code>. Leave the corrected program
+            in the editor. Each run starts fresh, so an import from a previous
+            exercise will not hide the mistake.
+        </p>
+        <label for="missing-import"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="missing-import"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# number = 49
+# answer = math.sqrt(number)
+# print(answer)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <div class="learn-activity">
+        <h3>Debugging lab: The wrong name</h3>
+        <p>
+            Uncomment the three Python lines, run the program, and fix the
+            mismatch between the import and function call. Keep the direct
+            import style. The corrected program should display
+            <code>10.0</code>.
+        </p>
+        <label for="wrong-import-name"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="wrong-import-name"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# from math import sqrt
+# answer = math.sqrt(100)
+# print(answer)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Why Libraries Matter for Robotics</h2>
+    <p>
+        Imagine how much work would be required to program a robot without using
+        any existing libraries.
+    </p>
+    <p>
+        You would need to understand how every electronic component
+        communicates, how motors receive instructions, how sensors produce
+        measurements, and how the camera captures images.
+    </p>
+    <p>
+        Libraries make these complicated systems easier to work with by
+        providing reusable interfaces.
+    </p>
+    <p>
+        Hiding unnecessary technical complexity behind simpler tools is an
+        important programming concept called <strong>abstraction</strong>.
+    </p>
+    <p>
+        When you begin programming your Betabox car, you'll benefit from
+        abstraction every time you use a simple Python instruction to perform a
+        complicated hardware action.
+    </p>
+    <p>
+        You'll be able to focus on what your robot should do rather than how
+        every individual electronic component works.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Your final challenge: Circle Area Calculator</h2>
+    <p>
+        You've experimented with imports, module functions and values, and
+        different import styles. Now combine those skills to calculate the area
+        of a circle.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Build your circle area calculator</h3>
+        <p>Create a program that reports the radius and area of a circle.</p>
+        <ol>
+            <li>Import <code>math</code>.</li>
+            <li>
+                Create a variable named <code>radius</code> with the value
+                <code>5</code>.
+            </li>
+            <li>
+                Calculate the area using <code>math.pi * radius * radius</code>.
+            </li>
+            <li>Store the result in a variable named <code>area</code>.</li>
+            <li>
+                Display both values with the labels <code>Radius:</code> and
+                <code>Area:</code>.
+            </li>
+        </ol>
+        <p>
+            Treat the radius as centimeters and area as square centimeters. You
+            may use <code>round(area, 2)</code> when displaying the result, but
+            keep the original calculated value in <code>area</code>.
+        </p>
+        <p><strong>Test your program:</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="text-align: right">Radius (cm)</th>
+                    <th style="text-align: right">Expected area (cm²)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: right">5</td>
+                    <td style="text-align: right">78.54</td>
+                </tr>
+                <tr>
+                    <td style="text-align: right">2</td>
+                    <td style="text-align: right">12.57</td>
+                </tr>
+                <tr>
+                    <td style="text-align: right">10</td>
+                    <td style="text-align: right">314.16</td>
+                </tr>
+                <tr>
+                    <td style="text-align: right">0</td>
+                    <td style="text-align: right">0.00</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            Compare the results for radii of 5 and 10. How much did the area
+            change? Return the radius to <code>5</code> when you are done.
+        </p>
+        <label for="circle-area"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="circle-area"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Write your circle area calculator here.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <h3>Final check</h3>
+    <p>
+        Make sure your square root calculator and circle area challenge work.
+        Check that any debugging code you enabled has been repaired. Run each
+        completed editor again and check for unexpected errors before moving on.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Let's Reflect.</h2>
+    <p>
+        You've now experimented with importing additional tools into your Python
+        programs.
+    </p>
+    <p>
+        Think about what you discovered while completing the activities on this
+        page.
+    </p>
+    <p><strong>Reflection 1: Expanding Your Toolbox</strong></p>
+    <p>
+        What is the difference between a built-in function and a function
+        provided by a module?
+    </p>
+    <p><strong>Reflection 2: Import Styles</strong></p>
+    <p>
+        How did the way you imported <code>sqrt()</code> affect the way you
+        called it?
+    </p>
+    <p><strong>Reflection 3: Debugging Imports</strong></p>
+    <p>
+        What happened when you tried to use a module that hadn't been imported?
+        How did you fix the problem?
+    </p>
+    <p><strong>Reflection 4: Your Circle Area Program</strong></p>
+    <p>
+        What happened to the calculated area when you doubled the radius? Why do
+        you think this happened?
+    </p>
+    <p><strong>Reflection 5: Connecting to Robotics</strong></p>
+    <p>
+        How do you think the Betabox Robotics library will make programming your
+        car easier?
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Unit 1 Complete!</h2>
+    <p>
+        Congratulations! You now know how to expand the capabilities of your
+        Python programs using modules and libraries, and you've completed Python
+        Fundamentals.
+    </p>
+    <p>Throughout this unit, you've learned how to:</p>
+    <ul>
+        <li>Write and run Python code in Betabox Learn.</li>
+        <li>Store and update information using variables.</li>
+        <li>Perform calculations.</li>
+        <li>Make decisions using conditional statements.</li>
+        <li>Create reusable functions.</li>
+        <li>Repeat instructions using loops.</li>
+        <li>Organize and process collections of information.</li>
+        <li>Expand your programs using libraries.</li>
+    </ul>
+    <p>
+        These skills are the foundation of everything you'll do with your
+        Betabox car.
+    </p>
+    <p>
+        In Unit 2: Programming Your Car, you'll begin applying your knowledge to
+        real hardware.
+    </p>
+    <p>
+        You'll learn how to communicate with your robot, control its movements,
+        read its sensors, and eventually design programs that allow it to
+        respond to its surroundings.
+    </p>
+    <p>You've learned how to write Python programs.</p>
+    <p>Now it's time to bring those programs to life!</p>
+</section>
+
+{% endblock %}

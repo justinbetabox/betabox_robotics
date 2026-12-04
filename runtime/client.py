@@ -263,6 +263,25 @@ class RobotRuntimeClient:
             pid=pid,
         )
 
+    def activity(
+        self,
+    ) -> dict[str, object]:
+        """Return recent actuator commands and the current control owner."""
+
+        response = self._request("activity")
+
+        result = response.result
+
+        if not isinstance(result, dict):
+            raise RobotRuntimeProtocolError(
+                "runtime returned an invalid activity response"
+            )
+
+        return cast(
+            dict[str, object],
+            result,
+        )
+
     def drive_status(
         self,
     ) -> dict[str, bool | float]:

@@ -11,6 +11,7 @@ from .events import setup_events_routes
 from .home import setup_home_routes
 from .information import setup_information_routes
 from .jupyter import setup_jupyter_routes
+from .live import setup_live_routes
 from .media import setup_media_routes
 from .preferences import setup_preferences_routes
 from .project import setup_project_routes
@@ -34,6 +35,7 @@ def setup_routes(
     setup_calibration_routes(app)
 
     setup_status_routes(app)
+    setup_live_routes(app)
     setup_diagnostics_routes(app)
     setup_services_routes(app)
     setup_information_routes(app)
@@ -54,6 +56,7 @@ __all__ = [
     "setup_home_routes",
     "setup_information_routes",
     "setup_jupyter_routes",
+    "setup_live_routes",
     "setup_media_routes",
     "setup_preferences_routes",
     "setup_project_routes",

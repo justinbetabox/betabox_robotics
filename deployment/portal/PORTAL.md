@@ -84,3 +84,28 @@ should point at a different notebook or tool, edit `car_links.json`.
 * Headings use Montserrat (SIL OFL) in place of Gotham, which is a licensed font.
 * Students read Section 1 (building the car) before the car can boot, so on the
   car those steps are mainly for reference and repairs.
+
+## Live car checks
+
+Seven steps carry a live check (`static/portal-checks.js`, configured by the
+`check` key in `car_links.json`). They only read the car, poll about once a
+second while the tab is visible, and show "Your car is not answering" and keep
+retrying when a request fails.
+
+| Step | Check | Reads |
+|---|---|---|
+| Accessing the Platform | connection, robot service, battery, JupyterHub | `/api/status` |
+| Wiring the Remaining Sensors | Robot HAT, ultrasonic, grayscale, camera turn green | `/api/status` |
+| Manually Controlling Your Car | "drive forward" then "turn left" checkmarks, saved steering calibration, camera centered | `/api/live`, `/api/calibration` |
+| Ultrasonic Sensor Lesson | live distance; passes after 3 readings at 20 ± 3 cm | `/api/live?ultrasonic=1` |
+| Grayscale Module Lesson | live left/middle/right; record off the line, then on the line; passes when the middle value drops by 25 % (at least 50) | `/api/live` |
+| Obstacle Avoidance Activity, Grayscale Module Activity (line following) | "Test my code": shows when a notebook holds the control lease and logs every motor/steering command plus a sensor reading each second | `/api/live` |
+
+Two read-only additions support them:
+
+* The runtime server (`runtime/server.py`) keeps the last 100 successful
+  control and actuator commands (command, params without the token, owner,
+  time) and answers a new `activity` request (`RobotRuntimeClient.activity()`).
+* Launchpad `GET /api/live` (`launchpad/routes/live.py`) returns activity,
+  battery, grayscale, drive and camera mount status, and, with `?ultrasonic=1`,
+  a 3-sample distance. Each reading reports its own error.

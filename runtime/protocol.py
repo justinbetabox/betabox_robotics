@@ -14,6 +14,7 @@ RUNTIME_SOCKET_MODE = 0o660
 RuntimeCommand = Literal[
     "ping",
     "status",
+    "activity",
     "calibration_get",
     "battery",
     "grayscale",
@@ -42,6 +43,7 @@ RUNTIME_COMMANDS: frozenset[str] = frozenset(
     {
         "ping",
         "status",
+        "activity",
         "calibration_get",
         "battery",
         "grayscale",

@@ -299,12 +299,20 @@ class Exporter:
                 f'data-car-tool="{tool}" href="{spec["href"]}">{html.escape(spec["label"])}</a>'
             )
         note = entry.get("note", "")
+        check = entry.get("check")
+        check_html = (
+            f'<section class="car-check" data-check="{check}" data-step-slug="{slug}">'
+            "<p>Loading the live check from your car…</p></section>"
+            if check
+            else ""
+        )
         return (
             '<aside class="car-panel" aria-label="On your car">'
             '<h2 class="car-panel-title">On your car</h2>'
             + (f"<p>{html.escape(note)}</p>" if note else "")
             + (f'<div class="car-buttons">{"".join(buttons)}</div>' if buttons else "")
             + "</aside>"
+            + check_html
         )
 
     # -- pages
@@ -372,7 +380,7 @@ class Exporter:
             "".join(f"/* {key} */\n{css}\n" for key, css in self.block_styles.items()),
             encoding="utf-8",
         )
-        for name in ("portal.css", "portal.js", "fonts.css"):
+        for name in ("portal.css", "portal.js", "portal-checks.js", "fonts.css"):
             shutil.copy2(PORTAL_DIR / "static" / name, assets / name)
 
 
@@ -464,6 +472,7 @@ FOOT = """
     </div>
 </footer>
 <script src="assets/portal.js"></script>
+<script src="assets/portal-checks.js"></script>
 </body>
 </html>
 """

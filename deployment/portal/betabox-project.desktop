@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Betabox Project
+Comment=Open the Self-Driving Car project served by this car
+Exec=xdg-open http://localhost/project/
+Icon=applications-science
+Terminal=false
+Categories=Education;

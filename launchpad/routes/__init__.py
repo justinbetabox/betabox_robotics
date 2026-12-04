@@ -13,6 +13,7 @@ from .information import setup_information_routes
 from .jupyter import setup_jupyter_routes
 from .media import setup_media_routes
 from .preferences import setup_preferences_routes
+from .project import setup_project_routes
 from .services import setup_services_routes
 from .status import setup_status_routes
 from .vision import setup_vision_routes
@@ -24,6 +25,7 @@ def setup_routes(
     """Register all Launchpad routes."""
 
     setup_home_routes(app)
+    setup_project_routes(app)
 
     setup_drive_routes(app)
     setup_jupyter_routes(app)
@@ -54,6 +56,7 @@ __all__ = [
     "setup_jupyter_routes",
     "setup_media_routes",
     "setup_preferences_routes",
+    "setup_project_routes",
     "setup_routes",
     "setup_services_routes",
     "setup_status_routes",

@@ -1,0 +1,95 @@
+{
+    "_comment": "Maps projects.betabox.com step slugs to the car's own tools. Paths are relative to the car's origin. Notebook paths are relative to each student's JupyterHub home.",
+    "project": {
+        "title": "Self-Driving Car",
+        "source": "https://projects.betabox.com/car/",
+        "sections": ["car-build", "car-learn", "car-discover-titan"]
+    },
+    "tools": {
+        "launchpad": {"label": "Launchpad home", "href": "/"},
+        "drive": {"label": "Open Manual Drive", "href": "/drive"},
+        "vision": {"label": "Open Vision", "href": "/vision"},
+        "calibration": {"label": "Open Calibration", "href": "/calibration"},
+        "jupyter": {"label": "Open JupyterLab", "href": "/hub/"}
+    },
+    "steps": {
+        "wiring-the-remaining-sensors-and-wire-management": {
+            "note": "Once your car is wired and powered on, use Calibration to check the servos before you drive.",
+            "tools": ["calibration"]
+        },
+        "writing-the-image-file": {
+            "note": "If you are reading this on your car, the image is already written and your car is running."
+        },
+        "accessing-the-platform": {
+            "note": "You are already connected to your car. On this car, JupyterHub opens from the button below. You do not need to type 10.42.0.1:8000.",
+            "tools": ["launchpad", "jupyter"]
+        },
+        "using-the-platform": {
+            "tools": ["jupyter"]
+        },
+        "using-jupyter-notebooks": {
+            "note": "On this car, practice in Unit 1, Lesson 1: Welcome to Jupyter.",
+            "notebooks": ["unit01_python_foundations/lesson01_welcome_to_jupyter.ipynb"]
+        },
+        "manually-controlling-your-car": {
+            "note": "On this car, calibrate with the Calibration tool, then drive with Manual Drive. Unit 2, Lesson 1 checks your car from code.",
+            "tools": ["calibration", "drive"],
+            "notebooks": ["unit02_programming_your_car/lesson01_using_your_car.ipynb"]
+        },
+        "basic-movement-lesson": {
+            "note": "On this car, the matching notebook is Unit 2, Lesson 2: Driving and Steering. It uses BetaboxCar in place of picarx.",
+            "notebooks": ["unit02_programming_your_car/lesson02_driving_and_steering.ipynb"],
+            "tools": ["drive"]
+        },
+        "basic-movement-activity": {
+            "note": "On this car, the matching activity is Unit 2, Lesson 3: Navigate a Track.",
+            "notebooks": ["unit02_programming_your_car/lesson03_navigate_a_track.ipynb"]
+        },
+        "ultrasonic-sensor-lesson": {
+            "note": "On this car, the matching notebook is Unit 2, Lesson 4: Ultrasonic Sensors.",
+            "notebooks": ["unit02_programming_your_car/lesson04_ultrasonic_sensors.ipynb"]
+        },
+        "ultrasonic-sensor-activity": {
+            "note": "On this car, the ultrasonic practice is in Unit 2, Lesson 4: Ultrasonic Sensors.",
+            "notebooks": ["unit02_programming_your_car/lesson04_ultrasonic_sensors.ipynb"]
+        },
+        "conditionals-and-functions-lesson": {
+            "note": "On this car, conditionals are in Unit 1, Lesson 4 and functions are in Unit 1, Lesson 5.",
+            "notebooks": [
+                "unit01_python_foundations/lesson04_comparisons_and_decisions.ipynb",
+                "unit01_python_foundations/lesson05_functions_arguments_and_return_values.ipynb"
+            ]
+        },
+        "obstacle-avoidance-activity": {
+            "note": "On this car, the matching activity is Unit 2, Lesson 5: Obstacle Avoidance.",
+            "notebooks": ["unit02_programming_your_car/lesson05_obstacle_avoidance.ipynb"]
+        },
+        "grayscale-module-lesson": {
+            "note": "On this car, the matching notebook is Unit 2, Lesson 6: Grayscale Sensors.",
+            "notebooks": ["unit02_programming_your_car/lesson06_grayscale_sensors.ipynb"]
+        },
+        "grayscale-module-activity": {
+            "note": "On this car, the matching activity is Unit 2, Lesson 7: Line Following.",
+            "notebooks": ["unit02_programming_your_car/lesson07_line_following.ipynb"]
+        },
+        "lists-lesson": {
+            "note": "On this car, the matching notebook is Unit 1, Lesson 8: Lists and Collections.",
+            "notebooks": ["unit01_python_foundations/lesson08_lists_and_collections.ipynb"]
+        },
+        "music-and-tts-lesson": {
+            "note": "On this car, sound and speech are in Unit 2, Lesson 8. Unit 2, Lesson 9 is the Robot Performer challenge.",
+            "notebooks": [
+                "unit02_programming_your_car/lesson08_sound_and_speech.ipynb",
+                "unit02_programming_your_car/lesson09_robot_performer.ipynb"
+            ]
+        },
+        "discover-titan-challenge-mapmaking": {
+            "note": "Drive your rover with Manual Drive and watch its camera feed in Vision.",
+            "tools": ["drive", "vision"]
+        },
+        "discover-titan-challenge-the-lost-mission": {
+            "note": "Drive your rover with Manual Drive and watch its camera feed in Vision.",
+            "tools": ["drive", "vision"]
+        }
+    }
+}

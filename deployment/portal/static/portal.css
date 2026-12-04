@@ -1,0 +1,220 @@
+/* Car portal additions on top of the projects.betabox.com theme. */
+
+.portal-step footer,
+.portal-step .site-header {
+    display: none !important;
+}
+
+.car-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 16px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--light_green_bg);
+    border: 1px solid #9fdcbc;
+    color: var(--heading-color);
+    font-family: "Inter", sans-serif;
+}
+
+.car-banner strong {
+    font-weight: 700;
+}
+
+.car-banner-text {
+    color: var(--footer-bg);
+    font-size: 15px;
+}
+
+.car-banner-links {
+    display: flex;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+.car-banner-links a {
+    color: var(--primary_bg);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.car-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1ea862;
+    box-shadow: 0 0 0 4px rgb(30 168 98 / 20%);
+}
+
+.car-banner.car-offline {
+    background: var(--light_red_bg);
+    border-color: #f3b8b1;
+}
+
+.car-banner.car-offline .car-dot {
+    background: #d92d20;
+    box-shadow: 0 0 0 4px rgb(217 45 32 / 20%);
+}
+
+.car-panel {
+    margin: 0 0 40px;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--sky_blue_bg);
+    border-left: 6px solid var(--primary_bg);
+}
+
+.car-panel .car-panel-title {
+    font-size: 24px;
+    margin-bottom: 8px;
+    letter-spacing: -0.4px;
+}
+
+.car-panel p {
+    margin-bottom: 16px;
+}
+
+.car-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.car-btn {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+}
+
+.car-btn::after {
+    content: " ↗";
+}
+
+.portal-video video {
+    background: #000;
+    object-fit: contain;
+}
+
+.video-missing {
+    padding: 24px;
+    margin-bottom: 32px;
+    border-radius: 12px;
+    background: var(--secondary_bg);
+    color: var(--footer-bg);
+    font-family: "Inter", sans-serif;
+}
+
+a.needs-internet::after {
+    content: " (needs internet)";
+    font-size: 0.85em;
+    color: var(--border-color);
+}
+
+.step-check {
+    min-width: 1.5rem;
+    text-align: right;
+    color: #1ea862;
+    font-weight: 700;
+}
+
+li.is-done .step-check::before {
+    content: "✓";
+}
+
+.list-item.is-done .int::after {
+    content: " ✓";
+    color: #1ea862;
+}
+
+.step-complete {
+    margin-top: 32px;
+    padding-bottom: 96px;
+}
+
+.step-complete .btn.is-done {
+    background: #1ea862;
+    border-color: #1ea862;
+    color: #fff;
+}
+
+.section-progress {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: var(--primary_bg);
+}
+
+.section-progress .bar {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: 8px;
+    margin: 6px auto 0;
+    border-radius: 4px;
+    background: var(--secondary_bg);
+    overflow: hidden;
+}
+
+.portal-home .section-progress .bar {
+    margin-left: 0;
+}
+
+.section-progress .bar span {
+    display: block;
+    height: 100%;
+    background: var(--primary_bg);
+}
+
+.portal-section-card {
+    margin: 32px 0;
+    padding: 24px;
+    border: 1px solid var(--secondary_bg);
+    border-radius: 12px;
+}
+
+.portal-section-card h3 a {
+    color: var(--heading-color);
+    text-decoration: none;
+}
+
+.portal-section-card .inner-container > ul,
+.parent-post .inner-container > ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.portal-section-card .inner-container > ul > li,
+.parent-post .inner-container > ul > li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--secondary_bg);
+}
+
+.portal-section-card li.first-child,
+.parent-post .inner-container li.first-child {
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary_bg);
+}
+
+.portal-hero img {
+    max-width: 300px;
+    height: auto;
+}
+
+.portal-meta {
+    color: var(--border-color);
+    font-size: 14px;
+}
+
+.sidenav-home img {
+    margin-right: 8px;
+}
+
+.notebook-list a {
+    font-weight: 600;
+    color: var(--primary_bg);
+}
+
+.notebook-list a::after {
+    content: " ↗";
+}

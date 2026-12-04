@@ -1,0 +1,19 @@
+/* Offline fonts for the car portal.
+   projects.betabox.com uses Inter (body) and Gotham (headings). Gotham is a
+   licensed font, so the portal ships Montserrat (SIL OFL) under the name the
+   theme asks for, and uses a locally installed Gotham when one exists. */
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gotham";
+    src: local("Gotham Bold"), local("Gotham-Bold"), url("fonts/montserrat-latin.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}

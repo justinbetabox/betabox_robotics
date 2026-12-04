@@ -5,6 +5,16 @@ from aiohttp import web
 
 STUDENT_TOOLS = (
     {
+        "title": "Project",
+        "description": (
+            "Follow the Self-Driving Car project steps without leaving the car's Wi-Fi."
+        ),
+        "route": "project-page",
+        "category": "Learn",
+        "accent": "pink",
+        "action": "Open project",
+    },
+    {
         "title": "Manual Drive",
         "description": (
             "Control movement, steering, and the camera from your browser."

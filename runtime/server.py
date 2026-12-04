@@ -2,9 +2,14 @@ from __future__ import annotations
 
 import grp
 import os
+import queue
+import select
+import threading
 import socket
+import time
 from pathlib import Path
 
+from betabox_robotics.camera.exceptions import CameraMountError
 from betabox_robotics.sensors import SensorError
 
 from .errors import RobotRuntimeError
@@ -23,6 +28,11 @@ from .runtime import RobotRuntime
 REQUEST_LIMIT = 64 * 1024
 
 RUNTIME_POLL_INTERVAL = 0.1
+
+CONNECTION_IO_TIMEOUT = 0.25
+HARDWARE_QUEUE_LIMIT = 1
+HARDWARE_QUEUE_TIMEOUT = 0.25
+HARDWARE_POLL_INTERVAL = 0.05
 
 
 class RobotRuntimeServer:
@@ -45,6 +55,12 @@ class RobotRuntimeServer:
 
         self._socket = None
         self._running = False
+        self._shutdown_requested = False
+        self._dispatch_stop = threading.Event()
+        self._dispatcher: threading.Thread | None = None
+        self._dispatch_error: BaseException | None = None
+        self._hardware_requests: queue.Queue[tuple[socket.socket, RuntimeRequest, float]] = queue.Queue(maxsize=HARDWARE_QUEUE_LIMIT)
+        self._release_requests: queue.Queue[socket.socket] = queue.Queue(maxsize=1)
 
     @staticmethod
     def _string_param(
@@ -170,87 +186,221 @@ class RobotRuntimeServer:
             self.runtime.stop()
             raise
 
-    def serve_forever(
-        self,
-    ) -> None:
-        """Serve requests until the server is stopped."""
+    def request_shutdown(self) -> None:
+        """Signal-handler-safe request: no locks, I/O, or hardware access."""
+        self._shutdown_requested = True
 
+    def _stopping(self) -> bool:
+        return self._shutdown_requested or self._dispatch_stop.is_set()
+
+    def serve_forever(self) -> None:
+        """Keep hardware operations on this thread; dispatch socket I/O separately."""
+        if self._shutdown_requested:
+            return
         if not self._running:
             self.start()
-
         server_socket = self._socket
-
         if server_socket is None:
             raise RuntimeError("runtime server socket is not available")
 
-        while self._running:
-            try:
-                connection = server_socket.accept()[0]
-
-            except TimeoutError:
+        self._dispatch_stop.clear()
+        self._dispatch_error = None
+        self._dispatcher = threading.Thread(
+            target=self._dispatch_connections,
+            args=(server_socket,),
+            name="betabox-runtime-dispatch",
+        )
+        self._dispatcher.start()
+        try:
+            while not self._stopping():
                 self.runtime.poll()
-                continue
-
-            except OSError:
-                if not self._running:
+                if self._stopping():
                     break
+                # A release is acknowledged only after a hardware-thread poll
+                # has completed the physical stop, including if a checkpoint
+                # already stopped it during the preceding operation.
+                try:
+                    release = self._release_requests.get_nowait()
+                except queue.Empty:
+                    pass
+                else:
+                    with release:
+                        self.runtime.poll()
+                        self._send_response(release, self._success())
+                    continue
 
-                raise
+                try:
+                    connection, request, queued_at = self._hardware_requests.get(
+                        timeout=HARDWARE_POLL_INTERVAL,
+                    )
+                except queue.Empty:
+                    continue
+                with connection:
+                    self.runtime.poll()
+                    if self._stopping():
+                        break
+                    if time.monotonic() - queued_at >= HARDWARE_QUEUE_TIMEOUT:
+                        self._send_response(connection, self._error("hardware request expired in queue"))
+                        continue
+                    if self._peer_closed(connection):
+                        continue
+                    with self.runtime.operation_guard(
+                        lambda: self._stopping() or self._peer_closed(connection)
+                    ):
+                        response = self._safe_handle_request(request)
+                    self.runtime.poll()
+                    if self._stopping() or self._peer_closed(connection):
+                        self._cancel_request_lease(request, response)
+                        continue
+                    if not self._send_response(connection, response):
+                        self._cancel_request_lease(request, response)
+            if self._dispatch_error is not None:
+                raise RuntimeError("runtime socket dispatcher failed") from self._dispatch_error
+        finally:
+            self.stop()
 
-            with connection:
-                self._serve_connection(connection)
+    def _cancel_request_lease(self, request: RuntimeRequest, response: RuntimeResponse) -> None:
+        """Hardware-thread-only: revoke a controlled request whose reply was lost."""
+        token = request.params.get("token")
+        if request.command == "acquire_control" and response.ok:
+            result = response.result
+            token = result.get("token") if isinstance(result, dict) else None
+        if request.command not in (
+            "acquire_control", "drive_forward", "drive_backward", "drive_stop",
+            "steering_left", "steering_right", "steering_center", "steering_angle",
+            "camera_pan", "camera_tilt", "camera_center",
+            "calibration_steering_preview", "calibration_camera_preview",
+            "calibration_motor_preview",
+        ) or not isinstance(token, str):
+            return
+        try:
+            self.runtime.request_control_release(token)
+        except (RobotRuntimeError, TypeError, ValueError):
+            # An expired or incorrect token must not cancel another lease.
+            return
+        self.runtime.poll()
 
-            self.runtime.poll()
+    def _stop_dispatcher(self) -> None:
+        self._dispatch_stop.set()
+        dispatcher = self._dispatcher
+        self._dispatcher = None
+        if dispatcher is not None:
+            dispatcher.join()
+        for pending in (self._hardware_requests, self._release_requests):
+            while True:
+                try:
+                    item = pending.get_nowait()
+                except queue.Empty:
+                    break
+                connection = item[0] if isinstance(item, tuple) else item
+                connection.close()
 
-    def stop(
-        self,
-    ) -> None:
-        """Stop the socket server and release robot ownership."""
-
+    def stop(self) -> None:
+        """Stop the dispatcher and release hardware on the hardware owner thread."""
+        self.request_shutdown()
+        self._dispatch_stop.set()
+        was_running = self._running
         self._running = False
-
         server_socket = self._socket
         self._socket = None
-
-        if server_socket is not None:
-            server_socket.close()
-
+        # Stop hardware before waiting for socket cleanup; the dispatcher
+        # never writes hardware. Only the hardware owner calls stop().
         try:
-            self._remove_stale_socket()
+            if was_running:
+                self.runtime.stop()
         finally:
-            self.runtime.stop()
+            if server_socket is not None:
+                server_socket.close()
+            try:
+                self._stop_dispatcher()
+            finally:
+                if was_running:
+                    self._remove_stale_socket()
 
-    def close(
-        self,
-    ) -> None:
+    def close(self) -> None:
         self.stop()
 
-    def _serve_connection(
-        self,
-        connection: socket.socket,
-    ) -> None:
-        try:
-            request = self._read_request(
-                connection,
-            )
-            response = self._handle_request(
-                request,
-            )
-        except (
-            RobotRuntimeError,
-            SensorError,
-            TypeError,
-            ValueError,
-        ) as exc:
-            response = RuntimeResponse(
-                version=PROTOCOL_VERSION,
-                ok=False,
-                error=str(exc),
-            )
+    @staticmethod
+    def _success() -> RuntimeResponse:
+        return RuntimeResponse(version=PROTOCOL_VERSION, ok=True, result=None)
 
-        connection.sendall(
-            encode_response(response),
-        )
+    @staticmethod
+    def _error(message: str) -> RuntimeResponse:
+        return RuntimeResponse(version=PROTOCOL_VERSION, ok=False, error=message)
+
+    @staticmethod
+    def _peer_closed(connection: socket.socket) -> bool:
+        # POLLHUP means the peer fully closed; a write-half-close is permitted.
+        poller = select.poll()
+        poller.register(connection, select.POLLHUP | select.POLLERR | select.POLLNVAL)
+        return bool(poller.poll(0))
+
+    @staticmethod
+    def _send_response(connection: socket.socket, response: RuntimeResponse) -> bool:
+        try:
+            connection.settimeout(CONNECTION_IO_TIMEOUT)
+            connection.sendall(encode_response(response))
+        except OSError:
+            return False
+        return True
+
+    def _safe_handle_request(self, request: RuntimeRequest) -> RuntimeResponse:
+        try:
+            return self._handle_request(request)
+        except (RobotRuntimeError, SensorError, CameraMountError, TypeError, ValueError) as exc:
+            return self._error(str(exc))
+
+    def _dispatch_connections(self, server_socket: socket.socket) -> None:
+        """Socket thread: never call a hardware operation or runtime.poll()."""
+        try:
+            while not self._stopping():
+                try:
+                    connection, _ = server_socket.accept()
+                except TimeoutError:
+                    continue
+                except OSError:
+                    if self._stopping():
+                        break
+                    raise
+                transferred = False
+                try:
+                    try:
+                        request = self._read_request(connection)
+                    except OSError:
+                        continue
+                    except (TypeError, ValueError) as exc:
+                        self._send_response(connection, self._error(str(exc)))
+                        continue
+                    if self._stopping() or self._peer_closed(connection):
+                        continue
+                    if request.command in ("ping", "renew_control"):
+                        self._send_response(connection, self._safe_handle_request(request))
+                    elif request.command == "release_control":
+                        try:
+                            token = self._string_param(request, "token")
+                            self.runtime.request_control_release(token)
+                        except (RobotRuntimeError, TypeError, ValueError) as exc:
+                            self._send_response(connection, self._error(str(exc)))
+                            continue
+                        try:
+                            self._release_requests.put_nowait(connection)
+                            transferred = True
+                        except queue.Full:
+                            # The lease is already invalid, so a busy reply
+                            # cannot undo the pending emergency stop.
+                            self._send_response(connection, self._error("release already pending"))
+                    else:
+                        try:
+                            self._hardware_requests.put_nowait((connection, request, time.monotonic()))
+                            transferred = True
+                        except queue.Full:
+                            self._send_response(connection, self._error("robot hardware busy"))
+                finally:
+                    if not transferred:
+                        connection.close()
+        except BaseException as exc:
+            self._dispatch_error = exc
+            self._dispatch_stop.set()
 
     def _read_request(
         self,
@@ -258,7 +408,16 @@ class RobotRuntimeServer:
     ) -> RuntimeRequest:
         data = bytearray()
 
+        deadline = time.monotonic() + CONNECTION_IO_TIMEOUT
+
         while True:
+            remaining = deadline - time.monotonic()
+
+            if remaining <= 0:
+                raise TimeoutError("runtime request deadline exceeded")
+
+            connection.settimeout(remaining)
+
             chunk = connection.recv(4096)
 
             if not chunk:

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
+from time import sleep
 from typing import TYPE_CHECKING, Self
 
 from betabox_robotics.hardware import (
@@ -214,6 +216,7 @@ class Drive:
         right: float,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
@@ -221,25 +224,84 @@ class Drive:
         right_speed = self._validate_speed(right)
 
         left_target = self._clamp_speed(left_speed * self.left_trim)
-
         right_target = self._clamp_speed(right_speed * self.right_trim)
 
+        self._set_motor_targets(
+            left_target,
+            right_target,
+            smooth=smooth,
+            checkpoint=checkpoint,
+        )
+
+    def _set_motor_targets(
+        self,
+        left_target: float,
+        right_target: float,
+        *,
+        smooth: bool,
+        checkpoint: Callable[[], None] | None = None,
+    ) -> None:
+        """Apply calibrated motor targets in one coordinated ramp."""
+        left_motor = self.left_motor
+        right_motor = self.right_motor
+
+        def check() -> None:
+            if checkpoint is not None:
+                checkpoint()
+
         try:
-            self.left_motor.set_speed(
-                left_target,
-                smooth=smooth,
+            check()
+            if not smooth:
+                left_motor.set_speed(left_target, smooth=False)
+                check()
+                right_motor.set_speed(right_target, smooth=False)
+                check()
+                return
+
+            left_start = left_motor.get_speed()
+            right_start = right_motor.get_speed()
+            left_delta = left_target - left_start
+            right_delta = right_target - right_start
+
+            steps = max(
+                1,
+                math.ceil(abs(left_delta) / left_motor.max_step),
+                math.ceil(abs(right_delta) / right_motor.max_step),
+            )
+            step_delay = max(
+                left_motor.step_delay,
+                right_motor.step_delay,
             )
 
-            self.right_motor.set_speed(
-                right_target,
-                smooth=smooth,
-            )
+            for step in range(1, steps):
+                fraction = step / steps
 
-        except (
-            HardwareError,
-            OSError,
-            RuntimeError,
-        ):
+                if left_delta != 0:
+                    check()
+                    left_motor.set_speed(
+                        left_start + left_delta * fraction,
+                        smooth=False,
+                    )
+
+                if right_delta != 0:
+                    check()
+                    right_motor.set_speed(
+                        right_start + right_delta * fraction,
+                        smooth=False,
+                    )
+
+                if step_delay > 0:
+                    sleep(step_delay)
+
+            # Write exact targets, avoiding accumulated rounding error.
+            check()
+            left_motor.set_speed(left_target, smooth=False)
+            check()
+            right_motor.set_speed(right_target, smooth=False)
+            check()
+
+        except BaseException:
+            # Also attempt to stop on interruption, then preserve the error.
             self._emergency_stop_motors()
             raise
 
@@ -248,6 +310,7 @@ class Drive:
         speed: float = 50,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
@@ -262,6 +325,7 @@ class Drive:
             magnitude,
             magnitude,
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def backward(
@@ -269,6 +333,7 @@ class Drive:
         speed: float = 50,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
@@ -283,6 +348,7 @@ class Drive:
             -magnitude,
             -magnitude,
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def left(
@@ -290,6 +356,7 @@ class Drive:
         angle: float = 30,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
@@ -301,6 +368,7 @@ class Drive:
         self.steering.move_to(
             -abs(value),
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def right(
@@ -308,6 +376,7 @@ class Drive:
         angle: float = 30,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
@@ -319,44 +388,37 @@ class Drive:
         self.steering.move_to(
             abs(value),
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def center(
         self,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
         self.steering.move_to(
             0,
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
-    def stop(self) -> None:
-        """Ramp both motors to a controlled stop."""
-
+    def stop(
+        self,
+        *,
+        checkpoint: Callable[[], None] | None = None,
+    ) -> None:
+        """Ramp both motors to a coordinated stop."""
         self._require_open()
 
-        first_error: HardwareError | OSError | RuntimeError | None = None
-
-        for motor in (
-            self.left_motor,
-            self.right_motor,
-        ):
-            try:
-                motor.stop()
-            except (
-                HardwareError,
-                OSError,
-                RuntimeError,
-            ) as exc:
-                if first_error is None:
-                    first_error = exc
-
-        if first_error is not None:
-            self._emergency_stop_motors()
-            raise first_error
+        self._set_motor_targets(
+            0.0,
+            0.0,
+            smooth=True,
+            checkpoint=checkpoint,
+        )
 
     def emergency_stop(self) -> None:
         """Immediately remove drive output from both motors."""

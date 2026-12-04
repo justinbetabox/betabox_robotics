@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Self
 
@@ -300,6 +301,7 @@ class CameraMount:
         pan: float | None = None,
         tilt: float | None = None,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
@@ -312,12 +314,14 @@ class CameraMount:
             self._move_pan(
                 pan_value,
                 smooth=smooth,
+                checkpoint=checkpoint,
             )
 
         if tilt_value is not None:
             self._move_tilt(
                 tilt_value,
                 smooth=smooth,
+                checkpoint=checkpoint,
             )
 
     def pan(
@@ -325,12 +329,14 @@ class CameraMount:
         angle: float,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
         self._move_pan(
             self._validated_pan(angle),
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def tilt(
@@ -338,12 +344,14 @@ class CameraMount:
         angle: float,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self._require_open()
 
         self._move_tilt(
             self._validated_tilt(angle),
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def _validated_pan(
@@ -381,16 +389,20 @@ class CameraMount:
         requested: float,
         *,
         smooth: bool,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         servo_angle = self._logical_to_servo_angle(
             requested,
             reversed=self.config.pan_reversed,
         )
 
+        servo = self.pan_servo
+
         try:
-            self.pan_servo.move_to(
+            servo.move_to(
                 servo_angle,
                 smooth=smooth,
+                checkpoint=checkpoint,
             )
         except (
             HardwareError,
@@ -399,31 +411,40 @@ class CameraMount:
         ) as exc:
             raise CameraMountError(f"camera pan failed: {exc}") from exc
 
-        effective_servo_angle = self.pan_servo.get_angle()
+        finally:
+            effective_angle = servo.get_angle()
 
-        if effective_servo_angle is None:
+            self._pan = (
+                None
+                if effective_angle is None
+                else self._servo_to_logical_angle(
+                    effective_angle,
+                    reversed=self.config.pan_reversed,
+                )
+            )
+
+        if self._pan is None:
             raise CameraMountError("camera pan servo did not report its position")
-
-        self._pan = self._servo_to_logical_angle(
-            effective_servo_angle,
-            reversed=self.config.pan_reversed,
-        )
 
     def _move_tilt(
         self,
         requested: float,
         *,
         smooth: bool,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         servo_angle = self._logical_to_servo_angle(
             requested,
             reversed=self.config.tilt_reversed,
         )
 
+        servo = self.tilt_servo
+
         try:
-            self.tilt_servo.move_to(
+            servo.move_to(
                 servo_angle,
                 smooth=smooth,
+                checkpoint=checkpoint,
             )
         except (
             HardwareError,
@@ -432,25 +453,32 @@ class CameraMount:
         ) as exc:
             raise CameraMountError(f"camera tilt failed: {exc}") from exc
 
-        effective_servo_angle = self.tilt_servo.get_angle()
+        finally:
+            effective_angle = servo.get_angle()
 
-        if effective_servo_angle is None:
+            self._tilt = (
+                None
+                if effective_angle is None
+                else self._servo_to_logical_angle(
+                    effective_angle,
+                    reversed=self.config.tilt_reversed,
+                )
+            )
+
+        if self._tilt is None:
             raise CameraMountError("camera tilt servo did not report its position")
-
-        self._tilt = self._servo_to_logical_angle(
-            effective_servo_angle,
-            reversed=self.config.tilt_reversed,
-        )
 
     def center(
         self,
         *,
         smooth: bool = True,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         self.look(
             pan=self._pan_center,
             tilt=self._tilt_center,
             smooth=smooth,
+            checkpoint=checkpoint,
         )
 
     def status(self) -> CameraMountStatus:

@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import os
 import secrets
+import threading
 import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from time import sleep
 from typing import Self
 
@@ -10,6 +13,11 @@ from betabox_robotics.calibration import (
     CalibrationManager,
     CalibrationStorageError,
     RobotCalibration,
+)
+from betabox_robotics.calibration.models import (
+    CameraMountCalibration,
+    MotorCalibration,
+    SteeringCalibration,
 )
 from betabox_robotics.camera import CameraMount
 from betabox_robotics.config import DEFAULT_PLATFORM_CONFIG
@@ -36,10 +44,12 @@ from betabox_robotics.sensors import (
 from .errors import (
     RobotRuntimeControlBusyError,
     RobotRuntimeControlError,
+    RobotRuntimeError,
 )
 from .protocol import RuntimeStatus
 
 CONTROL_LEASE_TIMEOUT = 2.0
+MAX_ULTRASONIC_ATTEMPTS = 10
 
 
 class RobotRuntime:
@@ -48,6 +58,7 @@ class RobotRuntime:
     _ownership: RobotOwnership
     _running: bool
 
+    _lease_lock: threading.RLock
     _control_owner: str | None
     _control_token: str | None
 
@@ -76,6 +87,8 @@ class RobotRuntime:
             owner="Betabox Robot Runtime",
         )
 
+        self._lease_lock = threading.RLock()
+        self._operation_cancelled: Callable[[], bool] | None = None
         self._control_owner = None
         self._control_token = None
         self._control_expires_at = None
@@ -300,25 +313,25 @@ class RobotRuntime:
 
         first_error: HardwareError | OSError | RuntimeError | None = None
 
+        # Stop drive output before closing any other hardware. Drive.close()
+        # also attempts a stop, but its best-effort helper can suppress errors.
+        if drive is not None:
+            try:
+                drive.emergency_stop()
+            except (HardwareError, OSError, RuntimeError) as exc:
+                first_error = exc
+            try:
+                drive.close()
+            except (HardwareError, OSError, RuntimeError) as exc:
+                if first_error is None:
+                    first_error = exc
+
         if camera_mount is not None:
             try:
                 camera_mount.close()
-            except (
-                HardwareError,
-                OSError,
-                RuntimeError,
-            ) as exc:
-                first_error = exc
-
-        if drive is not None:
-            try:
-                drive.close()
-            except (
-                HardwareError,
-                OSError,
-                RuntimeError,
-            ) as exc:
-                first_error = exc
+            except (HardwareError, OSError, RuntimeError) as exc:
+                if first_error is None:
+                    first_error = exc
 
         if ultrasonic is not None:
             try:
@@ -393,67 +406,104 @@ class RobotRuntime:
 
         return result
 
-    def _require_control(
-        self,
-        token: str,
-    ) -> Drive:
+    @contextmanager
+    def operation_guard(self, cancelled: Callable[[], bool]) -> Iterator[None]:
+        """Hardware-thread-only cancellation guard for one socket request."""
+        previous = self._operation_cancelled
+        self._operation_cancelled = cancelled
+        try:
+            yield
+        finally:
+            self._operation_cancelled = previous
 
-        if not token:
-            raise ValueError("control token cannot be empty")
-
-        if self._control_expired():
+    def _require_control(self, token: str) -> Drive:
+        """Hardware-thread-only validation; stop an expired lease before proceeding."""
+        with self._lease_lock:
+            now = time.monotonic()
+            expires_at = self._control_expires_at
+            expired = expires_at is not None and now >= expires_at
+            if not expired:
+                self._validate_live_lease_locked(token, now)
+                drive = self._drive
+                if drive is None:
+                    raise RobotRuntimeError("drive hardware is not initialized")
+        if expired:
             self._expire_control()
+            raise RobotRuntimeControlError("robot control lease expired")
 
-        current_token = self._control_token
-
-        if current_token is None:
-            raise RobotRuntimeControlError("robot control has not been acquired")
-
-        if not secrets.compare_digest(
-            token,
-            current_token,
-        ):
-            raise RobotRuntimeControlError("invalid robot control token")
-
-        drive = self._drive
-
-        if drive is None:
-            raise RuntimeError("drive hardware is not initialized")
+        cancelled = self._operation_cancelled
+        if cancelled is not None and cancelled():
+            self.request_control_release(token)
+            self._expire_control()
+            raise RobotRuntimeControlError("robot operation cancelled")
 
         return drive
 
-    def _clear_control(
-        self,
-    ) -> None:
-        self._control_owner = None
-        self._control_token = None
-        self._control_expires_at = None
-
-    def _control_expired(
-        self,
-    ) -> bool:
+    def _validate_live_lease_locked(self, token: str, now: float) -> None:
+        """Validate lease state with _lease_lock held; never touch hardware."""
+        if not token:
+            raise ValueError("control token cannot be empty")
+        if not self._running:
+            raise RobotRuntimeControlError("robot runtime is not running")
+        current_token = self._control_token
+        if current_token is None:
+            raise RobotRuntimeControlError("robot control has not been acquired")
+        if not secrets.compare_digest(token, current_token):
+            raise RobotRuntimeControlError("invalid robot control token")
         expires_at = self._control_expires_at
+        if expires_at is None or now >= expires_at:
+            raise RobotRuntimeControlError("robot control lease expired")
 
-        if expires_at is None:
-            return False
-
-        return time.monotonic() >= expires_at
-
-    def _expire_control(
+    def _check_control_lease(
         self,
+        token: str,
     ) -> None:
-        """Emergency-stop and clear an expired control lease."""
+        """Verify that the current operation still owns control."""
+        self._require_control(token)
 
-        if self._control_token is None:
-            return
+    def _wait_with_control(
+        self,
+        token: str,
+        duration: float,
+    ) -> None:
+        """Wait while continuously checking the control lease."""
+
+        deadline = time.monotonic() + duration
+
+        while True:
+            self._check_control_lease(token)
+
+            remaining = deadline - time.monotonic()
+
+            if remaining <= 0:
+                return
+
+            sleep(min(0.05, remaining))
+
+    def _clear_control(self) -> None:
+        with self._lease_lock:
+            self._control_owner = None
+            self._control_token = None
+            self._control_expires_at = None
+
+    def _control_expired(self) -> bool:
+        with self._lease_lock:
+            expires_at = self._control_expires_at
+            return expires_at is not None and time.monotonic() >= expires_at
+
+    def _expire_control(self) -> None:
+        """Hardware-thread-only: revoke, stop, then clear an expired lease."""
+        with self._lease_lock:
+            if self._control_token is None or not self._control_expired():
+                return
+            # Keep the token reserved but invalid until the stop succeeds.
+            self._control_expires_at = 0.0
 
         drive = self._drive
-
-        try:
-            if drive is not None:
-                drive.emergency_stop()
-        finally:
-            self._clear_control()
+        if drive is None:
+            raise RobotRuntimeError("drive hardware is not initialized")
+        drive.emergency_stop()
+        self._clear_control()
 
     def poll(
         self,
@@ -495,77 +545,58 @@ class RobotRuntime:
         camera_mount.pan_servo.offset = calibration.camera_mount.pan_offset
         camera_mount.tilt_servo.offset = calibration.camera_mount.tilt_offset
 
-    def acquire_control(
-        self,
-        owner: str,
-    ) -> str:
-        """Acquire exclusive logical control of the robot."""
-
+    def acquire_control(self, owner: str) -> str:
+        """Hardware-thread-only: acquire exclusive logical control."""
         if not self._running:
-            raise RuntimeError("robot runtime is not running")
-
+            raise RobotRuntimeError("robot runtime is not running")
         if self._drive is None:
-            raise RuntimeError("drive hardware is not initialized")
-
+            raise RobotRuntimeError("drive hardware is not initialized")
         owner_value = self._validate_control_owner(owner)
+        self._expire_control()
+        with self._lease_lock:
+            if self._control_token is not None:
+                current_owner = self._control_owner or "unknown"
+                raise RobotRuntimeControlBusyError(
+                    f"robot control is already owned by {current_owner}"
+                )
 
-        if self._control_token is not None:
-            current_owner = self._control_owner or "unknown"
-
-            raise RobotRuntimeControlBusyError(
-                f"robot control is already owned by {current_owner}"
-            )
-
+        # Only the hardware thread may acquire or release control.
         self._reload_saved_calibration()
         token = secrets.token_urlsafe(32)
-
-        self._control_owner = owner_value
-        self._control_token = token
-        self._control_expires_at = time.monotonic() + CONTROL_LEASE_TIMEOUT
-
+        with self._lease_lock:
+            self._control_owner = owner_value
+            self._control_token = token
+            self._control_expires_at = time.monotonic() + CONTROL_LEASE_TIMEOUT
         return token
 
-    def release_control(
-        self,
-        token: str,
-    ) -> None:
-        """Safely stop the robot and release logical control."""
+    def request_control_release(self, token: str) -> None:
+        """Revoke a lease without hardware access; the hardware owner must poll."""
+        with self._lease_lock:
+            if not token:
+                raise ValueError("control token cannot be empty")
+            current_token = self._control_token
+            if current_token is None:
+                raise RobotRuntimeControlError("robot control is not currently acquired")
+            if not secrets.compare_digest(token, current_token):
+                raise RobotRuntimeControlError("invalid robot control token")
+            self._control_expires_at = 0.0
 
-        if not token:
-            raise ValueError("control token cannot be empty")
-
-        current_token = self._control_token
-
-        if current_token is None:
-            raise RobotRuntimeControlError("robot control is not currently acquired")
-
-        if not secrets.compare_digest(
-            token,
-            current_token,
-        ):
-            raise RobotRuntimeControlError("invalid robot control token")
+    def release_control(self, token: str) -> None:
+        """Hardware-thread-only: revoke the lease before stopping the motors."""
+        self.request_control_release(token)
 
         drive = self._drive
-
         if drive is None:
-            raise RuntimeError("drive hardware is not initialized")
-
-        # Releasing control must always leave the motors physically stopped.
+            raise RobotRuntimeError("drive hardware is not initialized")
         drive.emergency_stop()
         self._clear_control()
 
-        self._control_owner = None
-        self._control_token = None
-
-    def renew_control(
-        self,
-        token: str,
-    ) -> None:
-        """Renew the current control lease."""
-
-        _ = self._require_control(token)
-
-        self._control_expires_at = time.monotonic() + CONTROL_LEASE_TIMEOUT
+    def renew_control(self, token: str) -> None:
+        """Thread-safe renewal of a still-live lease; no hardware access."""
+        with self._lease_lock:
+            now = time.monotonic()
+            self._validate_live_lease_locked(token, now)
+            self._control_expires_at = now + CONTROL_LEASE_TIMEOUT
 
     def start(
         self,
@@ -589,7 +620,8 @@ class RobotRuntime:
             self._ownership.release()
             raise
 
-        self._running = True
+        with self._lease_lock:
+            self._running = True
 
     def stop(
         self,
@@ -599,7 +631,10 @@ class RobotRuntime:
         if not self._running:
             return
 
-        self._running = False
+        with self._lease_lock:
+            self._running = False
+            if self._control_token is not None:
+                self._control_expires_at = 0.0
 
         shutdown_error: HardwareError | OSError | RuntimeError | None = None
 
@@ -612,8 +647,6 @@ class RobotRuntime:
         ) as exc:
             shutdown_error = exc
         finally:
-            self._control_owner = None
-            self._control_token = None
             self._clear_control()
             self._ownership.release()
 
@@ -671,6 +704,12 @@ class RobotRuntime:
         if not self._running:
             raise RuntimeError("robot runtime is not running")
 
+        if isinstance(samples, bool) or not isinstance(samples, int):
+            raise TypeError("samples must be an integer")
+
+        if not 1 <= samples <= MAX_ULTRASONIC_ATTEMPTS:
+            raise ValueError(f"samples must be between 1 and {MAX_ULTRASONIC_ATTEMPTS}")
+
         ultrasonic = self._ultrasonic
 
         if ultrasonic is None:
@@ -685,6 +724,9 @@ class RobotRuntime:
     ) -> RuntimeStatus:
         """Return the current runtime state."""
 
+        with self._lease_lock:
+            owner = self._control_owner
+
         return RuntimeStatus(
             ready=self._running,
             ownership_acquired=self._ownership.acquired,
@@ -696,7 +738,7 @@ class RobotRuntime:
                 and self._drive is not None
                 and self._camera_mount is not None
             ),
-            control_owner=self._control_owner,
+            control_owner=owner,
             pid=os.getpid(),
         )
 
@@ -738,7 +780,9 @@ class RobotRuntime:
 
         drive = self._require_control(token)
 
-        drive.stop()
+        drive.stop(
+            checkpoint=lambda: self._check_control_lease(token),
+        )
 
     def steering_center(
         self,
@@ -748,7 +792,9 @@ class RobotRuntime:
 
         drive = self._require_control(token)
 
-        drive.center()
+        drive.center(
+            checkpoint=lambda: self._check_control_lease(token),
+        )
 
     def steering_left(
         self,
@@ -762,6 +808,7 @@ class RobotRuntime:
 
         drive.left(
             angle,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def steering_right(
@@ -776,6 +823,7 @@ class RobotRuntime:
 
         drive.right(
             angle,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def steering_angle(
@@ -787,7 +835,10 @@ class RobotRuntime:
 
         drive = self._require_control(token)
 
-        drive.steering.move_to(angle)
+        drive.steering.move_to(
+            angle,
+            checkpoint=lambda: self._check_control_lease(token),
+        )
 
     def drive_forward(
         self,
@@ -801,6 +852,7 @@ class RobotRuntime:
 
         drive.forward(
             speed,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def drive_backward(
@@ -815,6 +867,7 @@ class RobotRuntime:
 
         drive.backward(
             speed,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def camera_pan(
@@ -836,6 +889,7 @@ class RobotRuntime:
         camera_mount.pan(
             angle,
             smooth=smooth,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def camera_tilt(
@@ -857,6 +911,7 @@ class RobotRuntime:
         camera_mount.tilt(
             angle,
             smooth=smooth,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def camera_center(
@@ -876,6 +931,7 @@ class RobotRuntime:
 
         camera_mount.center(
             smooth=smooth,
+            checkpoint=lambda: self._check_control_lease(token),
         )
 
     def preview_steering_calibration(
@@ -885,11 +941,18 @@ class RobotRuntime:
     ) -> None:
         drive = self._require_control(token)
 
+        calibration = SteeringCalibration(
+            offset=offset,
+        )
+
         original_offset = drive.steering.offset
 
         try:
-            drive.steering.offset = offset
-            drive.center()
+            drive.steering.offset = calibration.offset
+
+            drive.center(
+                checkpoint=lambda: self._check_control_lease(token),
+            )
 
         finally:
             drive.steering.offset = original_offset
@@ -901,7 +964,12 @@ class RobotRuntime:
         pan_offset: float,
         tilt_offset: float,
     ) -> None:
-        _ = self._require_control(token)
+        self._require_control(token)
+
+        calibration = CameraMountCalibration(
+            pan_offset=pan_offset,
+            tilt_offset=tilt_offset,
+        )
 
         camera_mount = self._camera_mount
 
@@ -912,10 +980,12 @@ class RobotRuntime:
         original_tilt_offset = camera_mount.tilt_offset
 
         try:
-            camera_mount.pan_servo.offset = pan_offset
-            camera_mount.tilt_servo.offset = tilt_offset
+            camera_mount.pan_servo.offset = calibration.pan_offset
+            camera_mount.tilt_servo.offset = calibration.tilt_offset
 
-            camera_mount.center()
+            camera_mount.center(
+                checkpoint=lambda: self._check_control_lease(token),
+            )
 
         finally:
             camera_mount.pan_servo.offset = original_pan_offset
@@ -931,23 +1001,48 @@ class RobotRuntime:
     ) -> None:
         drive = self._require_control(token)
 
+        motor_calibration = MotorCalibration(
+            left_trim=left_trim,
+            right_trim=right_trim,
+        )
+
+        steering_calibration = SteeringCalibration(
+            offset=steering_offset,
+        )
+
         original_left_trim = drive.left_trim
         original_right_trim = drive.right_trim
         original_steering_offset = drive.steering.offset
 
+        checkpoint = lambda: self._check_control_lease(token)
+
         try:
-            drive.left_trim = left_trim
-            drive.right_trim = right_trim
-            drive.steering.offset = steering_offset
+            drive.left_trim = motor_calibration.left_trim
+            drive.right_trim = motor_calibration.right_trim
 
-            drive.center()
+            drive.steering.offset = steering_calibration.offset
 
-            try:
-                drive.forward(25)
-                sleep(1.5)
+            drive.center(
+                checkpoint=checkpoint,
+            )
 
-            finally:
-                drive.stop()
+            drive.forward(
+                25,
+                checkpoint=checkpoint,
+            )
+
+            self._wait_with_control(
+                token,
+                duration=1.5,
+            )
+
+            drive.stop(
+                checkpoint=checkpoint,
+            )
+
+        except BaseException:
+            drive.emergency_stop()
+            raise
 
         finally:
             drive.left_trim = original_left_trim

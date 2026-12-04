@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from time import sleep
 from typing import ClassVar, Self
 
@@ -185,31 +185,52 @@ class Servo:
         self,
         angle: float,
         smooth: bool = True,
+        *,
+        checkpoint: Callable[[], None] | None = None,
     ) -> None:
         logical_target = self._require_finite_number(
             angle,
             name="angle",
         )
-        physical_target = self._logical_to_physical(logical_target)
+
+        physical_target = self._logical_to_physical(
+            logical_target,
+        )
+
+        if checkpoint is not None:
+            checkpoint()
 
         if not smooth or self._physical_angle is None:
             self._move_immediate(physical_target)
+
+            if checkpoint is not None:
+                checkpoint()
+
             return
 
         current_physical = self._physical_angle
 
         while abs(physical_target - current_physical) > self.max_step:
+            if checkpoint is not None:
+                checkpoint()
+
             if physical_target > current_physical:
                 current_physical += self.max_step
             else:
                 current_physical -= self.max_step
 
-            self._write_physical_angle(current_physical)
+            self._move_immediate(current_physical)
 
             if self.step_delay > 0:
                 sleep(self.step_delay)
 
+        if checkpoint is not None:
+            checkpoint()
+
         self._move_immediate(physical_target)
+
+        if checkpoint is not None:
+            checkpoint()
 
     def _logical_to_physical(
         self,

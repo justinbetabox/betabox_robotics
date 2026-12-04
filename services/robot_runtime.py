@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import signal
 from pathlib import Path
 from typing import cast
 
@@ -43,12 +44,39 @@ def run_robot_runtime(
         )
     )
 
+    def request_shutdown(signum, frame):
+        server.request_shutdown()
+
+    previous_sigterm = signal.signal(
+        signal.SIGTERM,
+        request_shutdown,
+    )
+
+    previous_sigint = signal.signal(
+        signal.SIGINT,
+        request_shutdown,
+    )
+
     try:
         server.serve_forever()
+
     except KeyboardInterrupt:
         pass
+
     finally:
-        server.stop()
+        try:
+            server.stop()
+
+        finally:
+            signal.signal(
+                signal.SIGTERM,
+                previous_sigterm,
+            )
+
+            signal.signal(
+                signal.SIGINT,
+                previous_sigint,
+            )
 
     return 0
 

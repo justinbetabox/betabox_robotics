@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import socket
 import time
 from pathlib import Path
@@ -26,6 +27,8 @@ from .protocol import (
 
 RESPONSE_LIMIT = 64 * 1024
 DEFAULT_TIMEOUT = 2.0
+RENEW_TIMEOUT = 0.75
+MOTOR_PREVIEW_TIMEOUT = 4.0
 
 CONNECT_RETRY_INTERVAL = 0.05
 
@@ -65,57 +68,59 @@ class RobotRuntimeClient:
 
     socket_path: Path
     timeout: float
+    motor_preview_timeout: float
 
     def __init__(
         self,
         *,
         socket_path: Path = RUNTIME_SOCKET_PATH,
         timeout: float = DEFAULT_TIMEOUT,
+        motor_preview_timeout: float | None = None,
     ) -> None:
 
         timeout_value = float(timeout)
 
-        if timeout_value <= 0:
+        if not math.isfinite(timeout_value) or timeout_value <= 0:
             raise ValueError("timeout must be greater than zero")
+
+        preview_timeout = (
+            max(timeout_value, MOTOR_PREVIEW_TIMEOUT)
+            if motor_preview_timeout is None
+            else float(motor_preview_timeout)
+        )
+        if not math.isfinite(preview_timeout) or preview_timeout <= 0:
+            raise ValueError("motor_preview_timeout must be finite and greater than zero")
 
         self.socket_path = socket_path
         self.timeout = timeout_value
+        self.motor_preview_timeout = preview_timeout
+
+    @staticmethod
+    def _remaining(deadline: float) -> float:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("runtime request deadline exceeded")
+        return remaining
 
     def _connect(
         self,
         client: socket.socket,
+        deadline: float,
     ) -> None:
-        deadline = time.monotonic() + self.timeout
-        last_error: OSError | None = None
-
         while True:
+            client.settimeout(self._remaining(deadline))
             try:
-                client.connect(
-                    str(self.socket_path),
-                )
+                client.connect(str(self.socket_path))
                 return
+            except (FileNotFoundError, ConnectionRefusedError):
+                time.sleep(min(CONNECT_RETRY_INTERVAL, self._remaining(deadline)))
 
-            except (
-                FileNotFoundError,
-                ConnectionRefusedError,
-            ) as exc:
-                last_error = exc
-
-            remaining = deadline - time.monotonic()
-
-            if remaining <= 0:
-                break
-
-            time.sleep(
-                min(
-                    CONNECT_RETRY_INTERVAL,
-                    remaining,
-                )
-            )
-
-        raise RobotRuntimeUnavailableError(
-            f"Betabox Robot Runtime is unavailable: {last_error}"
-        ) from last_error
+    def _request_timeout(self, command: RuntimeCommand) -> float:
+        if command == "renew_control":
+            return min(self.timeout, RENEW_TIMEOUT)
+        if command == "calibration_motor_preview":
+            return self.motor_preview_timeout
+        return self.timeout
 
     def ping(
         self,
@@ -709,6 +714,7 @@ class RobotRuntimeClient:
 
         data = self._exchange(
             encode_request(request),
+            timeout=self._request_timeout(command),
         )
 
         try:
@@ -727,48 +733,40 @@ class RobotRuntimeClient:
     def _exchange(
         self,
         request: bytes,
+        *,
+        timeout: float | None = None,
     ) -> bytes:
+        deadline = time.monotonic() + (self.timeout if timeout is None else timeout)
         try:
-            with socket.socket(
-                socket.AF_UNIX,
-                socket.SOCK_STREAM,
-            ) as client:
-                client.settimeout(self.timeout)
-
-                self._connect(client)
-
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+                self._connect(client, deadline)
+                client.settimeout(self._remaining(deadline))
                 client.sendall(request)
-
                 data = bytearray()
 
                 while True:
+                    client.settimeout(self._remaining(deadline))
                     chunk = client.recv(4096)
-
                     if not chunk:
                         break
-
                     data.extend(chunk)
-
                     if len(data) > RESPONSE_LIMIT:
                         raise RobotRuntimeProtocolError("runtime response is too large")
-
                     if b"\n" in chunk:
                         break
 
+                self._remaining(deadline)
+
         except RobotRuntimeUnavailableError:
             raise
-
-        except (
-            TimeoutError,
-            OSError,
-        ) as exc:
+        except (TimeoutError, OSError) as exc:
             raise RobotRuntimeUnavailableError(
                 f"Betabox Robot Runtime is unavailable: {exc}"
             ) from exc
 
         if not data:
             raise RobotRuntimeProtocolError("runtime returned an empty response")
-
-        line, _, _ = bytes(data).partition(b"\n")
-
+        line, separator, _ = bytes(data).partition(b"\n")
+        if not separator:
+            raise RobotRuntimeProtocolError("runtime returned an incomplete response")
         return line

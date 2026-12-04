@@ -15,12 +15,12 @@ STUDENT_TOOLS = (
         "action": "Open controls",
     },
     {
-        "title": "Coding",
-        "description": ("Open JupyterLab to write Python and program your robot."),
-        "route": "jupyter-page",
+        "title": "Learn",
+        "description": ("Explore interactive lessons and learn to program your robot."),
+        "route": "learn-page",
         "category": "Build",
         "accent": "green",
-        "action": "Open JupyterLab",
+        "action": "Start learning",
     },
     {
         "title": "Vision",

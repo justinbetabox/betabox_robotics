@@ -1,0 +1,78 @@
+{% extends "interior.html" %} {% block body_class %} interior-body learn-page
+learn-course-page {% endblock %} {% block interior_styles %}
+<link rel="stylesheet" href="{{ url('static', filename='css/learn.css') }}" />
+{% endblock %} {% macro lesson_card_content(lesson) %}
+
+<span class="action-card-category">
+    Lesson {{ "%02d" | format(lesson.number) }}
+</span>
+
+<h3>{{ lesson.title }}</h3>
+
+<p>{{ lesson.description }}</p>
+
+<div class="action-card-footer">
+    {% if lesson.template %}
+    <span>Start Lesson</span>
+
+    <span class="action-card-arrow" aria-hidden="true"> → </span>
+    {% else %}
+    <span>Coming Soon</span>
+    {% endif %}
+</div>
+
+{% endmacro %} {% block page_content %}
+
+<div class="learn-course">
+    <a class="back-link" href="{{ url('learn-page') }}"> ← All Courses </a>
+
+    <section class="learn-course-intro">
+        <div class="learn-course-intro-content">
+            <p class="eyebrow">{{ course.unit }}</p>
+
+            <h2 class="page-title">{{ course.title }}</h2>
+
+            <p class="page-description">{{ course.description }}</p>
+
+            <div class="learn-course-details">
+                <span>{{ lessons | length }} Lessons</span>
+                <span>Interactive Python</span>
+                <span>Self-Paced</span>
+            </div>
+        </div>
+
+        <div class="learn-course-symbol" aria-hidden="true">&lt;/&gt;</div>
+    </section>
+
+    <section class="learn-course-lessons">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Learn by Doing</p>
+                <h2 class="section-title">Lessons</h2>
+            </div>
+        </div>
+
+        <div class="learn-lesson-grid">
+            {% for lesson in lessons %} {% if lesson.template %}
+
+            <a
+                class="action-card accent-green learn-lesson-card"
+                href="{{ url('learn-python-lesson-page', lesson=lesson.slug) }}"
+            >
+                {{ lesson_card_content(lesson) }}
+            </a>
+
+            {% else %}
+
+            <article
+                class="action-card accent-green learn-lesson-card is-unavailable"
+            >
+                {{ lesson_card_content(lesson) }}
+            </article>
+
+            {% endif %} {% endfor %}
+        </div>
+    </section>
+</div>
+
+{% endblock %}

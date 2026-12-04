@@ -1,0 +1,139 @@
+{% extends "interior.html" %} {% block body_class %} interior-body learn-page
+learn-lesson-page {% endblock %} {% block interior_styles %}
+<link rel="stylesheet" href="{{ url('static', filename='css/learn.css') }}" />
+{% endblock %} {% block page_content %}
+
+<div class="learn-lesson-shell" id="learn-lesson-shell">
+    <aside class="learn-sidebar">
+        <div class="learn-sidebar-header">
+            <h2 class="learn-sidebar-title">Lessons</h2>
+
+            <button
+                id="learn-sidebar-toggle"
+                class="learn-sidebar-toggle"
+                type="button"
+                aria-label="Collapse lesson navigation"
+                aria-controls="learn-sidebar-body"
+                aria-expanded="true"
+                title="Collapse lesson navigation"
+            >
+                <span aria-hidden="true">‹</span>
+            </button>
+        </div>
+
+        <div class="learn-sidebar-body" id="learn-sidebar-body">
+            <div class="learn-sidebar-unit">Unit 1 · Python Fundamentals</div>
+
+            <nav class="learn-sidebar-nav" aria-label="Lesson navigation">
+                {% for item in lessons %} {% set is_active = item.slug ==
+                lesson.slug %} {% if item.template %}
+
+                <a
+                    class="learn-sidebar-item {{ 'is-active' if is_active else '' }}"
+                    href="{{ url('learn-python-lesson-page', lesson=item.slug) }}"
+                    aria-current="{{ 'page' if is_active else 'false' }}"
+                >
+                    <span class="learn-sidebar-number">
+                        {{ "%02d" | format(item.number) }}
+                    </span>
+
+                    <span class="learn-sidebar-label"> {{ item.title }} </span>
+
+                    {% if is_active %}
+                    <span class="learn-sidebar-arrow" aria-hidden="true">
+                        →
+                    </span>
+                    {% endif %}
+                </a>
+
+                {% else %}
+
+                <div class="learn-sidebar-item is-unavailable">
+                    <span class="learn-sidebar-number">
+                        {{ "%02d" | format(item.number) }}
+                    </span>
+
+                    <span class="learn-sidebar-label">
+                        {{ item.title }}
+                        <small>Coming soon</small>
+                    </span>
+                </div>
+
+                {% endif %} {% endfor %}
+            </nav>
+
+            <div class="learn-sidebar-footer">
+                <a href="{{ url('learn-python-page') }}"> ← Course Overview </a>
+            </div>
+        </div>
+    </aside>
+
+    <article class="learn-lesson-content">
+        <div
+            class="learn-lesson-scroll"
+            role="region"
+            aria-label="Lesson content"
+            tabindex="0"
+        >
+            {% block lesson_content %} {% endblock %}
+        </div>
+
+        <footer class="learn-lesson-navigation">
+            {% if previous_lesson and previous_lesson.template %}
+
+            <a
+                class="button"
+                href="{{ url('learn-python-lesson-page', lesson=previous_lesson.slug) }}"
+            >
+                ← Previous Lesson
+            </a>
+
+            {% else %}
+
+            <span class="learn-navigation-disabled" aria-disabled="true">
+                ← Previous Lesson
+            </span>
+
+            {% endif %}
+
+            <div class="learn-navigation-center">
+                <span class="learn-lesson-position">
+                    Lesson {{ lesson.number }} of {{ lessons | length }}
+                </span>
+
+                <a href="{{ url('learn-python-page') }}"> Course Overview </a>
+            </div>
+
+            {% if next_lesson and next_lesson.template %}
+
+            <a
+                class="button"
+                href="{{ url('learn-python-lesson-page', lesson=next_lesson.slug) }}"
+            >
+                Next Lesson →
+            </a>
+
+            {% else %}
+
+            <span class="learn-navigation-disabled" aria-disabled="true">
+                Next Lesson →
+            </span>
+
+            {% endif %}
+        </footer>
+    </article>
+</div>
+
+{% endblock %} {% block interior_scripts %}
+
+<script
+    type="module"
+    src="{{ url('static', filename='js/lesson-layout.js') }}"
+></script>
+
+<script
+    type="module"
+    src="{{ url('static', filename='js/learn.js') }}"
+></script>
+
+{% endblock %}

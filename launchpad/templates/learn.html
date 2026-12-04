@@ -1,0 +1,58 @@
+{% extends "interior.html" %} {% block body_class %} interior-body learn-page {%
+endblock %} {% block interior_styles %}
+<style>
+    .learn-courses {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .learn-course-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 2rem;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-medium);
+    }
+
+    @media (max-width: 700px) {
+        .learn-courses {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %} {% block page_content %}
+
+<section class="learn-courses">
+    <article class="learn-course-card">
+        <h2>Python Fundamentals</h2>
+
+        <p>
+            Learn the fundamentals of Python through interactive lessons and
+            coding exercises.
+        </p>
+
+        <a class="button" href="{{ url('learn-python-page') }}">
+            Start Learning
+        </a>
+    </article>
+
+    <article class="learn-course-card">
+        <h2>Using Your Car</h2>
+
+        <p>
+            Learn how to program your Betabox car, control its movements, and
+            use its sensors.
+        </p>
+
+        <a class="button" href="{{ url('learn-car-page') }}">
+            Start Learning
+        </a>
+    </article>
+</section>
+
+{% endblock %}

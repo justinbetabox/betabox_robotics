@@ -1,0 +1,739 @@
+{% extends "learn/lesson.html" %} {% block lesson_content %}
+
+<section class="page-section">
+    <p class="eyebrow">Unit 1 · Lesson 1</p>
+    <h2>Your First Python Code</h2>
+    <p>
+        Throughout this lesson, you'll find interactive Python editors that
+        allow you to write and run your own programs.
+    </p>
+    <p>
+        Sign in to your Betabox account to run Python. Use the Run Code button
+        beneath each editor to execute your program and see its output. Predict
+        what will happen before you run an example, then compare the output with
+        your prediction.
+    </p>
+    <p>
+        Each editor is a separate program. Your changes are not saved
+        automatically yet.
+    </p>
+</section>
+<section class="page-section">
+    <h2>Welcome to Python</h2>
+    <p>
+        Welcome to Betabox Learn! It's time to start writing Python instructions
+        of your own.
+    </p>
+    <p>
+        Python is the programming language you'll use throughout your Betabox
+        journey. It's what will eventually allow you to control your robot,
+        respond to sensor readings, and create programs that make decisions.
+    </p>
+    <p>
+        But before we start controlling a car, we need to learn how to
+        communicate with a computer.
+    </p>
+    <p>
+        In this lesson, you'll discover how Python follows instructions, works
+        with numbers and text, and helps you identify mistakes in your code.
+    </p>
+    <p><strong>Your goals for this lesson</strong></p>
+    <p>By the end, you'll be able to:</p>
+    <ul>
+        <li>Write Python instructions that display information.</li>
+        <li>Use Python to perform calculations.</li>
+        <li>Recognize the difference between text and numbers.</li>
+        <li>Combine pieces of text.</li>
+        <li>Add comments to explain your code.</li>
+        <li>Recognize and fix simple programming errors.</li>
+    </ul>
+    <p>
+        You won't need your robot for this lesson. We'll focus on the building
+        blocks of Python programming.
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Giving Instructions to a Computer</h2>
+    <p>
+        Computers are incredibly powerful, but they need instructions to know
+        what to do.
+    </p>
+    <p>
+        A program is a collection of instructions written in a language the
+        computer can understand and execute.
+    </p>
+    <p>Python is one of those languages.</p>
+    <p>
+        When you write Python code, you're telling the computer to perform
+        specific actions.
+    </p>
+    <p>For example:</p>
+    <pre><code>print(&quot;Hello, programmer!&quot;)
+</code></pre>
+    <p>This instruction tells Python to display a message.</p>
+    <p>Let's look at its different parts.</p>
+    <p><strong>print</strong></p>
+    <p>
+        The word <code>print</code> is the name of a built-in Python function.
+        It's a tool that allows you to display information.
+    </p>
+    <p><strong>Parentheses ( )</strong></p>
+    <p>The parentheses surround the information you want to display.</p>
+    <p><strong>Quotation marks &quot; &quot;</strong></p>
+    <p>Quotation marks tell Python that the words inside them are text.</p>
+    <p>When Python executes this instruction, the message appears as output.</p>
+    <p>
+        You'll use <code>print()</code> frequently while learning because it
+        provides an easy way to see what your program is doing.
+    </p>
+    <p>
+        Later, you'll use it to display information such as robot speeds,
+        distances, and sensor measurements.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 1: Say something</h3>
+        <p>
+            Run the greeting below. Change it to a message of your choice and
+            run it again.
+        </p>
+        <p>
+            <strong>Look for:</strong> Does changing the code change the output
+            immediately, or only after you run the program?
+        </p>
+        <label for="say-something"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="say-something"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+print("Ready to write Python!")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <h3>Following Instructions in Order</h3>
+    <p>
+        Python generally runs ordinary instructions in the order they are
+        written, from top to bottom.
+    </p>
+    <p>Imagine a program that displays three messages:</p>
+    <pre><code>print(&quot;Ready&quot;)
+print(&quot;Set&quot;)
+print(&quot;Go!&quot;)
+</code></pre>
+    <p>Python follows each instruction in sequence.</p>
+    <p>The output would be:</p>
+    <pre><code>Ready
+Set
+Go!
+</code></pre>
+    <p>
+        The order of instructions matters. As your programs become more
+        advanced, changing that order can change what the program does.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 2: Multiple instructions</h3>
+        <p>
+            Before running the next program, predict how many lines will appear.
+            Notice what Python prints when you give it text, a number, and a
+            calculation.
+        </p>
+        <p>Then add another <code>print()</code> instruction at the bottom.</p>
+        <label for="multiple-instructions"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="multiple-instructions"
+            rows="5"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+print("Here are my results:")
+print(12)
+print(4 + 5)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Python as a Calculator</h2>
+    <p>
+        Python isn't limited to displaying messages. It can also perform
+        mathematical calculations.
+    </p>
+    <p>In fact, many programs rely on math to solve problems.</p>
+    <p>Python uses familiar mathematical symbols called operators.</p>
+    <table>
+        <thead>
+            <tr>
+                <th><strong>Operator</strong></th>
+                <th><strong>Operation</strong></th>
+                <th><strong>Example</strong></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>+</td>
+                <td>Addition</td>
+                <td>8 + 4</td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>Subtraction</td>
+                <td>15 - 6</td>
+            </tr>
+            <tr>
+                <td>*</td>
+                <td>Multiplication</td>
+                <td>3 * 7</td>
+            </tr>
+            <tr>
+                <td>/</td>
+                <td>Division</td>
+                <td>20 / 5</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        Notice that multiplication uses an asterisk (<code>*</code>) rather than
+        the multiplication symbol you might use in mathematics.
+    </p>
+    <p>Division uses a forward slash (<code>/</code>).</p>
+    <p>
+        You can place a calculation inside <code>print()</code> to display the
+        answer.
+    </p>
+    <p>For example:</p>
+    <pre><code>print(12 + 8)
+</code></pre>
+    <p>Python calculates the result and displays <code>20</code>.</p>
+
+    <div class="learn-activity">
+        <h3>Try it 3: Python calculator</h3>
+        <p>
+            Run these calculations. Then edit <strong>one</strong> of them so
+            its answer is <code>20</code>.
+        </p>
+        <p>
+            Use <code>+</code>, <code>-</code>, <code>*</code>, or
+            <code>/</code>. Experiment with other numbers if you want.
+        </p>
+        <label for="calculator"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="calculator"
+            rows="6"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+print(7 + 5)
+print(18 - 4)
+print(3 * 6)
+print(24 / 3)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <h3>Why Does This Matter for Robotics?</h3>
+    <p>
+        Imagine you want a robot to travel a certain distance, adjust its speed,
+        or react when an object gets too close.
+    </p>
+    <p>Programs often need to calculate values to make those things happen.</p>
+    <p>
+        Learning to work with numbers now prepares you to build more interesting
+        programs later.
+    </p>
+
+    <h3>Order of Operations</h3>
+    <p>Consider this expression:</p>
+    <pre><code>4 + 2 * 3
+</code></pre>
+    <p>Would the answer be 18 or 10?</p>
+    <p>
+        Python follows the mathematical order of operations, so multiplication
+        happens before addition.
+    </p>
+    <p>That gives us:</p>
+    <pre><code>4 + 6 = 10
+</code></pre>
+    <p>But what if we wanted to add first?</p>
+    <p>We could write:</p>
+    <pre><code>(4 + 2) * 3
+</code></pre>
+    <p>
+        The parentheses tell Python to calculate that part first, producing
+        <code>18</code>.
+    </p>
+    <p>
+        Parentheses are useful when you want to control the order of
+        calculations or make an expression easier to understand.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Experiment: Does grouping change the answer?</h3>
+        <p>
+            Predict both results before running the cell. Then add or move
+            parentheses to make the two results match.
+        </p>
+        <p>
+            <strong>Notice:</strong> The symbols stay the same, but the order of
+            the calculations can change.
+        </p>
+        <label for="grouping"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="grouping"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+print(3 + 2 * 5)
+print((3 + 2) * 5)</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Working With Text</h2>
+    <p>Programs often work with words as well as numbers.</p>
+    <p>
+        Maybe you want to display a greeting, name a robot, or show a message
+        when a task finishes.
+    </p>
+    <p>In Python, a piece of text is called a <strong>string</strong>.</p>
+    <p>Strings are written inside quotation marks.</p>
+    <p>Examples include:</p>
+    <pre><code>&quot;Hello!&quot;
+&quot;My robot&quot;
+&quot;Python is fun&quot;
+</code></pre>
+    <p>
+        You can use either single or double quotation marks, as long as they
+        match correctly.
+    </p>
+    <p>
+        For example, <code>&quot;Hello&quot;</code> and <code>'Hello'</code> are
+        both valid strings.
+    </p>
+
+    <h3>Text and Numbers Are Different</h3>
+    <p>Compare these two pieces of information:</p>
+    <pre><code>25
+&quot;25&quot;
+</code></pre>
+    <p>They may look similar, but Python treats them differently.</p>
+    <p>The first is a number that Python can use in calculations.</p>
+    <p>
+        The second is a string containing the characters <code>2</code> and
+        <code>5</code>.
+    </p>
+    <p>
+        This distinction matters because the same symbol can behave differently
+        depending on what you're working with.
+    </p>
+    <p>For example:</p>
+    <p><code>3 + 4</code> produces <code>7</code>.</p>
+    <p>But:</p>
+    <p>
+        <code>&quot;3&quot; + &quot;4&quot;</code> produces
+        <code>&quot;34&quot;</code>.
+    </p>
+    <p>Why?</p>
+    <p>
+        Because Python adds the numbers in the first example, but joins the
+        strings in the second.
+    </p>
+    <p>
+        This is an important difference to remember as you begin writing
+        programs.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Experiment: The same symbol, different result</h3>
+        <p>
+            Predict the two outputs. Run the program, then edit one line to find
+            another example where numbers and strings behave differently.
+        </p>
+        <label for="numbers-and-strings"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="numbers-and-strings"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+print(6 + 2)
+print("6" + "2")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <h3>Combining Strings</h3>
+    <p>
+        Python can join two strings together using the <code>+</code> operator.
+    </p>
+    <p>This is called <strong>string concatenation</strong>.</p>
+    <p>For example:</p>
+    <pre><code>print(&quot;Great &quot; + &quot;job!&quot;)
+</code></pre>
+    <p>The result is:</p>
+    <p>Great job!</p>
+    <p>
+        Notice the space after the word &quot;Great&quot; in the first string.
+    </p>
+    <p>
+        Python doesn't automatically insert spaces when joining text. You have
+        to include any spaces or punctuation you want in the result.
+    </p>
+    <p>This gives you control over how your messages appear.</p>
+    <p>
+        Later, you'll learn how to build messages using information stored in
+        variables, such as a robot's current speed or battery level.
+    </p>
+    <p>
+        For now, joining strings is a simple way to practice working with text.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 4: Join some text</h3>
+        <p>
+            Run the program below. Then edit the strings to display a message of
+            your own.
+        </p>
+        <p>
+            Try removing the space after <code>Hello,</code> and running it
+            again. What happens?
+        </p>
+        <label for="join-text"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="join-text"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+print("Hello, " + "coder!")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Leaving Notes in Your Code</h2>
+    <p>
+        As programs get longer, it can become difficult to remember what every
+        instruction does.
+    </p>
+    <p>That's why programmers use <strong>comments</strong>.</p>
+    <p>A comment is a note written inside the code for people to read.</p>
+    <p>Python ignores comments when executing a program.</p>
+    <p>Comments begin with the <code>#</code> symbol.</p>
+    <p>For example:</p>
+    <pre><code># Display a friendly greeting
+print(&quot;Welcome to Python!&quot;)
+</code></pre>
+    <p>
+        The first line explains what the following instruction does, but Python
+        only executes the <code>print()</code> statement.
+    </p>
+    <p>
+        Comments can be particularly helpful when you're experimenting, working
+        with other programmers, or returning to a project you haven't opened in
+        a while.
+    </p>
+    <p>
+        Good comments explain the purpose of the code rather than repeating
+        exactly what the instructions already say.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Try it 5: Explain your work with a comment</h3>
+        <p>
+            Run this example. Change the message, and write a comment above it
+            that explains what your program is trying to accomplish.
+        </p>
+        <p>
+            Comments are for someone reading your code. They don't appear as
+            program output.
+        </p>
+        <label for="comments"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="comments"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Tell the user the program is ready.
+print("My program is ready!")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Mistakes Are Part of Programming</h2>
+    <p>Every programmer makes mistakes.</p>
+    <p>
+        Even experienced developers regularly encounter programs that don't
+        behave as expected.
+    </p>
+    <p>
+        The process of finding and correcting mistakes is called
+        <strong>debugging</strong>.
+    </p>
+    <p>
+        Python often helps by displaying an error message when something goes
+        wrong.
+    </p>
+    <p>These messages provide clues about what needs to be fixed.</p>
+
+    <h3>Syntax Errors</h3>
+    <p>
+        Python has rules about how instructions must be written. These rules are
+        called syntax.
+    </p>
+    <p>For example, this instruction is missing a closing parenthesis:</p>
+    <pre><code>print(&quot;Hello!&quot;
+</code></pre>
+    <p>
+        Python cannot interpret it correctly and will report a
+        <code>SyntaxError</code>.
+    </p>
+    <p>Correcting the missing symbol allows the program to run.</p>
+
+    <h3>Name Errors</h3>
+    <p>Python also needs to recognize the names you use.</p>
+    <p>Imagine accidentally typing:</p>
+    <pre><code>prnt(&quot;Hello!&quot;)
+</code></pre>
+    <p>
+        Python doesn't recognize <code>prnt</code> as the built-in
+        <code>print</code> function.
+    </p>
+    <p>That would produce a <code>NameError</code>.</p>
+    <p>
+        The computer isn't trying to be difficult. It's simply telling you that
+        it doesn't recognize something in your program.
+    </p>
+
+    <h3>Capitalization Matters</h3>
+    <p>Python is <strong>case-sensitive</strong>.</p>
+    <p>This means uppercase and lowercase letters are treated differently.</p>
+    <p>For example:</p>
+    <pre><code>print
+</code></pre>
+    <p>and</p>
+    <pre><code>Print
+</code></pre>
+    <p>are not the same name in Python.</p>
+    <p>
+        Even a single capital letter can change how Python interprets your code.
+    </p>
+
+    <h3>A Simple Debugging Strategy</h3>
+    <p>When a program doesn't work, try this approach:</p>
+    <ol>
+        <li>Read the error message.</li>
+        <li>Look at the line Python identifies.</li>
+        <li>
+            Check spelling, quotation marks, parentheses, and capitalization.
+        </li>
+        <li>Make one correction.</li>
+        <li>Run the code again and see what changed.</li>
+    </ol>
+    <p>
+        You won't always solve a problem on your first attempt, and that's okay.
+    </p>
+    <p>Debugging is a skill that improves with practice.</p>
+
+    <div class="learn-activity">
+        <h3>Debugging lab: Fix three mistakes</h3>
+        <p>
+            Each of the three marked lines below contains a different mistake.
+        </p>
+        <p><strong>For each one:</strong></p>
+        <ol>
+            <li>
+                Remove the <code>#</code> and space from the code line under
+                <strong>one</strong> <code>BUG</code> heading only.
+            </li>
+            <li>Run the program and inspect the error.</li>
+            <li>Fix the mistake and rerun the program until it works.</li>
+            <li>Move to the next bug.</li>
+        </ol>
+        <p>
+            <strong>Tip:</strong> Check parentheses, spelling, and
+            capitalization. Don't remove the <code>#</code> from the instruction
+            comments. When you're done, all three corrected instructions should
+            run.
+        </p>
+        <label for="debugging"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="debugging"
+            rows="10"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# BUG 1: A closing symbol is missing.
+# print("I fixed the first bug!"
+
+# BUG 2: The function name is misspelled.
+# prnt("I fixed the second bug!")
+
+# BUG 3: Capitalization matters.
+# Print("I fixed the third bug!")</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+</section>
+
+<section class="page-section">
+    <h2>Time to Write Some Python!</h2>
+    <p>
+        Now you're ready to put these ideas together in a program of your own.
+    </p>
+    <p>
+        Remember to experiment. Try changing values, predicting results, and
+        exploring what happens when you give Python different instructions.
+    </p>
+
+    <div class="learn-activity">
+        <h3>Your challenge: Write a mini-program</h3>
+        <p>Make a small program that introduces itself and shows a result.</p>
+        <p>Your program must:</p>
+        <ul>
+            <li>Include at least <strong>one helpful comment</strong>.</li>
+            <li>
+                Use at least
+                <strong>three <code>print()</code> instructions</strong>.
+            </li>
+            <li>Join <strong>two strings</strong> using <code>+</code>.</li>
+            <li>Display the result of <strong>one calculation</strong>.</li>
+        </ul>
+        <p>
+            Choose your own theme: a fictional robot, a game, or something you
+            enjoy. You can reuse ideas from earlier exercises, but write your
+            program here yourself.
+        </p>
+        <p>
+            <strong>Extra challenge:</strong> Change one calculation to use
+            parentheses in a meaningful way.
+        </p>
+        <label for="mini-program"><strong>Python</strong></label>
+        <textarea
+            class="learn-editor"
+            id="mini-program"
+            rows="4"
+            cols="60"
+            spellcheck="false"
+            autocapitalize="none"
+            autocomplete="off"
+        >
+# Your mini-program goes here.
+# Add your print() instructions below.</textarea>
+        <p><button class="button" type="button" disabled>Run Code</button></p>
+        <p><strong>Output</strong></p>
+        <pre class="learn-output" aria-live="polite">Ready.</pre>
+    </div>
+
+    <h3>Final Check</h3>
+    <ol>
+        <li>
+            Check that all three debugging instructions have been corrected.
+        </li>
+        <li>
+            Run each editor separately from the beginning of the lesson and
+            check for unexpected errors.
+        </li>
+        <li>
+            If something fails, read the error, make a correction, and run that
+            program again.
+        </li>
+    </ol>
+</section>
+
+<section class="page-section">
+    <h2>Let&#x27;s Reflect.</h2>
+    <p>
+        After completing the coding activities, think about what you discovered.
+    </p>
+    <p><strong>Reflection 1: Your First Instructions</strong></p>
+    <p>
+        What did you change in one of your programs, and how did that change
+        affect the output?
+    </p>
+    <p><strong>Reflection 2: Numbers and Text</strong></p>
+    <p>
+        During your experiments, what difference did you notice between adding
+        numbers and combining strings?
+    </p>
+    <p><strong>Reflection 3: Finding Mistakes</strong></p>
+    <p>
+        Describe one error you encountered or fixed. What helped you figure out
+        what was wrong?
+    </p>
+    <p><strong>Reflection 4: Your Own Program</strong></p>
+    <p>
+        What did you create for the final challenge? If you had more time, what
+        would you add or improve?
+    </p>
+</section>
+
+<section class="page-section">
+    <h2>Lesson Complete!</h2>
+    <p>
+        Congratulations! You've taken another important step toward becoming a
+        programmer.
+    </p>
+    <p>
+        You can now write instructions, perform calculations, display text, use
+        comments, and begin debugging mistakes.
+    </p>
+    <p>These skills will become even more useful as your programs grow.</p>
+    <p>
+        In <strong>Lesson 2: Variables and Values</strong>, you'll learn how
+        programs can store information, give it a name, and use it again later.
+    </p>
+    <p>
+        That's when your Python programs will start becoming much more flexible.
+    </p>
+    <p>
+        Ready for the next challenge? Continue to Lesson 2 when it becomes
+        available.
+    </p>
+</section>
+
+{% endblock %}

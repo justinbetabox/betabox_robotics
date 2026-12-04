@@ -534,7 +534,7 @@
             robot.set(runtime.ready ? "pass" : "fail", runtime.ready ? "Ready" : "Not ready", status.runtime_error || "");
             const bat = (status.hardware || {}).battery || {};
             const state = bat.state || "unknown";
-            const good = bat.available && state === "normal";
+            const good = bat.available && (state === "ok" || state === "normal");
             battery.set(
                 good ? "pass" : state === "low" ? "wait" : "fail",
                 good ? "Charged" : state === "low" ? "Low, charge soon" : "Charge the battery",

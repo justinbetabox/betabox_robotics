@@ -61,6 +61,7 @@ class RobotRuntime:
     _lease_lock: threading.RLock
     _control_owner: str | None
     _control_token: str | None
+    _control_uid: int | None
 
     _control_expires_at: float | None
 
@@ -91,6 +92,7 @@ class RobotRuntime:
         self._operation_cancelled: Callable[[], bool] | None = None
         self._control_owner = None
         self._control_token = None
+        self._control_uid = None
         self._control_expires_at = None
 
         self._i2c = None
@@ -439,6 +441,27 @@ class RobotRuntime:
 
         return drive
 
+    def authorize_control_peer(
+        self,
+        token: str,
+        peer_uid: int,
+    ) -> None:
+        """Verify that a control token belongs to the authenticated UID."""
+
+        with self._lease_lock:
+            current_token = self._control_token
+
+            if current_token is None:
+                raise RobotRuntimeControlError("robot control has not been acquired")
+
+            if not secrets.compare_digest(token, current_token):
+                raise RobotRuntimeControlError("invalid robot control token")
+
+            if self._control_uid != peer_uid:
+                raise RobotRuntimeControlError(
+                    "robot control belongs to another account"
+                )
+
     def _validate_live_lease_locked(self, token: str, now: float) -> None:
         """Validate lease state with _lease_lock held; never touch hardware."""
         if not token:
@@ -484,6 +507,7 @@ class RobotRuntime:
         with self._lease_lock:
             self._control_owner = None
             self._control_token = None
+            self._control_uid = None
             self._control_expires_at = None
 
     def _control_expired(self) -> bool:
@@ -545,7 +569,12 @@ class RobotRuntime:
         camera_mount.pan_servo.offset = calibration.camera_mount.pan_offset
         camera_mount.tilt_servo.offset = calibration.camera_mount.tilt_offset
 
-    def acquire_control(self, owner: str) -> str:
+    def acquire_control(
+        self,
+        owner: str,
+        *,
+        peer_uid: int | None = None,
+    ) -> str:
         """Hardware-thread-only: acquire exclusive logical control."""
         if not self._running:
             raise RobotRuntimeError("robot runtime is not running")
@@ -566,6 +595,7 @@ class RobotRuntime:
         with self._lease_lock:
             self._control_owner = owner_value
             self._control_token = token
+            self._control_uid = peer_uid
             self._control_expires_at = time.monotonic() + CONTROL_LEASE_TIMEOUT
         return token
 
@@ -576,7 +606,9 @@ class RobotRuntime:
                 raise ValueError("control token cannot be empty")
             current_token = self._control_token
             if current_token is None:
-                raise RobotRuntimeControlError("robot control is not currently acquired")
+                raise RobotRuntimeControlError(
+                    "robot control is not currently acquired"
+                )
             if not secrets.compare_digest(token, current_token):
                 raise RobotRuntimeControlError("invalid robot control token")
             self._control_expires_at = 0.0

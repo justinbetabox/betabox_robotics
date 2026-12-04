@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import grp
 import os
+import pwd
 import queue
 import select
-import threading
 import socket
+import struct
+import threading
 import time
 from pathlib import Path
 
 from betabox_robotics.camera.exceptions import CameraMountError
 from betabox_robotics.sensors import SensorError
+from betabox_robotics.services.accounts import STUDENT_USERNAMES
 
 from .errors import RobotRuntimeError
 from .protocol import (
@@ -33,6 +36,45 @@ CONNECTION_IO_TIMEOUT = 0.25
 HARDWARE_QUEUE_LIMIT = 1
 HARDWARE_QUEUE_TIMEOUT = 0.25
 HARDWARE_POLL_INTERVAL = 0.05
+
+STANDARD_RUNTIME_ACCOUNTS = STUDENT_USERNAMES | frozenset(
+    {"guest", "admin"}
+)
+
+STANDARD_RUNTIME_COMMANDS = frozenset(
+    {
+        "ping",
+        "status",
+        "calibration_get",
+        "battery",
+        "grayscale",
+        "ultrasonic",
+        "drive_status",
+        "acquire_control",
+        "release_control",
+        "renew_control",
+        "drive_forward",
+        "drive_backward",
+        "drive_stop",
+        "steering_left",
+        "steering_right",
+        "steering_center",
+        "steering_angle",
+        "camera_mount_status",
+        "camera_pan",
+        "camera_tilt",
+        "camera_center",
+    }
+)
+
+CONTROL_OPERATION_COMMANDS = frozenset({
+    "drive_forward", "drive_backward", "drive_stop",
+    "steering_left", "steering_right", "steering_center", "steering_angle",
+    "camera_pan", "camera_tilt", "camera_center",
+    "calibration_steering_preview", "calibration_camera_preview",
+    "calibration_motor_preview",
+})
+TOKEN_COMMANDS = CONTROL_OPERATION_COMMANDS | {"renew_control", "release_control"}
 
 
 class RobotRuntimeServer:
@@ -59,8 +101,58 @@ class RobotRuntimeServer:
         self._dispatch_stop = threading.Event()
         self._dispatcher: threading.Thread | None = None
         self._dispatch_error: BaseException | None = None
-        self._hardware_requests: queue.Queue[tuple[socket.socket, RuntimeRequest, float]] = queue.Queue(maxsize=HARDWARE_QUEUE_LIMIT)
+        self._hardware_requests: queue.Queue[
+            tuple[socket.socket, RuntimeRequest, float, int]
+        ] = queue.Queue(maxsize=HARDWARE_QUEUE_LIMIT)
         self._release_requests: queue.Queue[socket.socket] = queue.Queue(maxsize=1)
+
+    @staticmethod
+    def _peer_credentials(
+        connection: socket.socket,
+    ) -> tuple[int, int, int]:
+        """Return kernel-provided peer PID, UID and GID."""
+
+        credential_format = "iII"
+
+        credentials = connection.getsockopt(
+            socket.SOL_SOCKET,
+            socket.SO_PEERCRED,
+            struct.calcsize(credential_format),
+        )
+
+        pid, uid, gid = struct.unpack(
+            credential_format,
+            credentials,
+        )
+
+        return pid, uid, gid
+
+    @staticmethod
+    def _authorize_peer(
+        uid: int,
+        command: str,
+    ) -> None:
+        """Authorize a command using authenticated Linux identity."""
+
+        try:
+            username = pwd.getpwuid(uid).pw_name
+        except KeyError as exc:
+            raise RobotRuntimeError(
+                "unknown runtime client account"
+            ) from exc
+
+        if username == "system":
+            return
+
+        if username not in STANDARD_RUNTIME_ACCOUNTS:
+            raise RobotRuntimeError(
+                "runtime client account is not authorized"
+            )
+
+        if command not in STANDARD_RUNTIME_COMMANDS:
+            raise RobotRuntimeError(
+                f"runtime command is not authorized: {command}"
+            )
 
     @staticmethod
     def _string_param(
@@ -230,7 +322,7 @@ class RobotRuntimeServer:
                     continue
 
                 try:
-                    connection, request, queued_at = self._hardware_requests.get(
+                    connection, request, queued_at, peer_uid = self._hardware_requests.get(
                         timeout=HARDWARE_POLL_INTERVAL,
                     )
                 except queue.Empty:
@@ -240,43 +332,49 @@ class RobotRuntimeServer:
                     if self._stopping():
                         break
                     if time.monotonic() - queued_at >= HARDWARE_QUEUE_TIMEOUT:
-                        self._send_response(connection, self._error("hardware request expired in queue"))
+                        self._send_response(
+                            connection, self._error("hardware request expired in queue")
+                        )
                         continue
                     if self._peer_closed(connection):
                         continue
                     with self.runtime.operation_guard(
                         lambda: self._stopping() or self._peer_closed(connection)
                     ):
-                        response = self._safe_handle_request(request)
+                        response = self._safe_handle_request(request, peer_uid=peer_uid)
                     self.runtime.poll()
                     if self._stopping() or self._peer_closed(connection):
-                        self._cancel_request_lease(request, response)
+                        self._cancel_request_lease(request, response, peer_uid=peer_uid)
                         continue
                     if not self._send_response(connection, response):
-                        self._cancel_request_lease(request, response)
+                        self._cancel_request_lease(request, response, peer_uid=peer_uid)
             if self._dispatch_error is not None:
-                raise RuntimeError("runtime socket dispatcher failed") from self._dispatch_error
+                raise RuntimeError(
+                    "runtime socket dispatcher failed"
+                ) from self._dispatch_error
         finally:
             self.stop()
 
-    def _cancel_request_lease(self, request: RuntimeRequest, response: RuntimeResponse) -> None:
-        """Hardware-thread-only: revoke a controlled request whose reply was lost."""
-        token = request.params.get("token")
-        if request.command == "acquire_control" and response.ok:
+    def _cancel_request_lease(
+        self, request: RuntimeRequest, response: RuntimeResponse, *, peer_uid: int
+    ) -> None:
+        """Hardware-thread-only: revoke only this peer's lease if its reply was lost."""
+        if request.command == "acquire_control":
+            if not response.ok:
+                return
             result = response.result
             token = result.get("token") if isinstance(result, dict) else None
-        if request.command not in (
-            "acquire_control", "drive_forward", "drive_backward", "drive_stop",
-            "steering_left", "steering_right", "steering_center", "steering_angle",
-            "camera_pan", "camera_tilt", "camera_center",
-            "calibration_steering_preview", "calibration_camera_preview",
-            "calibration_motor_preview",
-        ) or not isinstance(token, str):
+        elif request.command in CONTROL_OPERATION_COMMANDS:
+            token = request.params.get("token")
+        else:
+            return
+        if not isinstance(token, str):
             return
         try:
+            self.runtime.authorize_control_peer(token, peer_uid)
             self.runtime.request_control_release(token)
         except (RobotRuntimeError, TypeError, ValueError):
-            # An expired or incorrect token must not cancel another lease.
+            # Never revoke another account's lease on a failed reply.
             return
         self.runtime.poll()
 
@@ -344,10 +442,20 @@ class RobotRuntimeServer:
             return False
         return True
 
-    def _safe_handle_request(self, request: RuntimeRequest) -> RuntimeResponse:
+    def _safe_handle_request(
+        self, request: RuntimeRequest, *, peer_uid: int | None = None
+    ) -> RuntimeResponse:
         try:
-            return self._handle_request(request)
-        except (RobotRuntimeError, SensorError, CameraMountError, TypeError, ValueError) as exc:
+            if peer_uid is None:
+                return self._handle_request(request)
+            return self._handle_request(request, peer_uid=peer_uid)
+        except (
+            RobotRuntimeError,
+            SensorError,
+            CameraMountError,
+            TypeError,
+            ValueError,
+        ) as exc:
             return self._error(str(exc))
 
     def _dispatch_connections(self, server_socket: socket.socket) -> None:
@@ -365,6 +473,17 @@ class RobotRuntimeServer:
                 transferred = False
                 try:
                     try:
+                        peer_pid, peer_uid, peer_gid = self._peer_credentials(
+                            connection
+                        )
+                    except (OSError, struct.error):
+                        self._send_response(
+                            connection,
+                            self._error("unable to authenticate runtime client"),
+                        )
+                        continue
+
+                    try:
                         request = self._read_request(connection)
                     except OSError:
                         continue
@@ -373,11 +492,26 @@ class RobotRuntimeServer:
                         continue
                     if self._stopping() or self._peer_closed(connection):
                         continue
+                    try:
+                        self._authorize_peer(
+                            peer_uid,
+                            request.command,
+                        )
+                    except RobotRuntimeError as exc:
+                        self._send_response(
+                            connection,
+                            self._error(str(exc)),
+                        )
+                        continue
+
                     if request.command in ("ping", "renew_control"):
-                        self._send_response(connection, self._safe_handle_request(request))
+                        self._send_response(
+                            connection, self._safe_handle_request(request, peer_uid=peer_uid)
+                        )
                     elif request.command == "release_control":
                         try:
                             token = self._string_param(request, "token")
+                            self.runtime.authorize_control_peer(token, peer_uid)
                             self.runtime.request_control_release(token)
                         except (RobotRuntimeError, TypeError, ValueError) as exc:
                             self._send_response(connection, self._error(str(exc)))
@@ -388,13 +522,19 @@ class RobotRuntimeServer:
                         except queue.Full:
                             # The lease is already invalid, so a busy reply
                             # cannot undo the pending emergency stop.
-                            self._send_response(connection, self._error("release already pending"))
+                            self._send_response(
+                                connection, self._error("release already pending")
+                            )
                     else:
                         try:
-                            self._hardware_requests.put_nowait((connection, request, time.monotonic()))
+                            self._hardware_requests.put_nowait(
+                                (connection, request, time.monotonic(), peer_uid)
+                            )
                             transferred = True
                         except queue.Full:
-                            self._send_response(connection, self._error("robot hardware busy"))
+                            self._send_response(
+                                connection, self._error("robot hardware busy")
+                            )
                 finally:
                     if not transferred:
                         connection.close()
@@ -441,7 +581,15 @@ class RobotRuntimeServer:
     def _handle_request(
         self,
         request: RuntimeRequest,
+        *,
+        peer_uid: int | None = None,
     ) -> RuntimeResponse:
+        # None is reserved for trusted in-process callers/tests. Every socket
+        # request supplies its kernel-authenticated UID.
+        if peer_uid is not None and request.command in TOKEN_COMMANDS:
+            token = self._string_param(request, "token")
+            self.runtime.authorize_control_peer(token, peer_uid)
+
         if request.command == "ping":
             return RuntimeResponse(
                 version=PROTOCOL_VERSION,
@@ -455,7 +603,10 @@ class RobotRuntimeServer:
                 "owner",
             )
 
-            token = self.runtime.acquire_control(owner)
+            if peer_uid is None:
+                token = self.runtime.acquire_control(owner)
+            else:
+                token = self.runtime.acquire_control(owner, peer_uid=peer_uid)
 
             return RuntimeResponse(
                 version=PROTOCOL_VERSION,

@@ -738,6 +738,20 @@ class PlatformServicesConfig:
         )
     )
 
+    audio: ServiceDefinition = field(
+        default_factory=lambda: ServiceDefinition(
+            unit="betabox-audio.service",
+            display_name="Audio Service",
+            description=(
+                "Provides speech synthesis, musical notes, "
+                "and sound playback through a dedicated "
+                "hardware service."
+            ),
+            category=ServiceCategory.BACKGROUND,
+            startup=ServiceStartup.CONTINUOUS,
+        )
+    )
+
     wifi_fallback: ServiceDefinition = field(
         default_factory=lambda: ServiceDefinition(
             unit="wifi-fallback.service",
@@ -785,6 +799,7 @@ class PlatformServicesConfig:
             "robot",
             "jupyterhub",
             "video",
+            "audio",
             "wifi_fallback",
             "guest_reset",
             "launchpad",
@@ -814,6 +829,7 @@ class PlatformServicesConfig:
             self.robot,
             self.jupyterhub,
             self.video,
+            self.audio,
             self.wifi_fallback,
             self.guest_reset,
             self.launchpad,

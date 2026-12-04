@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Final, cast
 
 from betabox_robotics.audio.exceptions import SpeechError
+from betabox_robotics.audio.process import run_audio_process
 
 SPEECH_TIMEOUT_SECONDS: Final[float] = 30.0
 
@@ -44,13 +45,9 @@ def run_speech_command(
     timeout: float = SPEECH_TIMEOUT_SECONDS,
 ) -> None:
     try:
-        _ = subprocess.run(
+        _ = run_audio_process(
             command,
-            input=input_text,
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
+            input_text=input_text,
             timeout=timeout,
         )
 

@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
+from betabox_robotics.audio.client import AudioClient
+from betabox_robotics.audio.exceptions import (
+    AudioClientError,
+    AudioError,
+)
 from betabox_robotics.config import (
     DEFAULT_PLATFORM_CONFIG,
     PlatformConfig,
@@ -21,21 +28,17 @@ def _validate_config(
     return value
 
 
-def collect_audio_status(
-    config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
+def _collect_audio_device_status(
+    config: PlatformConfig,
 ) -> AudioStatus:
-    """
-    Collect the current audio-device status.
-    """
-
-    config_value = _validate_config(config)
+    """Collect physical audio-device availability."""
 
     result = run(
         [
             "aplay",
             "-l",
         ],
-        timeout=(config_value.verification.command_timeout_seconds),
+        timeout=(config.verification.command_timeout_seconds),
     )
 
     if result is None:
@@ -56,7 +59,7 @@ def collect_audio_status(
 
     detected = any(
         identifier in output
-        for identifier in (config_value.verification.hifiberry_identifiers)
+        for identifier in (config.verification.hifiberry_identifiers)
     )
 
     if detected:
@@ -69,4 +72,59 @@ def collect_audio_status(
         available=False,
         device=None,
         error=("HifiBerry audio device was not detected"),
+    )
+
+
+def collect_audio_status(
+    config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
+) -> AudioStatus:
+    """
+    Collect both physical audio-device availability
+    and Audio service readiness.
+
+    This check does not initialize hardware or
+    produce any audible output.
+    """
+
+    config_value = _validate_config(config)
+
+    hardware = _collect_audio_device_status(config_value)
+
+    try:
+        with AudioClient() as audio:
+            status = audio.service_status()
+
+        if status.get("accepting_requests") is not True:
+            raise AudioClientError("Audio service is not accepting requests")
+
+        if status.get("closed") is not False:
+            raise AudioClientError("Audio hardware is closed or status is invalid")
+
+        backend = status.get("backend")
+        playing = status.get("playing")
+
+        if not isinstance(backend, str) or not backend.strip():
+            raise AudioClientError("Invalid Audio service backend")
+
+        if type(playing) is not bool:
+            raise AudioClientError("Invalid Audio service playback state")
+
+    except (
+        AudioError,
+        OSError,
+        ValueError,
+        TypeError,
+    ) as exc:
+        return replace(
+            hardware,
+            service_available=False,
+            service_error=str(exc),
+        )
+
+    return replace(
+        hardware,
+        service_available=True,
+        service_backend=backend,
+        service_playing=playing,
+        service_error=None,
     )

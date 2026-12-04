@@ -33,6 +33,10 @@ class AudioStatusData(TypedDict):
     available: bool
     device: str | None
     error: str | None
+    service_available: bool
+    service_backend: str | None
+    service_playing: bool | None
+    service_error: str | None
 
 
 class VisionStatusData(TypedDict):
@@ -124,13 +128,20 @@ class AudioStatus:
     device: str | None
     error: str | None = None
 
-    def to_dict(
-        self,
-    ) -> AudioStatusData:
+    service_available: bool = False
+    service_backend: str | None = None
+    service_playing: bool | None = None
+    service_error: str | None = None
+
+    def to_dict(self) -> AudioStatusData:
         return {
             "available": self.available,
             "device": self.device,
             "error": self.error,
+            "service_available": self.service_available,
+            "service_backend": self.service_backend,
+            "service_playing": self.service_playing,
+            "service_error": self.service_error,
         }
 
 

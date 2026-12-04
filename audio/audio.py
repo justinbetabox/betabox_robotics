@@ -10,6 +10,7 @@ from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Event
 from typing import TYPE_CHECKING, Final, Self, cast
 
 import pyaudio
@@ -21,7 +22,13 @@ from betabox_robotics.audio.amplifier import (
 from betabox_robotics.audio.exceptions import (
     AmplifierError,
     AudioError,
+    PlaybackCancelled,
     PlaybackError,
+)
+from betabox_robotics.audio.media import validate_pcm
+from betabox_robotics.audio.process import (
+    current_cancel_event,
+    run_audio_process,
 )
 from betabox_robotics.audio.pronunciation import prepare_speech_text
 from betabox_robotics.audio.quiet import suppress_stderr
@@ -36,6 +43,10 @@ from betabox_robotics.audio.tones import (
     generate_silence,
     generate_tone,
     note_frequency,
+)
+from betabox_robotics.config.audio import (
+    AUDIO_PCM_CHANNELS,
+    AUDIO_PCM_SAMPLE_RATE,
 )
 
 if TYPE_CHECKING:
@@ -222,6 +233,7 @@ class Audio:
 
         self._closed = False
         self._playing = False
+        self._cancel_event: Event | None = None
 
         try:
             with suppress_stderr():
@@ -296,6 +308,7 @@ class Audio:
         text: str,
     ) -> None:
         self._require_open()
+        self._check_cancelled()
 
         speech_text = _require_nonempty_string(
             text,
@@ -316,10 +329,13 @@ class Audio:
                 prepare_speech_text(speech_text),
                 synthesized_path,
             )
+            self._check_cancelled()
 
             processed_path = self._postprocess_speech(
                 synthesized_path,
             )
+
+            self._check_cancelled()
 
             self.play_wav(processed_path)
 
@@ -340,11 +356,13 @@ class Audio:
         sound: str | Path,
     ) -> None:
         self._require_open()
+        self._check_cancelled()
 
         path = self._resolve_sound_path(sound)
         wav_path, temporary = self._to_pcm16_wav(path)
 
         try:
+            self._check_cancelled()
             self.play_wav(wav_path)
 
         finally:
@@ -406,6 +424,7 @@ class Audio:
                         self._write_stream(
                             stream,
                             data,
+                            channels=channels,
                         )
 
         except PlaybackError:
@@ -424,6 +443,7 @@ class Audio:
         duration: float,
     ) -> None:
         self._require_open()
+        self._check_cancelled()
 
         duration_value = _require_finite_number(
             duration,
@@ -441,6 +461,8 @@ class Audio:
             sample_rate=self.sample_rate,
         )
 
+        self._check_cancelled()
+
         self._play_pcm(
             data,
             channels=1,
@@ -454,6 +476,7 @@ class Audio:
         gap: float = 0.0,
     ) -> None:
         self._require_open()
+        self._check_cancelled()
 
         gap_value = _require_finite_number(
             gap,
@@ -466,6 +489,7 @@ class Audio:
         prepared_notes: list[bytes] = []
 
         for note_or_frequency, duration in notes:
+            self._check_cancelled()
             duration_value = _require_finite_number(
                 duration,
                 name="duration",
@@ -507,12 +531,14 @@ class Audio:
                 self._write_stream(
                     stream,
                     data,
+                    channels=1,
                 )
 
                 if silence:
                     self._write_stream(
                         stream,
                         silence,
+                        channels=1,
                     )
 
     def stop(self) -> None:
@@ -553,8 +579,10 @@ class Audio:
         try:
             if self.auto_amp or self.keep_amp_enabled:
                 try:
-                    _ = disable_speaker()
-
+                    if not disable_speaker():
+                        raise AmplifierError(
+                            "Failed to disable amplifier during cleanup"
+                        )
                 except (
                     AmplifierError,
                     OSError,
@@ -806,12 +834,8 @@ class Audio:
         timeout: float,
     ) -> None:
         try:
-            _ = subprocess.run(
+            _ = run_audio_process(
                 command,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
-                text=True,
-                check=True,
                 timeout=timeout,
             )
 
@@ -835,20 +859,55 @@ class Audio:
 
     def _enable_amp_for_playback(self) -> None:
         if self.auto_amp and not self.keep_amp_enabled:
-            _ = enable_speaker()
+            if not enable_speaker():
+                raise AmplifierError("Failed to enable speaker amplifier")
 
     def _disable_amp_after_playback(self) -> None:
         if self.auto_amp and not self.keep_amp_enabled:
-            _ = disable_speaker()
+            if not disable_speaker():
+                raise AmplifierError("Failed to disable speaker amplifier")
+
+    @contextmanager
+    def playback_cancellation(
+        self,
+        event: Event,
+    ) -> Generator[None, None, None]:
+        """Associate a cancellation event with one audio operation."""
+
+        self._require_open()
+
+        if self._cancel_event is not None:
+            raise PlaybackError("An audio operation is already registered")
+
+        self._cancel_event = event
+        token = current_cancel_event.set(event)
+
+        try:
+            self._check_cancelled()
+            yield
+
+        finally:
+            current_cancel_event.reset(token)
+            self._cancel_event = None
+
+    def _check_cancelled(self) -> None:
+        event = self._cancel_event
+
+        if event is not None and event.is_set():
+            raise PlaybackCancelled("Audio playback cancelled")
 
     @contextmanager
     def _playback_session(
         self,
     ) -> Generator[None, None, None]:
-        self._enable_amp_for_playback()
-        self._playing = True
+        self._check_cancelled()
 
         try:
+            self._enable_amp_for_playback()
+            self._playing = True
+
+            self._check_cancelled()
+
             yield
 
         finally:
@@ -895,7 +954,10 @@ class Audio:
             first_error: OSError | RuntimeError | None = None
 
             try:
-                stream.stop_stream()
+                event = self._cancel_event
+
+                if event is None or not event.is_set():
+                    stream.stop_stream()
 
             except (
                 OSError,
@@ -918,19 +980,51 @@ class Audio:
                     f"failed to close audio output stream: {first_error}"
                 ) from first_error
 
-    @staticmethod
     def _write_stream(
+        self,
         stream: pyaudio.Stream,
         data: bytes,
+        *,
+        channels: int,
     ) -> None:
+        chunk_bytes = PLAYBACK_CHUNK_FRAMES * channels * 2
+
         try:
-            stream.write(data)
+            for offset in range(
+                0,
+                len(data),
+                chunk_bytes,
+            ):
+                self._check_cancelled()
+
+                chunk = data[offset : offset + chunk_bytes]
+
+                stream.write(chunk)
+
+            self._check_cancelled()
 
         except (
             OSError,
             RuntimeError,
         ) as exc:
             raise PlaybackError(f"audio playback failed: {exc}") from exc
+
+    def play_pcm(
+        self,
+        data: bytes,
+    ) -> None:
+        """Play validated PCM using the service audio format."""
+
+        self._require_open()
+        self._check_cancelled()
+
+        data = validate_pcm(data)
+
+        self._play_pcm(
+            data,
+            channels=AUDIO_PCM_CHANNELS,
+            sample_rate=AUDIO_PCM_SAMPLE_RATE,
+        )
 
     def _play_pcm(
         self,
@@ -949,6 +1043,7 @@ class Audio:
             self._write_stream(
                 stream,
                 data,
+                channels=channels,
             )
 
     @staticmethod

@@ -1,14 +1,28 @@
+
 [Unit]
 Description=Betabox boot announcer
-After=multi-user.target
-Wants=network-online.target
+
+Wants=network-online.target betabox-audio.service
+
+After=network-online.target
+After=betabox-audio.service
+After=betabox-robot.service
+After=betabox-video.service
+After=betabox-launchpad.service
 
 [Service]
 Type=oneshot
+
 User=@SERVICE_USER@
 Group=@SERVICE_GROUP@
+
 WorkingDirectory=/opt/libs/betabox_robotics
+
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
 ExecStart=/opt/betabox/venv/bin/betabox boot-announce
+
 RemainAfterExit=no
 
 [Install]

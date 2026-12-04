@@ -127,6 +127,28 @@ export function collectAttentionItems(data) {
         });
     }
 
+    const audio = data.hardware?.audio ?? {};
+
+    if (audio.available === false) {
+        items.push({
+            title: "Audio Device Unavailable",
+            message:
+                audio.error ??
+                "The HifiBerry audio device could not be detected.",
+            severity: "warning",
+        });
+    }
+
+    if (audio.service_available === false) {
+        items.push({
+            title: "Audio Service Unavailable",
+            message:
+                audio.service_error ??
+                "The Audio service could not be reached.",
+            severity: "warning",
+        });
+    }
+
     const vision = data.hardware?.vision ?? {};
 
     if (!vision.service_available) {

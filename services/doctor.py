@@ -1018,6 +1018,45 @@ def diagnose_audio_hardware(
     )
 
 
+def diagnose_audio_service(
+    hardware: RobotHardwareStatus,
+) -> Diagnosis:
+    audio = hardware.audio
+
+    if audio.service_available:
+        backend = audio.service_backend or "unknown"
+
+        return healthy(
+            "Audio Service",
+            (f"Audio service is responding. Speech backend: {backend}."),
+        )
+
+    return Diagnosis(
+        title="Audio Service",
+        ok=False,
+        severity="error",
+        summary=(audio.service_error or "Audio service is unavailable."),
+        causes=(
+            "The Audio service is not running.",
+            "The Audio socket is unavailable.",
+            "Audio initialization failed.",
+            "The service could not respond to requests.",
+        ),
+        affected=(
+            "Speech output",
+            "Sound playback",
+            "Tones and melodies",
+            "Startup voice announcements",
+        ),
+        actions=(
+            "Run: betabox services",
+            "Run: betabox logs audio --journal-only",
+            "Run: sudo systemctl restart betabox-audio.service",
+            "Run: betabox verify",
+        ),
+    )
+
+
 def diagnose_vision_hardware(
     hardware: RobotHardwareStatus,
     config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
@@ -1225,6 +1264,7 @@ def collect_diagnoses(
         robot_hardware,
         diagnose_guest_workspace(status.guest),
         diagnose_audio_hardware(hardware),
+        diagnose_audio_service(hardware),
         vision,
         diagnose_jupyterhub(results, status, config),
         diagnose_launchpad(

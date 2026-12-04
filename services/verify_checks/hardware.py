@@ -286,6 +286,11 @@ def checks_from_hardware_status(
 
     audio_message = audio.device or audio.error or "audio unavailable"
 
+    audio_service_message = (
+        f"Audio service ready ({audio.service_backend})"
+        if audio.service_available
+        else (audio.service_error or "Audio service unavailable")
+    )
     vision = hardware_value.vision
 
     vision_ok = (
@@ -331,6 +336,11 @@ def checks_from_hardware_status(
             name="audio:hifiberry",
             ok=audio.available,
             message=audio_message,
+        ),
+        CheckResult(
+            name="audio:service",
+            ok=audio.service_available,
+            message=audio_service_message,
         ),
         CheckResult(
             name="vision:service",

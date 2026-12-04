@@ -12,6 +12,10 @@ from betabox_robotics.audio import (
     MelodyNote,
     NoteValue,
 )
+from betabox_robotics.audio.client import AudioClient
+from betabox_robotics.audio.exceptions import (
+    PlaybackOwnershipError,
+)
 from betabox_robotics.camera import CameraMountStatus
 from betabox_robotics.drive import DriveStatus
 from betabox_robotics.sensors import (
@@ -151,7 +155,7 @@ class CarRobot(
 
     @property
     @abstractmethod
-    def audio(self) -> Audio:
+    def audio(self) -> Audio | AudioClient:
         """Return the robot audio subsystem."""
         ...
 
@@ -672,6 +676,12 @@ class CarRobot(
 
         try:
             self.audio.stop()
+
+        except PlaybackOwnershipError:
+            # Another account owns the shared Audio service.
+            # Do not interfere with its playback.
+            pass
+
         except Exception:
             logger.exception("Failed to stop audio subsystem.")
 

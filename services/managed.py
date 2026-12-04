@@ -125,6 +125,11 @@ def managed_services(
             unit=services.video.unit,
             log_file=config.paths.video_log,
         ),
+        "audio": ManagedService(
+            name="audio",
+            title=services.audio.display_name,
+            unit=services.audio.unit,
+        ),
         "wifi-fallback": ManagedService(
             name="wifi-fallback",
             title=services.wifi_fallback.display_name,

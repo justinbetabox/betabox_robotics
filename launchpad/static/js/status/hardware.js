@@ -14,6 +14,8 @@ export function renderHardware(data) {
 
     const sensors = data.hardware?.sensors ?? {};
 
+    const audio = data.hardware?.audio ?? {};
+
     const vision = data.hardware?.vision ?? {};
 
     const runtime = data.runtime ?? {};
@@ -46,7 +48,16 @@ export function renderHardware(data) {
             "Control Owner",
             runtime.control_owner ? String(runtime.control_owner) : "None",
         ],
-
+        [
+            "Audio Device",
+            audio.available ? (audio.device ?? "Available") : "Unavailable",
+        ],
+        [
+            "Audio Service",
+            audio.service_available ? "Available" : "Unavailable",
+        ],
+        ["Speech Backend", audio.service_backend ?? "Unavailable"],
+        ["Audio Playing", formatBoolean(audio.service_playing)],
         [
             "Vision Service",
             vision.service_available ? "Available" : "Unavailable",

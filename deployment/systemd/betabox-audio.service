@@ -1,0 +1,80 @@
+
+[Unit]
+Description=Betabox Audio service
+After=sound.target
+Wants=sound.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+
+User=@SERVICE_USER@
+Group=@SERVICE_GROUP@
+SupplementaryGroups=betabox audio gpio
+
+WorkingDirectory=/opt/libs/betabox_robotics
+
+Environment=BETABOX_AUDIO_SUDO=0
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+RuntimeDirectory=betabox-audio
+RuntimeDirectoryMode=0711
+UMask=0077
+
+ExecStart=/opt/betabox/venv/bin/python -B -m betabox_robotics.services.audio_runtime
+ExecStopPost=/usr/bin/pinctrl set 20 op dl
+
+Restart=on-failure
+RestartSec=3
+
+TimeoutStartSec=30
+TimeoutStopSec=15
+KillMode=mixed
+SendSIGKILL=yes
+
+# Privilege restrictions
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+# Filesystem restrictions
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+# Hardware restrictions
+PrivateDevices=no
+DevicePolicy=closed
+DeviceAllow=char-alsa rw
+DeviceAllow=/dev/gpiomem rw
+
+# Kernel protections
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+
+# Network restrictions
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+
+# Resource restrictions
+MemoryAccounting=yes
+MemoryHigh=192M
+MemoryMax=256M
+MemorySwapMax=0
+OOMPolicy=kill
+
+TasksMax=64
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

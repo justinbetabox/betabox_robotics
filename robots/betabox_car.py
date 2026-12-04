@@ -5,7 +5,7 @@ from contextlib import ExitStack
 
 from typing_extensions import override
 
-from betabox_robotics.audio import Audio
+from betabox_robotics.audio.client import AudioClient
 from betabox_robotics.calibration import RobotCalibration
 from betabox_robotics.runtime.camera_mount import (
     RuntimeCameraMount,
@@ -29,7 +29,7 @@ from betabox_robotics.system import System
 from betabox_robotics.vision import VisionClient
 
 from .car import CarRobot
-from .config import RobotConfig
+from .config import AudioConfig, RobotConfig
 from .defaults import BETABOX_CAR
 
 logger = logging.getLogger(__name__)
@@ -54,7 +54,7 @@ class BetaboxCar(CarRobot):
     _camera_mount: RuntimeCameraMount
 
     _vision: VisionClient
-    _audio: Audio
+    _audio: AudioClient
     _system: System
 
     def __init__(
@@ -70,6 +70,11 @@ class BetaboxCar(CarRobot):
 
         if not owner_value:
             raise ValueError("owner cannot be empty")
+
+        if config.audio != AudioConfig():
+            raise ValueError(
+                "Audio configuration is managed by the Betabox Audio service"
+            )
 
         self.config = config
         self._runtime_client = RobotRuntimeClient()
@@ -127,9 +132,7 @@ class BetaboxCar(CarRobot):
                 config.vision,
             )
 
-            self._audio = Audio.default(
-                config.audio,
-            )
+            self._audio = AudioClient()
             _ = stack.callback(
                 self._audio.close,
             )
@@ -177,7 +180,7 @@ class BetaboxCar(CarRobot):
     @override
     def audio(
         self,
-    ) -> Audio:
+    ) -> AudioClient:
         return self._audio
 
     @property

@@ -419,6 +419,14 @@ def _evaluate_hardware(
             message=(hardware.audio.error or "Audio device is unavailable."),
         )
 
+    if not hardware.audio.service_available:
+        _add_issue(
+            issues,
+            component="audio_service",
+            severity="error",
+            message=(hardware.audio.service_error or "Audio service is unavailable."),
+        )
+
     vision = hardware.vision
 
     if not vision.service_available:

@@ -3,13 +3,15 @@ from __future__ import annotations
 import json
 import time
 
-from betabox_robotics.audio import Audio
-from betabox_robotics.audio.exceptions import AudioError
+from betabox_robotics.audio.client import AudioClient
+from betabox_robotics.audio.exceptions import (
+    AudioClientError,
+    AudioError,
+)
 from betabox_robotics.config import (
     DEFAULT_PLATFORM_CONFIG,
     PlatformConfig,
 )
-from betabox_robotics.robots import BETABOX_CAR
 from betabox_robotics.services.verify_checks import (
     collect_checks,
 )
@@ -29,6 +31,10 @@ FAILURE_ANNOUNCEMENTS: tuple[
     (
         "audio:hifiberry",
         "Audio failed",
+    ),
+    (
+        "audio:service",
+        "Audio service failed",
     ),
     (
         "audio:speech_backend",
@@ -74,12 +80,12 @@ def _validate_string(
 
 def _validate_audio(
     value: object,
-) -> Audio:
+) -> AudioClient:
     if not isinstance(
         value,
-        Audio,
+        AudioClient,
     ):
-        raise TypeError("audio must be an Audio")
+        raise TypeError("audio must be an AudioClient")
 
     return value
 
@@ -109,7 +115,7 @@ def log(
 
 
 def say(
-    audio: Audio,
+    audio: AudioClient,
     message: str,
     config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
 ) -> bool:
@@ -171,7 +177,7 @@ def summarize_checks(
 
 
 def announce_failures(
-    audio: Audio,
+    audio: AudioClient,
     results: dict[str, bool],
     config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
 ) -> None:
@@ -191,7 +197,7 @@ def announce_failures(
 
 
 def close_audio(
-    audio: Audio,
+    audio: AudioClient,
     config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
 ) -> bool:
     audio_value = _validate_audio(audio)
@@ -216,6 +222,29 @@ def close_audio(
     return True
 
 
+def wait_for_audio(
+    audio: AudioClient,
+    *,
+    timeout: float = 10.0,
+) -> None:
+    deadline = time.monotonic() + timeout
+
+    while True:
+        try:
+            if audio.ping():
+                return
+
+        except AudioError:
+            pass
+
+        remaining = deadline - time.monotonic()
+
+        if remaining <= 0:
+            raise AudioClientError("Audio service did not become ready")
+
+        time.sleep(min(0.2, remaining))
+
+
 def main() -> int:
     config = DEFAULT_PLATFORM_CONFIG
 
@@ -228,7 +257,14 @@ def main() -> int:
         return 1
 
     try:
-        audio = Audio.default(BETABOX_CAR.audio)
+        audio = AudioClient()
+
+        try:
+            wait_for_audio(audio)
+
+        except BaseException:
+            audio.close()
+            raise
     except (
         AudioError,
         OSError,

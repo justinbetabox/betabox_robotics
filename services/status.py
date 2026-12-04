@@ -405,11 +405,30 @@ def print_hardware_status(hardware: RobotHardwareStatus) -> None:
 
     print(f"Ultrasonic:  {ultrasonic_text}")
 
-    if hardware.audio.available:
-        device = hardware.audio.device or "available"
-        print(f"Audio:       {device}")
+    audio = hardware.audio
+
+    if audio.available:
+        device = audio.device or "available"
+        print(f"Audio Device:  {device}")
     else:
-        print("Audio:       unavailable")
+        print("Audio Device:  unavailable")
+
+    if audio.service_available:
+        print("Audio Service: ready")
+
+        backend = audio.service_backend or "unknown"
+
+        print(f"Audio Backend: {backend}")
+
+        playback = "playing" if audio.service_playing else "idle"
+
+        print(f"Audio State:   {playback}")
+
+    else:
+        print("Audio Service: unavailable")
+
+        if audio.service_error:
+            print(f"Audio Error:   {audio.service_error}")
 
     if hardware.vision.service_available:
         if hardware.vision.camera_running and hardware.vision.camera_has_frame:

@@ -567,6 +567,7 @@ INSTALLED_SERVICES=(
     set-hostname-from-serial.service
     wifi-fallback.service
     betabox-video.service
+    betabox-audio.service
     betabox-guest-reset.service
     betabox-launchpad.service
     betabox-robot.service
@@ -579,6 +580,7 @@ ENABLED_SERVICES=(
     set-hostname-from-serial.service
     wifi-fallback.service
     betabox-video.service
+    betabox-audio.service
     betabox-guest-reset.service
     betabox-launchpad.service
     betabox-robot.service

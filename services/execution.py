@@ -10,10 +10,9 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-EXECUTION_TIMEOUT = 5.0
+EXECUTION_TIMEOUT = 10.0
 MAX_SOURCE_BYTES = 64 * 1024
 MAX_OUTPUT_BYTES = 64 * 1024
-MAX_TEMP_BYTES = 16 * 1024 * 1024
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,52 +24,15 @@ class ExecutionResult:
     output_limited: bool
 
 
-def sandbox_command(
+def python_command(
     source_path: Path,
 ) -> list[str]:
     return [
-        "/usr/bin/bwrap",
-        "--unshare-all",
-        "--unshare-user",
-        "--disable-userns",
-        "--die-with-parent",
-        "--new-session",
-        "--cap-drop",
-        "ALL",
-        "--clearenv",
-        "--ro-bind",
-        "/usr",
-        "/usr",
-        "--ro-bind",
-        "/lib",
-        "/lib",
-        "--ro-bind-try",
-        "/lib64",
-        "/lib64",
-        "--proc",
-        "/proc",
-        "--dev",
-        "/dev",
-        "--size",
-        str(MAX_TEMP_BYTES),
-        "--tmpfs",
-        "/tmp",
-        "--ro-bind",
-        str(source_path),
-        "/tmp/program.py",
-        "--setenv",
-        "HOME",
-        "/tmp",
-        "--setenv",
-        "PATH",
-        "/usr/bin",
-        "--chdir",
-        "/tmp",
-        "/usr/bin/python3",
+        "/opt/betabox/venv/bin/python",
         "-I",
         "-B",
         "-u",
-        "/tmp/program.py",
+        str(source_path),
     ]
 
 
@@ -100,7 +62,7 @@ def execute_python(
         source_path.write_bytes(source_bytes)
 
         process = subprocess.Popen(
-            sandbox_command(source_path),
+            python_command(source_path),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

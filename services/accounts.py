@@ -6,6 +6,15 @@ from pathlib import Path
 
 BETABOX_SHARED_GROUP = "betabox"
 
+STUDENT_USERNAMES: frozenset[str] = frozenset(
+    (
+        "student",
+        "student1",
+        "student2",
+        "student3",
+    )
+)
+
 BETABOX_HARDWARE_GROUPS: tuple[str, ...] = (
     BETABOX_SHARED_GROUP,
     "i2c",

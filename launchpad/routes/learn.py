@@ -9,11 +9,15 @@ from aiohttp import web
 
 from betabox_robotics.launchpad.auth import (
     LAUNCHPAD_CONTEXT_KEY,
+    SESSION_MANAGER_KEY,
     LaunchpadContext,
     Permission,
 )
+from betabox_robotics.services.accounts import (
+    STUDENT_USERNAMES,
+)
 
-EXECUTION_SOCKET = "/run/betabox-execution.sock"
+EXECUTION_ACCOUNTS = STUDENT_USERNAMES | {"guest"}
 
 MAX_SOURCE_BYTES = 64 * 1024
 EXECUTION_REQUEST_TIMEOUT = 18
@@ -31,42 +35,42 @@ PYTHON_LESSONS = (
         "slug": "variables-and-values",
         "title": "Variables and Values",
         "description": "Store and work with information.",
-        "template": None,
+        "template": "learn/python/lesson02.html",
     },
     {
         "number": 3,
         "slug": "comparisons-and-decisions",
         "title": "Comparisons and Decisions",
         "description": "Teach your programs to make decisions.",
-        "template": None,
+        "template": "learn/python/lesson03.html",
     },
     {
         "number": 4,
         "slug": "functions",
         "title": "Functions, Arguments, and Return Values",
         "description": "Create reusable blocks of code.",
-        "template": None,
+        "template": "learn/python/lesson04.html",
     },
     {
         "number": 5,
         "slug": "loops",
         "title": "Loops and Repetition",
         "description": "Repeat instructions automatically.",
-        "template": None,
+        "template": "learn/python/lesson05.html",
     },
     {
         "number": 6,
-        "slug": "imports",
-        "title": "Imports and Libraries",
-        "description": "Extend Python with additional tools.",
-        "template": None,
-    },
-    {
-        "number": 7,
         "slug": "lists",
         "title": "Lists and Collections",
         "description": "Organize and work with collections of data.",
-        "template": None,
+        "template": "learn/python/lesson06.html",
+    },
+    {
+        "number": 7,
+        "slug": "imports",
+        "title": "Imports and Libraries",
+        "description": "Extend Python with additional tools.",
+        "template": "learn/python/lesson07.html",
     },
 )
 
@@ -208,14 +212,24 @@ def setup_learn_routes(
     )
 
 
-async def execute_source(source: bytes) -> dict:
+async def execute_source(
+    username: str,
+    source: bytes,
+) -> dict:
+
+    if username not in EXECUTION_ACCOUNTS:
+        raise ValueError("Unsupported execution account")
+
+    socket_path = f"/run/betabox-execution-{username}.sock"
+
     writer = None
 
     try:
         async with asyncio.timeout(EXECUTION_REQUEST_TIMEOUT):
-            reader, writer = await asyncio.open_unix_connection(EXECUTION_SOCKET)
+            reader, writer = await asyncio.open_unix_connection(socket_path)
 
             writer.write(source)
+
             await writer.drain()
 
             writer.write_eof()
@@ -237,10 +251,22 @@ async def run_python(
 ) -> web.Response:
     context: LaunchpadContext = request[LAUNCHPAD_CONTEXT_KEY]
 
-    if not context.authenticated:
+    session_manager = request.app[SESSION_MANAGER_KEY]
+
+    session = session_manager.resolve(request)
+
+    if not session.established:
         return web.json_response(
-            {"message": "Please sign in to run Python."},
+            {"message": "Please enter Betabox first."},
             status=401,
+        )
+
+    username = context.identity.username
+
+    if username not in EXECUTION_ACCOUNTS:
+        return web.json_response(
+            {"message": "Execution is not permitted."},
+            status=403,
         )
 
     context.require(Permission.CODE)
@@ -306,7 +332,10 @@ async def run_python(
 
     async with _execution_lock:
         try:
-            result = await execute_source(source_bytes)
+            result = await execute_source(
+                username,
+                source_bytes,
+            )
 
         except TimeoutError:
             return web.json_response(

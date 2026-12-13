@@ -271,3 +271,141 @@ def check_execution_memory_controller(
         ok=True,
         message="Cgroup v2 memory controller available",
     )
+
+
+def check_execution_memory_pending(
+    *,
+    controllers_path: str | Path = "/sys/fs/cgroup/cgroup.controllers",
+    boot_path: str | Path = "/boot/firmware/cmdline.txt",
+    running_path: str | Path = "/proc/cmdline",
+) -> CheckResult:
+    """Verify that memory activation is safely pending reboot."""
+
+    name = "execution-security:memory-reboot-pending"
+
+    required = {
+        "cgroup_enable=memory",
+        "cgroup_memory=1",
+    }
+
+    try:
+        controllers = Path(controllers_path).read_text().split()
+        boot = Path(boot_path)
+
+        if not stat.S_ISREG(boot.lstat().st_mode):
+            raise ValueError("Invalid boot command line file")
+
+        lines = boot.read_text().splitlines()
+        running = Path(running_path).read_text().split()
+
+        if len(lines) != 1 or not lines[0].strip():
+            raise ValueError("Invalid boot command line")
+
+        parameters = lines[0].split()
+
+        if "memory" in controllers:
+            raise ValueError("Memory controller is already available")
+
+        if "--" in parameters:
+            raise ValueError("Unsupported kernel argument separator")
+
+        if not required.issubset(parameters):
+            raise ValueError("Required boot parameters are missing")
+
+        for parameter in parameters:
+            if parameter.startswith("cgroup_disable="):
+                disabled = parameter.split("=", 1)[1].split(",")
+
+                if "memory" in disabled or "all" in disabled:
+                    raise ValueError("Memory cgroups explicitly disabled")
+
+            if (
+                parameter.startswith("cgroup_memory=")
+                and parameter != "cgroup_memory=1"
+            ):
+                raise ValueError("Conflicting memory configuration")
+
+        if required.issubset(running):
+            raise ValueError(
+                "Required parameters already active but controller missing"
+            )
+
+    except (OSError, ValueError) as exc:
+        return CheckResult(
+            name=name,
+            ok=False,
+            message=str(exc),
+        )
+
+    return CheckResult(
+        name=name,
+        ok=True,
+        message="Boot parameters configured; activation pending reboot",
+    )
+
+
+def check_execution_socket_inactive(
+    username: str,
+    *,
+    runtime_root: str | Path = "/run",
+    timeout: int = 5,
+) -> CheckResult:
+    """Verify that a staged execution socket cannot accept connections."""
+
+    if username not in EXECUTION_USERNAMES:
+        raise ValueError(f"Unsupported execution account: {username}")
+
+    name = f"execution-socket-inactive:{username}"
+    unit = f"betabox-execution-{username}.socket"
+    path = Path(runtime_root) / unit.replace(".socket", ".sock")
+
+    try:
+        result = subprocess.run(
+            [
+                "/usr/bin/systemctl",
+                "show",
+                "--property=LoadState",
+                "--property=ActiveState",
+                unit,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+
+        properties = set(result.stdout.splitlines())
+
+        if (
+            result.returncode != 0
+            or "LoadState=loaded" not in properties
+            or "ActiveState=inactive" not in properties
+        ):
+            return CheckResult(
+                name=name,
+                ok=False,
+                message="Execution socket is not safely inactive",
+            )
+
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            pass
+        else:
+            return CheckResult(
+                name=name,
+                ok=False,
+                message=f"Unexpected runtime socket path: {path}",
+            )
+
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return CheckResult(
+            name=name,
+            ok=False,
+            message=str(exc),
+        )
+
+    return CheckResult(
+        name=name,
+        ok=True,
+        message="Execution socket inactive; startup pending reboot",
+    )

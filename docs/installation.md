@@ -58,43 +58,42 @@ The original configuration is preserved at:
 
     /boot/firmware/cmdline.txt.betabox-original
 
-When a preliminary reboot is required, the installer stops with
-exit code 75. Installation is not yet complete.
+Installation continues without a preliminary reboot.
 
-Reboot the Raspberry Pi:
+When memory controller activation is pending, the Python execution
+socket units are installed and enabled but remain inactive.
 
-```bash
-sudo reboot
-```
+Both socket and execution service startup require the memory
+controller to be available.
 
-After reconnecting, verify memory controller availability:
+The installer verifies the staged configuration, including the
+required boot parameters and inactive execution sockets.
 
-```bash
-cat /sys/fs/cgroup/cgroup.controllers
-```
+After installation completes, reboot once:
 
-The available controllers must include `memory`.
+    sudo reboot
 
-Resume installation from the existing repository checkout:
+This activates both the hardware configuration and memory controller.
 
-```bash
-cd /opt/libs/betabox_robotics
-./deployment/install.sh
-```
+After reconnecting, verify controller availability:
 
-If installing from another checkout location, return to that checkout
-instead.
+    cat /sys/fs/cgroup/cgroup.controllers
 
-Systems with the memory controller already available proceed directly
-through installation without this preliminary reboot.
+The available controllers must include memory.
+
+Run strict installation verification:
+
+    sudo /opt/betabox/venv/bin/betabox install-check --service-user system
+
+All five execution sockets must be active and correctly secured.
+
+Systems with the memory controller already available install and
+activate the execution sockets normally.
 
 If the required boot parameters are active but the controller remains
 unavailable, installation stops for troubleshooting.
 
-Do not bypass the memory controller requirement. The execution sandbox
-installer and final installation verification both check its availability.
-
-The normal post-installation reboot is still required.
+Do not bypass the memory controller requirement.
 
 ### Optional Private Teacher Curriculum
 
@@ -843,7 +842,7 @@ Configure Betabox service account
               ↓
      Memory controller check
               ↓
-  Reboot and resume if required
+  Configure boot if necessary
               ↓
      Complete installation
               ↓

@@ -28,6 +28,8 @@ from betabox_robotics.services.install_checks import (
     check_execution_account_groups,
     check_execution_account_sudo,
     check_execution_memory_controller,
+    check_execution_memory_pending,
+    check_execution_socket_inactive,
     check_execution_socket,
     check_import,
     check_nginx_site,
@@ -80,6 +82,7 @@ def collect_checks(
     config: PlatformConfig = DEFAULT_PLATFORM_CONFIG,
     *,
     service_user: str,
+    pending_memory_reboot: bool = False,
 ) -> tuple[CheckResult, ...]:
     config_value = validate_config(config)
     service_user_value = validate_string(
@@ -206,7 +209,10 @@ def collect_checks(
     )
 
     checks.append(check_obsolete_audio_sudoers())
-    checks.append(check_execution_memory_controller())
+    if pending_memory_reboot:
+        checks.append(check_execution_memory_pending())
+    else:
+        checks.append(check_execution_memory_controller())
 
     # Python execution sandbox installation.
     for username in sorted(EXECUTION_USERNAMES):
@@ -226,24 +232,32 @@ def collect_checks(
             )
         )
 
-        checks.append(
-            check_command(
-                [
-                    "systemctl",
-                    "is-active",
-                    socket_unit,
-                ],
-                f"execution-socket-active:{username}",
-                timeout=verification.command_timeout_seconds,
+        if pending_memory_reboot:
+            checks.append(
+                check_execution_socket_inactive(
+                    username,
+                    timeout=verification.command_timeout_seconds,
+                )
             )
-        )
+        else:
+            checks.append(
+                check_command(
+                    [
+                        "systemctl",
+                        "is-active",
+                        socket_unit,
+                    ],
+                    f"execution-socket-active:{username}",
+                    timeout=verification.command_timeout_seconds,
+                )
+            )
 
-        checks.append(
-            check_execution_socket(
-                username,
-                service_user_value,
+            checks.append(
+                check_execution_socket(
+                    username,
+                    service_user_value,
+                )
             )
-        )
 
         checks.append(check_execution_account_groups(username))
 
@@ -268,6 +282,8 @@ def collect_checks(
 
 def print_results(
     checks: tuple[CheckResult, ...],
+    *,
+    pending_memory_reboot: bool = False,
 ) -> bool:
     checks_value = validate_checks(checks)
 
@@ -292,7 +308,11 @@ def print_results(
     print()
 
     if all_ok:
-        print("Betabox installation check passed.")
+        if pending_memory_reboot:
+            print("Betabox staged installation checks passed.")
+            print("Runtime verification pending reboot.")
+        else:
+            print("Betabox installation check passed.")
         print()
         print("A reboot is required before hardware verification.")
         print()
@@ -321,6 +341,12 @@ def parse_args(
         ),
     )
 
+    parser.add_argument(
+        "--pending-memory-reboot",
+        action="store_true",
+        help="Verify staged installation before memory controller activation",
+    )
+
     return parser.parse_args(argv)
 
 
@@ -347,6 +373,7 @@ def main(
         checks = collect_checks(
             DEFAULT_PLATFORM_CONFIG,
             service_user=service_user,
+            pending_memory_reboot=args.pending_memory_reboot,
         )
 
     except (
@@ -358,7 +385,10 @@ def main(
         print(str(exc))
         return 1
 
-    return 0 if print_results(checks) else 1
+    return 0 if print_results(
+        checks,
+        pending_memory_reboot=args.pending_memory_reboot,
+    ) else 1
 
 
 if __name__ == "__main__":

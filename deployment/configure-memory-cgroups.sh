@@ -39,15 +39,11 @@ sudo /usr/bin/python3 -I -B \
 
 echo
 echo "======================================"
-echo " Reboot required before installation"
+echo " Memory controller reboot pending"
 echo "======================================"
 echo
-echo "Run:"
-echo "  sudo reboot"
-echo
-echo "After reconnecting, run:"
-echo "  cd /opt/libs/betabox_robotics"
-echo "  ./deployment/install.sh"
+echo "Memory cgroups will become available after reboot."
+echo "The main installer can continue staging the platform."
 echo
 
 exit 75

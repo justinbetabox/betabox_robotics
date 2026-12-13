@@ -48,7 +48,25 @@ echo "Service user:  $SERVICE_USER"
 echo "Service group: $SERVICE_GROUP"
 echo
 
-bash "$SCRIPT_DIR/configure-memory-cgroups.sh"
+MEMORY_REBOOT_PENDING=false
+EXECUTION_ARGS=()
+INSTALL_CHECK_ARGS=()
+
+if bash "$SCRIPT_DIR/configure-memory-cgroups.sh"; then
+    echo "Memory controller ready."
+else
+    preflight_status=$?
+
+    if [[ "$preflight_status" -ne 75 ]]; then
+        exit "$preflight_status"
+    fi
+
+    MEMORY_REBOOT_PENDING=true
+    EXECUTION_ARGS+=(--pending-memory-reboot)
+    INSTALL_CHECK_ARGS+=(--pending-memory-reboot)
+
+    echo "Memory controller activation deferred until final reboot."
+fi
 
 
 echo "[1/11] Installing system packages..."
@@ -688,18 +706,24 @@ done
 
 echo "Installing Python execution sandbox..."
 
-bash "$SDK_DIR/deployment/install-execution.sh"
+bash "$SDK_DIR/deployment/install-execution.sh" \
+    "${EXECUTION_ARGS[@]}"
 
 echo "[11/11] Running install check..."
 
 sudo "$VENV_DIR/bin/betabox" \
     install-check \
-    --service-user "$SERVICE_USER"
+    --service-user "$SERVICE_USER" \
+    "${INSTALL_CHECK_ARGS[@]}"
 
 
 echo
 echo "======================================"
-echo " Install complete"
+if [[ "$MEMORY_REBOOT_PENDING" == true ]]; then
+    echo " Installation staged - reboot required"
+else
+    echo " Install complete"
+fi
 echo "======================================"
 echo
 echo "Service user:  $SERVICE_USER"
@@ -710,6 +734,7 @@ echo "  sudo reboot"
 echo
 echo "After reboot:"
 echo "  source $VENV_DIR/bin/activate"
+echo "  sudo $VENV_DIR/bin/betabox install-check --service-user $SERVICE_USER"
 echo "  betabox verify"
 echo "  betabox status"
 echo "  betabox doctor"

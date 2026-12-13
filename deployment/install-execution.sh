@@ -22,10 +22,25 @@ if [[ "$SERVICE_USER" != "$LAUNCHPAD_USER" ]]; then
     exit 1
 fi
 
+PENDING_MEMORY_REBOOT=false
+
+if [[ "$#" -eq 1 && "$1" == "--pending-memory-reboot" ]]; then
+    PENDING_MEMORY_REBOOT=true
+elif [[ "$#" -ne 0 ]]; then
+    echo "Invalid execution installer arguments." >&2
+    exit 1
+fi
+
 if ! grep -qw memory /sys/fs/cgroup/cgroup.controllers; then
-    echo "ERROR: Memory controller is unavailable." >&2
-    echo "Run the complete Betabox installer to configure memory cgroups." >&2
-    echo "A reboot may be required before installing the execution sandbox." >&2
+    if [[ "$PENDING_MEMORY_REBOOT" != true ]]; then
+        echo "ERROR: Memory controller is unavailable." >&2
+        echo "Run the complete Betabox installer." >&2
+        exit 1
+    fi
+
+    echo "Staging execution sockets without starting them."
+elif [[ "$PENDING_MEMORY_REBOOT" == true ]]; then
+    echo "ERROR: Memory controller state changed. Rerun installer." >&2
     exit 1
 fi
 
@@ -80,6 +95,8 @@ CollectMode=inactive-or-failed
 
 [Service]
 Type=exec
+
+ExecStartPre=/usr/bin/grep -qw memory /sys/fs/cgroup/cgroup.controllers
 
 User=${account}
 SupplementaryGroups=betabox
@@ -172,8 +189,12 @@ for account in "${ACCOUNTS[@]}"; do
 
     UNIT="betabox-execution-${account}"
 
-    sudo systemctl enable --now \
-        "${UNIT}.socket"
+    if [[ "$PENDING_MEMORY_REBOOT" == true ]]; then
+        sudo systemctl stop "${UNIT}.socket"
+        sudo systemctl enable "${UNIT}.socket"
+    else
+        sudo systemctl enable --now "${UNIT}.socket"
+    fi
 
 done
 

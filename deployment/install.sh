@@ -546,6 +546,12 @@ for policy in "${SUDOERS_POLICIES[@]}"; do
     fi
 done
 
+echo "Removing obsolete Audio privilege policy..."
+
+sudo rm -f /etc/sudoers.d/betabox-audio
+
+sudo visudo --check
+
 echo "Configuring Betabox Nginx reverse proxy..."
 
 sudo bash "$SDK_DIR/deployment/nginx/install.sh"

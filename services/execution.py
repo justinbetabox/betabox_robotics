@@ -10,7 +10,12 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-EXECUTION_TIMEOUT = 10.0
+# Maximum wall-clock runtime for a Python program.
+# Keep the systemd runtime and Launchpad request
+# deadlines longer than this limit.
+EXECUTION_TIMEOUT = 90.0
+PROCESS_POLL_INTERVAL = 0.1
+
 MAX_SOURCE_BYTES = 64 * 1024
 MAX_OUTPUT_BYTES = 64 * 1024
 
@@ -85,11 +90,24 @@ def execute_python(
                         timed_out = True
                         break
 
-                    events = selector.select(remaining)
+                    process_finished = process.poll() is not None
+
+                    wait_time = (
+                        0.0
+                        if process_finished
+                        else min(
+                            remaining,
+                            PROCESS_POLL_INTERVAL,
+                        )
+                    )
+
+                    events = selector.select(wait_time)
 
                     if not events:
-                        timed_out = True
-                        break
+                        if process_finished:
+                            break
+
+                        continue
 
                     chunk = os.read(
                         process.stdout.fileno(),

@@ -53,7 +53,6 @@ for account in "${ACCOUNTS[@]}"; do
     cat > "$TEMP_DIR/${UNIT}.socket" <<EOF
 [Unit]
 Description=Betabox Python Socket (${account})
-CollectMode=inactive-or-failed
 
 [Socket]
 ExecStartPre=/usr/bin/grep -qw memory /sys/fs/cgroup/cgroup.controllers
@@ -75,6 +74,7 @@ EOF
     cat > "$TEMP_DIR/${UNIT}@.service" <<EOF
 [Unit]
 Description=Betabox Python Execution (${account})
+CollectMode=inactive-or-failed
 
 [Service]
 Type=exec
@@ -140,7 +140,7 @@ LimitFSIZE=16777216
 LimitCORE=0
 
 # Execution lifecycle
-RuntimeMaxSec=15s
+RuntimeMaxSec=100s
 TimeoutStopSec=2s
 KillMode=control-group
 OOMPolicy=continue

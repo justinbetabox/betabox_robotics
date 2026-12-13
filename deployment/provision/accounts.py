@@ -1,15 +1,17 @@
 from __future__ import annotations
 
 import grp
+import os
 import pwd
+import stat
 import subprocess
 from pathlib import Path
-import os
-import stat
 
 from betabox_robotics.services.accounts import (
     BETABOX_ACCOUNTS,
+    BETABOX_HARDWARE_GROUPS,
     BETABOX_SHARED_GROUP,
+    EXECUTION_USERNAMES,
     ProvisionedAccount,
 )
 
@@ -22,9 +24,7 @@ SERVICE_USER_GROUPS = (
     "video",
 )
 
-CREDENTIAL_PENDING_DIR = Path(
-    "/var/lib/betabox/credentials-pending"
-)
+CREDENTIAL_PENDING_DIR = Path("/var/lib/betabox/credentials-pending")
 
 CREDENTIAL_ACCOUNTS = frozenset(
     ("admin", "student", "student1", "student2", "student3")
@@ -95,6 +95,7 @@ def ensure_account_group(
         account.group,
     )
 
+
 def mark_credentials_pending(username: str) -> None:
     """Record that a new account needs password initialization."""
 
@@ -109,14 +110,8 @@ def mark_credentials_pending(username: str) -> None:
     for directory in (parent, CREDENTIAL_PENDING_DIR):
         info = directory.lstat()
 
-        if (
-            not stat.S_ISDIR(info.st_mode)
-            or info.st_uid != 0
-            or info.st_mode & 0o077
-        ):
-            raise RuntimeError(
-                f"Unsafe credential directory: {directory}"
-            )
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
+            raise RuntimeError(f"Unsafe credential directory: {directory}")
 
     marker = CREDENTIAL_PENDING_DIR / username
 
@@ -130,18 +125,13 @@ def mark_credentials_pending(username: str) -> None:
     except FileExistsError:
         info = marker.lstat()
 
-        if (
-            not stat.S_ISREG(info.st_mode)
-            or info.st_uid != 0
-            or info.st_mode & 0o077
-        ):
-            raise RuntimeError(
-                f"Unsafe credential marker: {username}"
-            )
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
+            raise RuntimeError(f"Unsafe credential marker: {username}")
 
         return
 
     os.close(fd)
+
 
 def create_account(
     account: ProvisionedAccount,
@@ -295,16 +285,52 @@ def ensure_password_policy(
     )
 
 
+def remove_group_member(
+    username: str,
+    group: str,
+) -> None:
+    """Remove an obsolete supplementary group membership."""
+
+    if not group_exists(group):
+        return
+
+    if not user_is_group_member(username, group):
+        return
+
+    account = pwd.getpwnam(username)
+    group_entry = grp.getgrnam(group)
+
+    if account.pw_gid == group_entry.gr_gid:
+        raise RuntimeError(f"Cannot remove primary group: {username} -> {group}")
+
+    print(f"Removing group membership: {username} -> {group}")
+
+    run_command(
+        "gpasswd",
+        "-d",
+        username,
+        group,
+    )
+
+
 def ensure_supplemental_groups(
     account: ProvisionedAccount,
 ) -> None:
-    """Ensure declared supplemental group memberships."""
+    """Reconcile managed supplementary group memberships."""
 
     for group in account.supplemental_groups:
         ensure_group_member(
             account.username,
             group,
         )
+
+    if account.username in EXECUTION_USERNAMES:
+        for group in BETABOX_HARDWARE_GROUPS:
+            if group not in account.supplemental_groups:
+                remove_group_member(
+                    account.username,
+                    group,
+                )
 
 
 def ensure_account(

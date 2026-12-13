@@ -20,7 +20,9 @@ from betabox_robotics.services.accounts import (
 EXECUTION_ACCOUNTS = STUDENT_USERNAMES | {"guest"}
 
 MAX_SOURCE_BYTES = 64 * 1024
-EXECUTION_REQUEST_TIMEOUT = 18
+# Allow the execution service to enforce its own
+# deadline and return the final program output.
+EXECUTION_REQUEST_TIMEOUT = 110
 
 PYTHON_LESSONS = (
     {

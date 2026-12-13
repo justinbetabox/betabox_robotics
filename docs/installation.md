@@ -37,6 +37,65 @@ Before installing Betabox Robotics:
 
 Normal classroom operation does not require Internet access.
 
+### Memory Controller Requirement
+
+The Betabox Python execution sandbox requires the Linux cgroup v2
+memory controller to enforce memory and swap limits on student programs.
+
+The deployment installer checks controller availability before
+installing system packages.
+
+If the memory controller is unavailable, the installer checks and
+updates the Raspberry Pi kernel command line at:
+
+    /boot/firmware/cmdline.txt
+
+The required boot parameters are:
+
+    cgroup_enable=memory cgroup_memory=1
+
+The original configuration is preserved at:
+
+    /boot/firmware/cmdline.txt.betabox-original
+
+When a preliminary reboot is required, the installer stops with
+exit code 75. Installation is not yet complete.
+
+Reboot the Raspberry Pi:
+
+```bash
+sudo reboot
+```
+
+After reconnecting, verify memory controller availability:
+
+```bash
+cat /sys/fs/cgroup/cgroup.controllers
+```
+
+The available controllers must include `memory`.
+
+Resume installation from the existing repository checkout:
+
+```bash
+cd /opt/libs/betabox_robotics
+./deployment/install.sh
+```
+
+If installing from another checkout location, return to that checkout
+instead.
+
+Systems with the memory controller already available proceed directly
+through installation without this preliminary reboot.
+
+If the required boot parameters are active but the controller remains
+unavailable, installation stops for troubleshooting.
+
+Do not bypass the memory controller requirement. The execution sandbox
+installer and final installation verification both check its availability.
+
+The normal post-installation reboot is still required.
+
 ### Optional Private Teacher Curriculum
 
 The private teacher curriculum package is optional. A fresh Betabox
@@ -781,6 +840,12 @@ Configure Betabox service account
      Bootstrap installer
               ↓
        Deployment installer
+              ↓
+     Memory controller check
+              ↓
+  Reboot and resume if required
+              ↓
+     Complete installation
               ↓
        Installation checks
               ↓

@@ -236,3 +236,38 @@ def check_obsolete_audio_sudoers(
         ok=False,
         message=f"Obsolete Audio sudoers policy exists: {policy}",
     )
+
+
+def check_execution_memory_controller(
+    *,
+    path: str | Path = "/sys/fs/cgroup/cgroup.controllers",
+) -> CheckResult:
+    """Verify that the execution sandbox can enforce memory limits."""
+
+    name = "execution-security:memory-controller"
+
+    try:
+        controllers = Path(path).read_text().split()
+
+    except OSError as exc:
+        return CheckResult(
+            name=name,
+            ok=False,
+            message=f"Unable to read cgroup controllers: {exc}",
+        )
+
+    if "memory" not in controllers:
+        return CheckResult(
+            name=name,
+            ok=False,
+            message=(
+                "Memory controller unavailable. "
+                "Run the Betabox installer and reboot."
+            ),
+        )
+
+    return CheckResult(
+        name=name,
+        ok=True,
+        message="Cgroup v2 memory controller available",
+    )

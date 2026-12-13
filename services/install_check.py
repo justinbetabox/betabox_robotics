@@ -27,6 +27,7 @@ from betabox_robotics.services.install_checks import (
     check_executable,
     check_execution_account_groups,
     check_execution_account_sudo,
+    check_execution_memory_controller,
     check_execution_socket,
     check_import,
     check_nginx_site,
@@ -205,6 +206,7 @@ def collect_checks(
     )
 
     checks.append(check_obsolete_audio_sudoers())
+    checks.append(check_execution_memory_controller())
 
     # Python execution sandbox installation.
     for username in sorted(EXECUTION_USERNAMES):

@@ -23,7 +23,9 @@ if [[ "$SERVICE_USER" != "$LAUNCHPAD_USER" ]]; then
 fi
 
 if ! grep -qw memory /sys/fs/cgroup/cgroup.controllers; then
-    echo "Memory controller is unavailable."
+    echo "ERROR: Memory controller is unavailable." >&2
+    echo "Run the complete Betabox installer to configure memory cgroups." >&2
+    echo "A reboot may be required before installing the execution sandbox." >&2
     exit 1
 fi
 

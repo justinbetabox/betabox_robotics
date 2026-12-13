@@ -48,6 +48,9 @@ echo "Service user:  $SERVICE_USER"
 echo "Service group: $SERVICE_GROUP"
 echo
 
+bash "$SCRIPT_DIR/configure-memory-cgroups.sh"
+
+
 echo "[1/11] Installing system packages..."
 
 sudo apt-get update

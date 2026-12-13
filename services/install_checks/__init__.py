@@ -8,6 +8,7 @@ from .curriculum import (
 from .execution import (
     check_execution_account_groups,
     check_execution_account_sudo,
+    check_execution_memory_controller,
     check_execution_socket,
     check_obsolete_audio_sudoers,
 )
@@ -50,6 +51,7 @@ __all__ = [
     "check_executable",
     "check_execution_account_groups",
     "check_execution_account_sudo",
+    "check_execution_memory_controller",
     "check_execution_socket",
     "check_import",
     "check_media_root",

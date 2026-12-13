@@ -1,0 +1,585 @@
+{
+  "id": "using-your-car",
+  "blocks": [
+    {
+      "id": "bringing-your-code-to-life",
+      "type": "heading",
+      "level": 2,
+      "content": "Bringing Your Code to Life"
+    },
+    {
+      "id": "text-002",
+      "type": "text",
+      "content": "Congratulations on completing Python Foundations!\n\nThroughout Unit 1, you learned how to write Python programs, store information, make decisions, create functions, repeat instructions, and organize data.\n\nUntil now, most of the information you've worked with has existed entirely inside your computer.\n\nThat's about to change.\n\nIn this unit, your Python programs will communicate with a real robot. You'll control its movements, read its sensors, play sounds, and eventually program it to respond to its surroundings.\n\nBefore we start driving, let's learn how Python communicates with your Betabox car."
+    },
+    {
+      "id": "your-goals-for-this-lesson",
+      "type": "heading",
+      "level": 2,
+      "content": "Your goals for this lesson"
+    },
+    {
+      "id": "text-004",
+      "type": "text",
+      "content": "By the end, you'll be able to:"
+    },
+    {
+      "id": "list-005",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Import the Betabox Robotics library.",
+        "Create a Python object representing your car.",
+        "Understand objects and methods.",
+        "Read real information from your car.",
+        "Understand how applications share control of the car.",
+        "Safely release control when you're finished."
+      ]
+    },
+    {
+      "id": "meet-your-betabox-car",
+      "type": "heading",
+      "level": 2,
+      "content": "Meet Your Betabox Car"
+    },
+    {
+      "id": "text-007",
+      "type": "text",
+      "content": "Your Betabox car is more than a remote-controlled vehicle. It's a programmable robot equipped with electronic components that allow it to interact with the world.\n\nThroughout this unit, you'll explore its different capabilities."
+    },
+    {
+      "id": "movement",
+      "type": "heading",
+      "level": 3,
+      "content": "Movement"
+    },
+    {
+      "id": "text-009",
+      "type": "text",
+      "content": "Motors allow your car to drive forward and backward, while a steering servo controls the direction of its front wheels."
+    },
+    {
+      "id": "sensors",
+      "type": "heading",
+      "level": 3,
+      "content": "Sensors"
+    },
+    {
+      "id": "text-011",
+      "type": "text",
+      "content": "Sensors provide information about the car and its surroundings. Your car can measure distances, detect differences between light and dark surfaces, and monitor its battery voltage."
+    },
+    {
+      "id": "audio",
+      "type": "heading",
+      "level": 3,
+      "content": "Audio"
+    },
+    {
+      "id": "text-013",
+      "type": "text",
+      "content": "Your car can play sounds, produce musical notes, and speak messages."
+    },
+    {
+      "id": "camera-and-vision",
+      "type": "heading",
+      "level": 3,
+      "content": "Camera and Vision"
+    },
+    {
+      "id": "text-015",
+      "type": "text",
+      "content": "The camera allows your car to capture images and use computer vision to identify information about its surroundings."
+    },
+    {
+      "id": "text-016",
+      "type": "text",
+      "content": "Each of these capabilities can be accessed through Python.\n\nYou won't need to understand every electronic component before you start programming. The Betabox Robotics library handles much of that complexity for you."
+    },
+    {
+      "id": "before-you-begin",
+      "type": "heading",
+      "level": 2,
+      "content": "Before You Begin"
+    },
+    {
+      "id": "text-018",
+      "type": "text",
+      "content": "Working with physical robots is different from writing programs that only display information on a screen.\n\nYour code can cause real movement and interact with physical objects.\n\nBefore running any hardware code:"
+    },
+    {
+      "id": "list-019",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Make sure your Betabox car is powered on.",
+        "Place your car on a stable surface where it cannot fall.",
+        "Keep your fingers, loose clothing, and cables away from moving components.",
+        "Make sure nobody else is controlling the car.",
+        "Know how to switch off the car if necessary."
+      ]
+    },
+    {
+      "id": "text-020",
+      "type": "text",
+      "content": "Although we won't intentionally drive the car in this lesson, developing good safety habits now will prepare you for future activities."
+    },
+    {
+      "id": "callout-021",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Prepare the car",
+      "content": "Ask your instructor to confirm the car is ready. Keep the driven wheels safely elevated on a stable stand, even though this lesson does not intentionally drive or steer. Finish other Drive, calibration or Python sessions. If movement is unexpected, keep clear and switch off motor power safely. A software timeout is not an emergency stop."
+    },
+    {
+      "id": "using-the-python-editors",
+      "type": "heading",
+      "level": 2,
+      "content": "Using the Python editors"
+    },
+    {
+      "id": "text-023",
+      "type": "text",
+      "content": "Each editor is a complete independent Python program. Select **Run Code** to run it. A new process starts each time, and variables and car objects do not carry over into another editor. Keep the import, connection and cleanup in every hardware program. Edits are not saved automatically yet; copy any work you want to keep before leaving."
+    },
+    {
+      "id": "connecting-python-to-your-car",
+      "type": "heading",
+      "level": 2,
+      "content": "Connecting Python to Your Car"
+    },
+    {
+      "id": "text-025",
+      "type": "text",
+      "content": "Remember the Betabox Robotics library from Unit 1?\n\nThis library provides the programming tools you'll use throughout the rest of the course.\n\nTo get started, import BetaboxCar:"
+    },
+    {
+      "id": "code-026",
+      "type": "code",
+      "language": "python",
+      "source": "from betabox_robotics import BetaboxCar"
+    },
+    {
+      "id": "text-027",
+      "type": "text",
+      "content": "You can already understand this instruction using what you learned about imports.\n\nYou're telling Python to make BetaboxCar available from the betabox\\_robotics library."
+    },
+    {
+      "id": "text-028",
+      "type": "text",
+      "content": "Importing the library doesn't give your program control of the robot yet. It simply makes the necessary programming tools available."
+    },
+    {
+      "id": "import-betabox",
+      "type": "python",
+      "title": "Try it 1: Import the library",
+      "instructions": "Run this program. It checks the import without creating a car object or requesting hardware control.",
+      "source": "from betabox_robotics import BetaboxCar\n\nprint(\"BetaboxCar is available!\")\n",
+      "min_lines": 5,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "creating-your-car-object",
+      "type": "heading",
+      "level": 2,
+      "content": "Creating Your Car Object"
+    },
+    {
+      "id": "text-031",
+      "type": "text",
+      "content": "Now that you've imported BetaboxCar, you can create an object representing your robot."
+    },
+    {
+      "id": "code-032",
+      "type": "code",
+      "language": "python",
+      "source": "car = BetaboxCar()"
+    },
+    {
+      "id": "text-033",
+      "type": "text",
+      "content": "This instruction connects your program to the robot's control system and stores the resulting object in a variable named car.\n\nFrom this point forward, you'll use that variable to communicate with your robot.\n\nNotice that you're still using the same assignment syntax you learned in Unit 1.\n\nHowever, instead of assigning a number or a string to a variable, you're assigning an object that gives your program access to physical hardware."
+    },
+    {
+      "id": "what-is-an-object",
+      "type": "heading",
+      "level": 2,
+      "content": "What Is an Object?"
+    },
+    {
+      "id": "text-035",
+      "type": "text",
+      "content": "An object represents something within a Python program.\n\nObjects can contain information and provide tools for interacting with that information or performing actions.\n\nThink of your car object as a digital control panel with access to your physical robot.\n\nYou can use it to request measurements, control movement, operate the camera, and perform other tasks.\n\nWhen you write:"
+    },
+    {
+      "id": "code-036",
+      "type": "code",
+      "language": "python",
+      "source": "car"
+    },
+    {
+      "id": "text-037",
+      "type": "text",
+      "content": "You're referring to the object you've created, not directly to the physical vehicle.\n\nThe object communicates with the robot on your behalf."
+    },
+    {
+      "id": "what-is-a-class",
+      "type": "heading",
+      "level": 2,
+      "content": "What Is a Class?"
+    },
+    {
+      "id": "text-039",
+      "type": "text",
+      "content": "BetaboxCar is an example of a Python class.\n\nA class describes how to create a particular kind of object and what that object can do.\n\nThink of a class as a blueprint.\n\nBetaboxCar is the blueprint provided by the robotics library, while car is the object created from that blueprint.\n\nYou don't need to learn how to create your own classes for this course. For now, you'll use the classes provided by the Betabox Robotics library."
+    },
+    {
+      "id": "working-with-methods",
+      "type": "heading",
+      "level": 2,
+      "content": "Working With Methods"
+    },
+    {
+      "id": "text-041",
+      "type": "text",
+      "content": "In Unit 1, you learned how to call functions.\n\nObjects can provide their own functions, called methods.\n\nYou've already encountered this idea when adding an item to a list:"
+    },
+    {
+      "id": "code-042",
+      "type": "code",
+      "language": "python",
+      "source": "readings.append(25)"
+    },
+    {
+      "id": "text-043",
+      "type": "text",
+      "content": "Here, append() is a method associated with the list named readings.\n\nYour car object works in a similar way.\n\nYou call its methods using the object's name, a period, and the method name.\n\nFor example:"
+    },
+    {
+      "id": "code-044",
+      "type": "code",
+      "language": "python",
+      "source": "car.battery_voltage()"
+    },
+    {
+      "id": "text-045",
+      "type": "text",
+      "content": "You can read this instruction as:\n\nAsk the car for its current battery voltage.\n\nSome methods return information, while others perform actions.\n\nThroughout this unit, you'll become familiar with the methods your car provides."
+    },
+    {
+      "id": "your-program-has-control",
+      "type": "heading",
+      "level": 2,
+      "content": "Your Program Has Control"
+    },
+    {
+      "id": "text-047",
+      "type": "text",
+      "content": "Something important happens when you create your car object.\n\nYour program requests control of the robot.\n\nYour Betabox provides several ways to interact with the car, including:"
+    },
+    {
+      "id": "list-048",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Python programs in Betabox Learn.",
+        "Manual Drive.",
+        "Calibration tools."
+      ]
+    },
+    {
+      "id": "text-049",
+      "type": "text",
+      "content": "However, allowing multiple programs to control the motors and servos simultaneously could produce unpredictable behavior.\n\nImagine one program trying to turn the car left while another tells it to turn right.\n\nTo prevent these conflicts, Betabox allows only one application at a time to hold control of those hardware operations.\n\nCreating a BetaboxCar object requests that control for your program."
+    },
+    {
+      "id": "what-if-the-car-is-busy",
+      "type": "heading",
+      "level": 2,
+      "content": "What If the Car Is Busy?"
+    },
+    {
+      "id": "text-051",
+      "type": "text",
+      "content": "If another application is already controlling the car, you may receive an error when attempting to create a car object.\n\nThis is a protective feature, not necessarily a problem with your Python code.\n\nIf your car is busy:"
+    },
+    {
+      "id": "list-052",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Check whether another program or Betabox application is controlling it.",
+        "Safely finish that activity and release control.",
+        "Try creating your car object again.",
+        "Don't attempt to bypass the control system.",
+        "If you cannot identify which application is controlling the robot, ask your instructor for assistance."
+      ]
+    },
+    {
+      "id": "releasing-control-of-your-car",
+      "type": "heading",
+      "level": 2,
+      "content": "Releasing Control of Your Car"
+    },
+    {
+      "id": "text-054",
+      "type": "text",
+      "content": "When you've finished using your robot, you need to release control.\n\nYou can do this using the close() method:"
+    },
+    {
+      "id": "code-055",
+      "type": "code",
+      "language": "python",
+      "source": "car.close()"
+    },
+    {
+      "id": "text-056",
+      "type": "text",
+      "content": "Closing the car object stops its active operations and releases control so another application can use it.\n\nIt does not power off the physical robot.\n\nAfter closing a car object, you should no longer use that object to request measurements or perform actions.\n\nIf you want to use the car again, create a new object:"
+    },
+    {
+      "id": "code-057",
+      "type": "code",
+      "language": "python",
+      "source": "car = BetaboxCar()"
+    },
+    {
+      "id": "the-car-lifecycle",
+      "type": "heading",
+      "level": 2,
+      "content": "The Car Lifecycle"
+    },
+    {
+      "id": "text-059",
+      "type": "text",
+      "content": "Most of the robotics programs you'll write will follow three basic stages."
+    },
+    {
+      "id": "list-060",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Create:** Create a car object and request control.",
+        "**Use:** Call methods to read information or perform actions.",
+        "**Close:** Finish your activity and release control."
+      ]
+    },
+    {
+      "id": "text-061",
+      "type": "text",
+      "content": "Here's a complete example:"
+    },
+    {
+      "id": "code-062",
+      "type": "code",
+      "language": "python",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\n\ntry:\n    voltage = car.battery_voltage()\n    print(\"Battery voltage:\", voltage, \"V\")\nfinally:\n    car.close()"
+    },
+    {
+      "id": "text-063",
+      "type": "text",
+      "content": "Notice two new Python keywords: try and finally.\n\nThe instructions inside try represent the work we want to perform.\n\nThe instructions inside finally run when Python leaves that block during normal execution or exception handling, even if something goes wrong.\n\nThis helps us release control when a measurement fails instead of leaving the car object open.\n\nWe'll use this pattern frequently when writing robotics programs.\n\nIt is not a replacement for physical safety precautions, since a power failure or forced shutdown can prevent Python from completing its cleanup."
+    },
+    {
+      "id": "connect-to-car",
+      "type": "python",
+      "title": "Try it 2: Connect to your car",
+      "instructions": "Run once with the car on its stand. If the car is busy, safely release the other application and retry; do not bypass control.",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\ntry:\n    print(\"Car connected!\")\nfinally:\n    car.close()\n\nprint(\"Car closed:\", car.closed)\n",
+      "min_lines": 10,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "your-first-real-hardware-measurement",
+      "type": "heading",
+      "level": 2,
+      "content": "Your First Real Hardware Measurement"
+    },
+    {
+      "id": "text-066",
+      "type": "text",
+      "content": "Your Betabox car can measure the voltage of its battery.\n\nVoltage is a measurement of electrical potential difference. It is measured in volts, represented by the symbol V.\n\nMonitoring battery voltage helps a robot understand the condition of its power supply.\n\nYou can request this measurement using:"
+    },
+    {
+      "id": "code-067",
+      "type": "code",
+      "language": "python",
+      "source": "voltage = car.battery_voltage()\n\nprint(\"Battery voltage:\", voltage, \"V\")"
+    },
+    {
+      "id": "text-068",
+      "type": "text",
+      "content": "The method requests a measurement from your car and returns the resulting number.\n\nYour program stores it in the variable voltage and displays it using print().\n\nThe important difference between this example and the programs you wrote in Unit 1 is where the value comes from.\n\nInstead of choosing a number yourself, your program is receiving information from real hardware.\n\nThe exact voltage may differ between cars and change as the battery is used.\n\nBattery voltage is not the same thing as battery percentage, so don't interpret the returned number as a percentage."
+    },
+    {
+      "id": "battery-reading",
+      "type": "python",
+      "title": "Try it 3: Read the battery voltage",
+      "instructions": "Run the program and observe the voltage and stored value type. Change the label to include your team name and run again. Each run takes a new measurement; the value remains available after closing the car within that same program.",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\ntry:\n    voltage = car.battery_voltage()\n    print(\"My car's voltage:\", voltage, \"V\")\nfinally:\n    car.close()\n\nprint(\"Team battery reading:\", voltage, \"V\")\nprint(\"Stored value type:\", type(voltage))\n",
+      "min_lines": 12,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "measuring-the-world-around-your-car",
+      "type": "heading",
+      "level": 2,
+      "content": "Measuring the World Around Your Car"
+    },
+    {
+      "id": "text-071",
+      "type": "text",
+      "content": "Your Betabox car also has an ultrasonic distance sensor mounted at the front.\n\nThis sensor allows the robot to estimate how far away an object is.\n\nIt uses sound waves that travel outward, reflect off objects, and return to the sensor.\n\nBy measuring how long this process takes, the car can estimate the distance to an object.\n\nWe'll explore how this works in more detail in Lesson 4.\n\nFor now, you can request a distance measurement using:"
+    },
+    {
+      "id": "code-072",
+      "type": "code",
+      "language": "python",
+      "source": "distance = car.distance()\n\nprint(\"Distance:\", distance, \"cm\")"
+    },
+    {
+      "id": "text-073",
+      "type": "text",
+      "content": "The returned value represents the measured distance in centimeters.\n\nUnlike battery voltage, which generally changes relatively slowly, distance measurements can change significantly when you move an object in front of the car."
+    },
+    {
+      "id": "real-measurements-aren-t-always-perfect",
+      "type": "heading",
+      "level": 2,
+      "content": "Real Measurements Aren't Always Perfect"
+    },
+    {
+      "id": "text-075",
+      "type": "text",
+      "content": "In Unit 1, you could choose the exact values used by your programs.\n\nPhysical sensors are different.\n\nTheir measurements can vary depending on the environment, the position of an object, and the characteristics of the sensor itself.\n\nSometimes a sensor may even be unable to produce a measurement.\n\nFor example, an ultrasonic sensor may struggle to detect a small, angled, or soft object.\n\nIf you encounter a distance-reading error, try placing a large, flat object in front of the sensor and running the measurement again.\n\nLearning to work with imperfect information is an important part of robotics."
+    },
+    {
+      "id": "distance-reading",
+      "type": "python",
+      "title": "Try it 4: Measure distance",
+      "instructions": "Keep the car stationary. Place a large flat object about 30 cm in front of the sensor and run. Predict and compare readings at 20 cm and 50 cm, using a ruler if available. Adjust the target if a reading fails.",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\ntry:\n    distance = car.distance()\n    print(\"Measured distance:\", distance, \"cm\")\nfinally:\n    car.close()\n",
+      "min_lines": 9,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "collect-distance",
+      "type": "python",
+      "title": "Your turn: Collect a distance reading",
+      "instructions": "Replace pass with a call to the distance method and display the result with a label and the unit cm. Keep the create and close instructions. Test two target positions.",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\ntry:\n    # Write your distance measurement and print instructions here.\n    pass\nfinally:\n    car.close()\n",
+      "min_lines": 9,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "reconnect-car",
+      "type": "python",
+      "title": "Experiment: Check the lifecycle",
+      "instructions": "The closed property is a Boolean, accessed without parentheses. Run this editor twice. Each run creates a fresh object and closes it; compare the two printed values.",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\ntry:\n    print(\"New object closed:\", car.closed)\nfinally:\n    car.close()\n\nprint(\"After cleanup:\", car.closed)\n",
+      "min_lines": 10,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "final-challenge-your-first-car-report",
+      "type": "heading",
+      "level": 2,
+      "content": "Final Challenge: Your First Car Report"
+    },
+    {
+      "id": "list-080",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Import `BetaboxCar` and create an object named `car`.",
+        "Read battery voltage into `voltage`.",
+        "Read distance into `distance`.",
+        "Display both measurements with labels and units (`V` and `cm`).",
+        "Release control in a `finally` block."
+      ]
+    },
+    {
+      "id": "code-081",
+      "type": "code",
+      "language": "text",
+      "source": "Battery: 7.4 V\nDistance: 32.5 cm"
+    },
+    {
+      "id": "first-car-report",
+      "type": "python",
+      "title": "Build your car report",
+      "instructions": "Complete the missing instructions. Your actual readings will differ from the example. Run with a target around 30 cm, then closer and farther. Confirm both units appear and you can rerun without a busy error from your previous run.",
+      "source": "from betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\ntry:\n    # Read both measurements and display your car report.\n    pass\nfinally:\n    car.close()\n",
+      "min_lines": 9,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "callout-083",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Finish safely",
+      "content": "Check the wheels are stationary and the program has closed its car session. If cleanup reports an error or the car moves unexpectedly, safely switch off motor power and ask your instructor. Copy code you want to keep."
+    },
+    {
+      "id": "let-s-reflect",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect"
+    },
+    {
+      "id": "reflection-1",
+      "type": "question",
+      "prompt": "**Reflection 1: Real Information**\n\nHow was receiving information from your car different from assigning your own values to variables in Unit 1?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-2",
+      "type": "question",
+      "prompt": "**Reflection 2: Your First Measurements**\n\nWhat battery voltage did your car report? What happened to the distance measurement when you moved an object closer to the sensor?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-3",
+      "type": "question",
+      "prompt": "**Reflection 3: Objects and Methods**\n\nWhat does the variable car represent? Describe one method you used and what it returned.",
+      "response": "long"
+    },
+    {
+      "id": "reflection-4",
+      "type": "question",
+      "prompt": "**Reflection 4: Sharing Control**\n\nWhy is it important that two applications cannot control the car's motors and servos at the same time?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-5",
+      "type": "question",
+      "prompt": "**Reflection 5: Finishing Safely**\n\nWhat does car.close() accomplish? Why is it useful to place this instruction inside a finally block?",
+      "response": "long"
+    },
+    {
+      "id": "lesson-complete",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "text-091",
+      "type": "text",
+      "content": "Congratulations! You've successfully connected your Python programming skills to a physical robot.\n\nYou've learned how to create a car object, retrieve real measurements, and safely manage control of your robot.\n\nIn the next lesson, Driving and Steering, you'll make your car move using Python for the first time.\n\nYou've learned how to communicate with your robot.\n\nNow it's time to get it moving!"
+    }
+  ]
+}

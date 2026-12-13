@@ -1,0 +1,847 @@
+{
+  "id": "driving-and-steering",
+  "blocks": [
+    {
+      "id": "ready-to-move",
+      "type": "heading",
+      "level": 2,
+      "content": "Ready to Move?"
+    },
+    {
+      "id": "text-002",
+      "type": "text",
+      "content": "In the previous lesson, you learned how to connect Python to your Betabox car and retrieve information from its sensors.\n\nNow it's time to make your car move!\n\nYour car can drive forward and backward, adjust its steering, and combine these movements to follow different paths.\n\nBy learning how to control these actions individually, you'll develop the skills needed to navigate tracks, avoid obstacles, and create autonomous driving programs."
+    },
+    {
+      "id": "your-goals-for-this-lesson",
+      "type": "heading",
+      "level": 2,
+      "content": "Your goals for this lesson"
+    },
+    {
+      "id": "text-004",
+      "type": "text",
+      "content": "By the end, you'll be able to:"
+    },
+    {
+      "id": "list-005",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Control your car's motor power.",
+        "Move forward and backward.",
+        "Control how long the motors run.",
+        "Stop the drive motors.",
+        "Steer left and right.",
+        "Return the steering to its center position.",
+        "Combine driving and steering commands.",
+        "Safely finish a driving program."
+      ]
+    },
+    {
+      "id": "safety-first",
+      "type": "heading",
+      "level": 2,
+      "content": "Safety First"
+    },
+    {
+      "id": "text-007",
+      "type": "text",
+      "content": "For the first time in this course, your Python instructions will intentionally cause physical movement.\n\nBefore running any driving code:"
+    },
+    {
+      "id": "list-008",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Get permission from your instructor.",
+        "Place your car on a secure, stable stand so its driven wheels can spin freely without touching the ground.",
+        "Make sure the car cannot fall or tip over.",
+        "Keep fingers, hair, clothing, and cables away from the wheels and steering mechanism.",
+        "Make sure you can safely switch off the car if necessary.",
+        "Never leave a moving car unattended."
+      ]
+    },
+    {
+      "id": "text-009",
+      "type": "text",
+      "content": "We'll keep the car on its stand throughout this lesson. You'll have an opportunity to drive it on the ground in the next lesson."
+    },
+    {
+      "id": "callout-010",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stand-only lesson",
+      "content": "Keep driven wheels clear of the ground throughout every activity. Run one editor at a time after checking the stand and getting permission. Confirm the wheels physically stop after each test. Switch off motor power safely if movement does not stop. Never use the execution timeout as an emergency stop."
+    },
+    {
+      "id": "two-systems-working-together",
+      "type": "heading",
+      "level": 2,
+      "content": "Two Systems Working Together"
+    },
+    {
+      "id": "text-012",
+      "type": "text",
+      "content": "Your Betabox car uses two separate systems to control its movement."
+    },
+    {
+      "id": "drive-motors",
+      "type": "heading",
+      "level": 3,
+      "content": "Drive motors"
+    },
+    {
+      "id": "text-014",
+      "type": "text",
+      "content": "Two electric motors turn the drive wheels, allowing the car to move forward or backward."
+    },
+    {
+      "id": "steering-servo",
+      "type": "heading",
+      "level": 3,
+      "content": "Steering servo"
+    },
+    {
+      "id": "text-016",
+      "type": "text",
+      "content": "A servo motor changes the direction the front wheels point, allowing the car to follow curved paths.\n\nThink about a regular car. You can turn its steering wheel while the vehicle is parked, but turning the steering wheel doesn't make the vehicle travel anywhere.\n\nYour Betabox car works in much the same way.\n\nThe drive motors provide movement, while the steering system influences the direction of that movement."
+    },
+    {
+      "id": "understanding-motor-power",
+      "type": "heading",
+      "level": 2,
+      "content": "Understanding Motor Power"
+    },
+    {
+      "id": "text-018",
+      "type": "text",
+      "content": "The Betabox Robotics library allows you to control the drive motors using speed values between 0 and 100."
+    },
+    {
+      "id": "table-019",
+      "type": "table",
+      "headers": [
+        "Speed value",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "0",
+          "No motor power"
+        ],
+        [
+          "20",
+          "Low motor power"
+        ],
+        [
+          "50",
+          "Medium motor power"
+        ],
+        [
+          "100",
+          "Maximum requested motor power"
+        ]
+      ]
+    },
+    {
+      "id": "text-020",
+      "type": "text",
+      "content": "Although we call this value speed in our code, it represents a motor power setting rather than a measured traveling speed.\n\nA value of 50 doesn't mean the car is traveling at 50 miles per hour or even exactly half its maximum traveling speed.\n\nThe actual movement of the car depends on several factors, including:"
+    },
+    {
+      "id": "list-021",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Battery voltage.",
+        "The surface underneath the wheels.",
+        "The weight of the car.",
+        "The characteristics of its motors."
+      ]
+    },
+    {
+      "id": "text-022",
+      "type": "text",
+      "content": "For our first experiments, we'll begin with a speed value of 20.\n\nStarting slowly makes it easier to observe and understand how your car responds."
+    },
+    {
+      "id": "moving-forward",
+      "type": "heading",
+      "level": 2,
+      "content": "Moving Forward"
+    },
+    {
+      "id": "text-024",
+      "type": "text",
+      "content": "The Betabox Robotics library provides a method called forward()."
+    },
+    {
+      "id": "code-025",
+      "type": "code",
+      "language": "python",
+      "source": "car.forward(20)"
+    },
+    {
+      "id": "text-026",
+      "type": "text",
+      "content": "This instruction tells the drive motors to turn in the direction that moves the car forward, using a speed setting of 20.\n\nThe value inside the parentheses controls the requested motor power.\n\nChanging that value changes how much power the motors receive.\n\nNotice how this method differs from the methods you used in Lesson 1.\n\nWhen you called car.distance(), you requested information from the robot.\n\nWhen you call car.forward(), you're sending an instruction to the robot.\n\nThis is the difference between sensing and acting."
+    },
+    {
+      "id": "stopping-your-car",
+      "type": "heading",
+      "level": 2,
+      "content": "Stopping Your Car"
+    },
+    {
+      "id": "text-028",
+      "type": "text",
+      "content": "Starting the motors is only part of controlling movement.\n\nYou also need to tell them when to stop."
+    },
+    {
+      "id": "code-029",
+      "type": "code",
+      "language": "python",
+      "source": "car.stop()"
+    },
+    {
+      "id": "text-030",
+      "type": "text",
+      "content": "The stop() method tells the drive motors to stop turning.\n\nUnlike forward(), it doesn't require a speed argument.\n\nAn important thing to remember is that a movement command does not automatically stop the motors after a specific amount of time.\n\nIf you tell your car to drive forward, you must also provide a reliable way to stop that movement.\n\nWhat would happen if you wrote these two instructions?"
+    },
+    {
+      "id": "code-031",
+      "type": "code",
+      "language": "python",
+      "source": "car.forward(20)\ncar.stop()"
+    },
+    {
+      "id": "text-032",
+      "type": "text",
+      "content": "Python would issue the stop instruction almost immediately after the movement instruction.\n\nTo make the motors run for a noticeable period, we'll need to introduce a delay."
+    },
+    {
+      "id": "controlling-movement-duration",
+      "type": "heading",
+      "level": 2,
+      "content": "Controlling Movement Duration"
+    },
+    {
+      "id": "text-034",
+      "type": "text",
+      "content": "Remember the Python standard library from Unit 1?\n\nIt contains a module called time, which provides tools for working with time.\n\nImport it using:"
+    },
+    {
+      "id": "code-035",
+      "type": "code",
+      "language": "python",
+      "source": "import time"
+    },
+    {
+      "id": "text-036",
+      "type": "text",
+      "content": "One useful function inside this module is sleep()."
+    },
+    {
+      "id": "code-037",
+      "type": "code",
+      "language": "python",
+      "source": "time.sleep(1)"
+    },
+    {
+      "id": "text-038",
+      "type": "text",
+      "content": "This instruction pauses Python for approximately one second.\n\nYou can also use decimal numbers to create shorter delays."
+    },
+    {
+      "id": "table-039",
+      "type": "table",
+      "headers": [
+        "Instruction",
+        "Approximate delay"
+      ],
+      "rows": [
+        [
+          "time.sleep(0.5)",
+          "Half a second"
+        ],
+        [
+          "time.sleep(1)",
+          "One second"
+        ],
+        [
+          "time.sleep(2)",
+          "Two seconds"
+        ]
+      ]
+    },
+    {
+      "id": "text-040",
+      "type": "text",
+      "content": "The sleep() function pauses your program, not the drive motors.\n\nIf the motors are already turning, they can continue turning while Python waits.\n\nThis allows us to combine a movement command with a delay and a stop command."
+    },
+    {
+      "id": "your-first-driving-program",
+      "type": "heading",
+      "level": 2,
+      "content": "Your First Driving Program"
+    },
+    {
+      "id": "text-042",
+      "type": "text",
+      "content": "Let's put these ideas together."
+    },
+    {
+      "id": "code-043",
+      "type": "code",
+      "language": "python",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\ncar = BetaboxCar()\n\ntry:\n    car.forward(20)\n    time.sleep(1)\nfinally:\n    try:\n        car.stop()\n    finally:\n        car.close()"
+    },
+    {
+      "id": "text-044",
+      "type": "text",
+      "content": "This program creates a car object, starts the drive motors, waits for one second, stops the motors, and releases control of the car.\n\nYou should recognize try and finally from Lesson 1.\n\nWe use them here because stopping the motors and releasing control are particularly important when working with physical movement.\n\nThe second finally block allows Python to attempt to close the car even if the stop command reports an error.\n\nThese instructions help with cleanup during normal program execution and most Python errors. They cannot guarantee that hardware will stop if the computer freezes, loses power, or experiences a hardware fault.\n\nAlways follow the physical safety precautions."
+    },
+    {
+      "id": "prepare-your-tools",
+      "type": "heading",
+      "level": 2,
+      "content": "Prepare your tools"
+    },
+    {
+      "id": "text-046",
+      "type": "text",
+      "content": "The following helper appears in each independent driving editor. It attempts to stop the motors, center steering, and close the car even if cleanup raises an error. Keep the cleanup code intact. If stopping fails, centering is skipped and closing is still attempted. Do not rely on software cleanup alone."
+    },
+    {
+      "id": "code-047",
+      "type": "code",
+      "language": "python",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()"
+    },
+    {
+      "id": "first-movement",
+      "type": "python",
+      "title": "Try it 1: Your first movement",
+      "instructions": "With the wheels safely raised and instructor approval, run the program. Watch the wheels and confirm that they stop.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.center()\n    car.forward(20)\n    time.sleep(1)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 20,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "speed-versus-duration",
+      "type": "heading",
+      "level": 2,
+      "content": "Speed Versus Duration"
+    },
+    {
+      "id": "text-050",
+      "type": "text",
+      "content": "There are two different ways to change how far your car might travel.\n\nYou can change the motor power:"
+    },
+    {
+      "id": "text-051",
+      "type": "text",
+      "content": "`car.forward(20)` compared with `car.forward(30)`"
+    },
+    {
+      "id": "text-052",
+      "type": "text",
+      "content": "Or you can change the movement duration:"
+    },
+    {
+      "id": "text-053",
+      "type": "text",
+      "content": "`time.sleep(0.5)` compared with `time.sleep(2)`"
+    },
+    {
+      "id": "text-054",
+      "type": "text",
+      "content": "These changes affect different aspects of movement."
+    },
+    {
+      "id": "list-055",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Speed setting:** Changes the power requested from the motors.",
+        "**Duration:** Changes how long the motors receive their movement instruction before the stop command."
+      ]
+    },
+    {
+      "id": "text-056",
+      "type": "text",
+      "content": "Imagine two cars moving at approximately the same speed. One drives for one second, while the other drives for two seconds.\n\nWhich car would you expect to travel farther?\n\nLater, you'll experiment with both speed and duration to help your car navigate a route."
+    },
+    {
+      "id": "motor-power",
+      "type": "python",
+      "title": "Experiment: Motor power",
+      "instructions": "Predict how 30 compares with 20. Run with speed 20, then change to 30. Keep the duration unchanged and use only these two speeds. Watch the wheels.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\nspeed = 20 \n\ncar = BetaboxCar()\ntry:\n    car.center()\n    car.forward(speed)\n    time.sleep(1)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 22,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "movement-duration",
+      "type": "python",
+      "title": "Experiment: Movement duration",
+      "instructions": "Run at speed 20 for two seconds, then try 0.5 seconds. Does motor power change?",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\nduration = 2 \n\ncar = BetaboxCar()\ntry:\n    car.center()\n    car.forward(20)\n    time.sleep(duration)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 22,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "choose-duration",
+      "type": "python",
+      "title": "Your turn: Choose a duration",
+      "instructions": "Fill in the missing instructions to move forward at speed 20 for 0.5 seconds, then test 1.5 seconds. Keep the car on its stand and leave cleanup in place.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.center()\n    # TODO: Drive forward at speed 20.\n    # TODO: Wait for 0.5 seconds.\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 20,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "moving-backward",
+      "type": "heading",
+      "level": 2,
+      "content": "Moving Backward"
+    },
+    {
+      "id": "text-061",
+      "type": "text",
+      "content": "Your car can also move in the opposite direction."
+    },
+    {
+      "id": "code-062",
+      "type": "code",
+      "language": "python",
+      "source": "car.backward(20)"
+    },
+    {
+      "id": "text-063",
+      "type": "text",
+      "content": "The backward() method uses the same motor power range as forward().\n\nThe difference is the direction the drive wheels turn.\n\nYou don't need to supply a negative speed value. The method itself determines the direction.\n\nWhen switching between forward and backward movement, stop the motors first and allow a short pause before reversing direction.\n\nA driving sequence might follow these steps:"
+    },
+    {
+      "id": "list-064",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Move forward.",
+        "Stop the motors.",
+        "Pause briefly.",
+        "Move backward.",
+        "Stop the motors again."
+      ]
+    },
+    {
+      "id": "reverse",
+      "type": "python",
+      "title": "Try it 2: Reverse",
+      "instructions": "Predict which way the drive wheels will turn and compare with the forward test.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.center()\n    car.backward(20)\n    time.sleep(1)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 20,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "change-direction",
+      "type": "python",
+      "title": "Your turn: Change direction",
+      "instructions": "Complete forward at 20 for one second, stop, pause one second, backward at 20 for one second, stop. Make sure motors stop before reversing.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.center()\n    # TODO: Move forward for one second.\n    # TODO: Stop and pause for one second.\n    # TODO: Move backward for one second.\n    # TODO: Stop the motors.\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 22,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "understanding-steering-angles",
+      "type": "heading",
+      "level": 2,
+      "content": "Understanding Steering Angles"
+    },
+    {
+      "id": "text-068",
+      "type": "text",
+      "content": "Now that you know how to control the drive motors, let's explore steering.\n\nYour car uses a servo motor to change the angle of its front wheels.\n\nAn angle describes how far something has turned and is measured in degrees.\n\nThe Betabox car provides three main steering methods."
+    },
+    {
+      "id": "table-069",
+      "type": "table",
+      "headers": [
+        "Method",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "car.left(angle)",
+          "Steers the front wheels left"
+        ],
+        [
+          "car.right(angle)",
+          "Steers the front wheels right"
+        ],
+        [
+          "car.center()",
+          "Returns the steering to its center position"
+        ]
+      ]
+    },
+    {
+      "id": "text-070",
+      "type": "text",
+      "content": "For example:"
+    },
+    {
+      "id": "code-071",
+      "type": "code",
+      "language": "python",
+      "source": "car.left(15)"
+    },
+    {
+      "id": "text-072",
+      "type": "text",
+      "content": "Requests a steering angle of 15 degrees to the left.\n\nSimilarly:"
+    },
+    {
+      "id": "code-073",
+      "type": "code",
+      "language": "python",
+      "source": "car.right(15)"
+    },
+    {
+      "id": "text-074",
+      "type": "text",
+      "content": "Requests a steering angle of 15 degrees to the right.\n\nThese are commanded steering positions relative to the center, not instructions to rotate the entire car by 15 degrees.\n\nCalling car.left(15) twice doesn't add up to a 30-degree steering angle. Both instructions request the same position."
+    },
+    {
+      "id": "small-turns-and-sharp-turns",
+      "type": "heading",
+      "level": 2,
+      "content": "Small Turns and Sharp Turns"
+    },
+    {
+      "id": "text-076",
+      "type": "text",
+      "content": "Changing the requested steering angle affects how sharply your car can turn while moving.\n\nA small steering angle generally produces a wide, gradual curve.\n\nA larger steering angle generally produces a tighter curve.\n\nFor example:"
+    },
+    {
+      "id": "code-077",
+      "type": "code",
+      "language": "python",
+      "source": "car.left(10)"
+    },
+    {
+      "id": "text-078",
+      "type": "text",
+      "content": "Requests a smaller steering angle than:"
+    },
+    {
+      "id": "code-079",
+      "type": "code",
+      "language": "python",
+      "source": "car.left(25)"
+    },
+    {
+      "id": "text-080",
+      "type": "text",
+      "content": "Your Betabox car's standard steering configuration allows angles up to 30 degrees in either direction.\n\nDuring this lesson, we'll practice using angles between 0 and 30 degrees.\n\nRemember that steering angles are not speed values. Increasing a steering angle doesn't increase motor power."
+    },
+    {
+      "id": "centering-the-steering",
+      "type": "heading",
+      "level": 2,
+      "content": "Centering the Steering"
+    },
+    {
+      "id": "text-082",
+      "type": "text",
+      "content": "Sometimes you'll want your car's front wheels to point straight ahead again."
+    },
+    {
+      "id": "code-083",
+      "type": "code",
+      "language": "python",
+      "source": "car.center()"
+    },
+    {
+      "id": "text-084",
+      "type": "text",
+      "content": "The center() method returns the steering to its calibrated center position.\n\nYou don't need to provide an angle because the car already knows where its center position should be.\n\nA centered steering position prepares the car to travel approximately straight ahead when its drive motors are running.\n\nPhysical alignment and surface conditions can still cause slight differences in the car's path."
+    },
+    {
+      "id": "steering-only",
+      "type": "python",
+      "title": "Try it 3: Steering without driving",
+      "instructions": "Keep the drive motors stopped. Watch the front wheels move left, right and back to center. Do not touch the steering mechanism.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.stop()\n    car.left(15)\n    time.sleep(1)\n    car.right(15)\n    time.sleep(1)\n    car.center()\n    time.sleep(1)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 24,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "steering-angles",
+      "type": "python",
+      "title": "Experiment: Steering angles",
+      "instructions": "Compare the smaller and larger positions. Try angles between 0 and 30 degrees while the motors are stopped.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.stop()\n    car.left(10)\n    time.sleep(1)\n    car.left(25)\n    time.sleep(1)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 22,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "practice-steering",
+      "type": "python",
+      "title": "Your turn: Practice steering",
+      "instructions": "Steer left by 20 degrees, wait one second, right by 20 degrees, wait one second, then center. The drive motors remain stopped.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.stop()\n    # TODO: Steer left and wait.\n    # TODO: Steer right and wait.\n    # TODO: Return to center.\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 21,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "combining-driving-and-steering",
+      "type": "heading",
+      "level": 2,
+      "content": "Combining Driving and Steering"
+    },
+    {
+      "id": "text-089",
+      "type": "text",
+      "content": "Driving and steering are independent controls, but they work together.\n\nImagine you want your car to follow a curve to the left.\n\nFirst, you would set the steering angle:"
+    },
+    {
+      "id": "code-090",
+      "type": "code",
+      "language": "python",
+      "source": "car.left(20)"
+    },
+    {
+      "id": "text-091",
+      "type": "text",
+      "content": "Then you would start the drive motors:"
+    },
+    {
+      "id": "code-092",
+      "type": "code",
+      "language": "python",
+      "source": "car.forward(20)"
+    },
+    {
+      "id": "text-093",
+      "type": "text",
+      "content": "If the car were on the ground, the wheels would move it forward while the steering angle guides it along a curve.\n\nThe shape of that curve depends on the steering angle, the car's physical design, and the distance it travels.\n\nTo complete the maneuver, you would stop the drive motors and return the steering to its center position."
+    },
+    {
+      "id": "driving-and-steering",
+      "type": "python",
+      "title": "Try it 4: Combine driving and steering",
+      "instructions": "Check that the stand is secure. Predict the curved path the car would follow on the ground, but keep it on the stand. Observe the drive wheels and steering.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    car.left(20)\n    car.forward(20)\n    time.sleep(1)\n    car.stop()\n    time.sleep(1)\n    car.right(20)\n    car.forward(20)\n    time.sleep(1)\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 24,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "does-stopping-also-center-the-wheels",
+      "type": "heading",
+      "level": 2,
+      "content": "Does Stopping Also Center the Wheels?"
+    },
+    {
+      "id": "text-096",
+      "type": "text",
+      "content": "No.\n\nThe drive motors and steering system are controlled independently.\n\nConsider a car with its steering turned to the left.\n\nCalling:"
+    },
+    {
+      "id": "code-097",
+      "type": "code",
+      "language": "python",
+      "source": "car.stop()"
+    },
+    {
+      "id": "text-098",
+      "type": "text",
+      "content": "Stops the drive motors but does not automatically return the steering to its center position.\n\nCalling:"
+    },
+    {
+      "id": "code-099",
+      "type": "code",
+      "language": "python",
+      "source": "car.center()"
+    },
+    {
+      "id": "text-100",
+      "type": "text",
+      "content": "Returns the steering to its center position but does not stop moving drive motors.\n\nThis is why driving programs often need both instructions."
+    },
+    {
+      "id": "stop-center-and-close",
+      "type": "heading",
+      "level": 2,
+      "content": "Stop, Center, and Close"
+    },
+    {
+      "id": "text-102",
+      "type": "text",
+      "content": "These three methods serve different purposes."
+    },
+    {
+      "id": "table-103",
+      "type": "table",
+      "headers": [
+        "Method",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "`car.stop()`",
+          "Stops the drive motors while keeping your car object available for further commands."
+        ],
+        [
+          "`car.center()`",
+          "Returns the steering to its calibrated center position."
+        ],
+        [
+          "`car.close()`",
+          "Finishes the car session and releases hardware control."
+        ]
+      ]
+    },
+    {
+      "id": "text-104",
+      "type": "text",
+      "content": "Once you've closed your car object, you'll need to create a new one before using it again.\n\nA good habit is to finish a driving activity by stopping the motors, centering the steering when appropriate, and closing the car."
+    },
+    {
+      "id": "thinking-in-driving-sequences",
+      "type": "heading",
+      "level": 2,
+      "content": "Thinking in Driving Sequences"
+    },
+    {
+      "id": "text-106",
+      "type": "text",
+      "content": "Complex robot movements are often built from simple actions.\n\nFor example, a parking maneuver might involve:"
+    },
+    {
+      "id": "list-107",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Driving forward.",
+        "Stopping.",
+        "Adjusting the steering.",
+        "Reversing.",
+        "Stopping again.",
+        "Centering the steering."
+      ]
+    },
+    {
+      "id": "text-108",
+      "type": "text",
+      "content": "Each action is relatively simple on its own.\n\nBy organizing them into a sequence, you can create more interesting robot behavior.\n\nThis is another example of breaking a larger programming problem into smaller, manageable tasks.\n\nIn the next lesson, you'll use this approach to navigate an entire track."
+    },
+    {
+      "id": "final-challenge-master-the-controls",
+      "type": "heading",
+      "level": 2,
+      "content": "Final Challenge: Master the Controls"
+    },
+    {
+      "id": "list-110",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Center steering.",
+        "Drive forward at 20 for one second.",
+        "Stop and wait one second.",
+        "Drive backward at 20 for one second.",
+        "Stop the drive motors.",
+        "Steer left by 20 degrees and wait one second.",
+        "Steer right by 20 degrees and wait one second.",
+        "Center the steering.",
+        "Finish by stopping and closing the car safely."
+      ]
+    },
+    {
+      "id": "master-controls",
+      "type": "python",
+      "title": "Build your complete driving sequence",
+      "instructions": "Fill in the sequence yourself. Keep the stand secure, ask for instructor permission and verify the motors stop between movements and steering returns to center.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ncar = BetaboxCar()\ntry:\n    # TODO: Write your complete driving sequence here.\n    pass\nfinally:\n    finish_driving(car)\n",
+      "min_lines": 19,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "callout-112",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Finish safely",
+      "content": "Visually confirm the drive wheels have stopped, the steering is centered, and the car session has closed. If movement continues, safely switch off motor power and ask your instructor. Copy your code if you want to keep it."
+    },
+    {
+      "id": "let-s-reflect",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect"
+    },
+    {
+      "id": "reflection-1",
+      "type": "question",
+      "prompt": "**Reflection 1: Speed and Duration**\n\nWhat difference did you notice between increasing the motor power and increasing the movement duration?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-2",
+      "type": "question",
+      "prompt": "**Reflection 2: Steering**\n\nHow did the front wheels respond when you changed the steering angle? Did changing the steering cause the drive motors to start?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-3",
+      "type": "question",
+      "prompt": "**Reflection 3: Separate Controls**\n\nWhat is the difference between car.stop(), car.center(), and car.close()?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-4",
+      "type": "question",
+      "prompt": "**Reflection 4: Master the Controls**\n\nWhich part of your final driving sequence was the most challenging to program? What did you change to make it work correctly?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-5",
+      "type": "question",
+      "prompt": "**Reflection 5: Preparing for the Track**\n\nImagine your car needs to follow a curved path around a corner. Which settings could you adjust to change how it travels?",
+      "response": "long"
+    },
+    {
+      "id": "lesson-complete",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "text-120",
+      "type": "text",
+      "content": "Congratulations! You've learned how to control your Betabox car's movement using Python.\n\nYou can now control motor power, movement duration, driving direction, and steering.\n\nIn Lesson 3: Navigate a Track, you'll put those skills to the test by programming your car to navigate a real course.\n\nYou know the controls.\n\nNow it's time to put them together!"
+    }
+  ]
+}

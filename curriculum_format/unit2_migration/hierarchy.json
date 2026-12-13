@@ -1,0 +1,41 @@
+{
+  "id": "betabox-unit2-preview",
+  "title": "Unit 2 — Programming Your Car (Preview)",
+  "description": "Development preview of the first three migrated robotics lessons. Instructor-supervised testing only.",
+  "courses": [
+    {
+      "id": "robotics-with-python",
+      "slug": "robotics-with-python",
+      "title": "Robotics with Python",
+      "description": "Learn Python by programming a physical robot.",
+      "units": [
+        {
+          "id": "using-your-car",
+          "slug": "car",
+          "title": "Programming Your Car",
+          "description": "Learn to connect to, drive and navigate with your Betabox car.",
+          "lessons": [
+            {
+              "id": "using-your-car",
+              "slug": "using-your-car",
+              "title": "Using Your Car",
+              "description": "Connect to your car and take real measurements."
+            },
+            {
+              "id": "driving-and-steering",
+              "slug": "driving-and-steering",
+              "title": "Driving and Steering",
+              "description": "Control motor power, duration and steering on a stand."
+            },
+            {
+              "id": "navigate-a-track",
+              "slug": "navigate-a-track",
+              "title": "Navigate a Track",
+              "description": "Plan, test and improve a supervised driving route."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

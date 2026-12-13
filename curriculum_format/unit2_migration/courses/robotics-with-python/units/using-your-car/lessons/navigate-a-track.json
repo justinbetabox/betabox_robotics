@@ -1,0 +1,714 @@
+{
+  "id": "navigate-a-track",
+  "blocks": [
+    {
+      "id": "your-first-driving-mission",
+      "type": "heading",
+      "level": 2,
+      "content": "Your First Driving Mission"
+    },
+    {
+      "id": "text-002",
+      "type": "text",
+      "content": "In the previous lesson, you learned how to control your Betabox car's motors and steering. You experimented with different speed settings, movement durations, and steering angles.\n\nUntil now, your car has remained safely supported off the ground.\n\nToday, it gets to explore!\n\nYour mission is to program your Betabox car to navigate a marked course and safely reach a finish area.\n\nYou already know the Python commands needed to complete this challenge. The difficult part will be figuring out how to combine them."
+    },
+    {
+      "id": "your-goals-for-this-lesson",
+      "type": "heading",
+      "level": 2,
+      "content": "Your goals for this lesson"
+    },
+    {
+      "id": "text-004",
+      "type": "text",
+      "content": "By the end, you'll be able to:"
+    },
+    {
+      "id": "list-005",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Plan a route through a physical course.",
+        "Break a driving challenge into smaller movements.",
+        "Combine speed, steering, and movement duration.",
+        "Test and improve a robotics program.",
+        "Identify factors that affect real-world movement.",
+        "Safely complete a programmed driving mission."
+      ]
+    },
+    {
+      "id": "thinking-like-a-robotics-engineer",
+      "type": "heading",
+      "level": 2,
+      "content": "Thinking Like a Robotics Engineer"
+    },
+    {
+      "id": "text-007",
+      "type": "text",
+      "content": "Imagine you're developing a robot that delivers packages inside a warehouse.\n\nThe robot needs to travel between different locations, navigate corners, and arrive at its destination.\n\nBefore it can complete an entire delivery, its engineers need to understand how it performs individual movements.\n\nHow far does it travel in one second?\n\nHow sharply can it turn?\n\nDoes it travel straight when its steering is centered?\n\nThese questions help engineers develop programs that control a robot's movement.\n\nYou'll use a similar process to navigate your track.\n\nInstead of trying to program the entire route immediately, you'll divide it into smaller, manageable sections.\n\nBreaking a complicated problem into smaller problems is called decomposition.\n\nIt's one of the most valuable problem-solving techniques in programming and engineering."
+    },
+    {
+      "id": "preparing-your-driving-area",
+      "type": "heading",
+      "level": 2,
+      "content": "Preparing Your Driving Area"
+    },
+    {
+      "id": "text-009",
+      "type": "text",
+      "content": "This is the first lesson where your car will intentionally travel across the ground.\n\nBefore beginning:"
+    },
+    {
+      "id": "list-010",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Get your instructor's approval.",
+        "Use a flat, open area on the floor.",
+        "Remove unnecessary obstacles.",
+        "Keep people, cables, and other robots away from the driving area.",
+        "Never operate your car on a raised surface where it could fall.",
+        "Know how to safely switch off your car if necessary.",
+        "Test new movement sequences with your car securely supported before attempting them on the ground.",
+        "Never leave a moving robot unattended."
+      ]
+    },
+    {
+      "id": "callout-011",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Approved floor tests only",
+      "content": "Start on the stand. Enable a run flag only just before a supervised test in a clear, instructor-approved area; set it back to False afterward. Use low power, short movements, and keep the physical power switch accessible. If the car leaves the approved area or fails to stop, end the test safely and get help."
+    },
+    {
+      "id": "understanding-your-track",
+      "type": "heading",
+      "level": 2,
+      "content": "Understanding Your Track"
+    },
+    {
+      "id": "text-013",
+      "type": "text",
+      "content": "Your instructor will provide a marked course for your car to navigate.\n\nThe course should contain:"
+    },
+    {
+      "id": "list-014",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "A designated starting position.",
+        "At least one straight section.",
+        "At least one left or right turn.",
+        "A clearly marked finish area."
+      ]
+    },
+    {
+      "id": "text-015",
+      "type": "text",
+      "content": "Your goal is to guide your car through the course using Python.\n\nBefore writing any code, take a moment to study the track.\n\nWhere should your car begin?\n\nWhich direction should it face?\n\nWhere will it need to turn?\n\nWhere should it stop?\n\nUnderstanding the problem before writing a solution is an important programming habit."
+    },
+    {
+      "id": "planning-your-route",
+      "type": "heading",
+      "level": 2,
+      "content": "Planning Your Route"
+    },
+    {
+      "id": "text-017",
+      "type": "text",
+      "content": "Imagine a simple course that requires your car to travel straight, turn left, and then travel straight again.\n\nYou could divide the route into three stages."
+    },
+    {
+      "id": "stage-1-drive-straight",
+      "type": "heading",
+      "level": 3,
+      "content": "Stage 1: Drive straight"
+    },
+    {
+      "id": "text-019",
+      "type": "text",
+      "content": "Center the steering and move forward until the car approaches the corner."
+    },
+    {
+      "id": "stage-2-follow-the-curve",
+      "type": "heading",
+      "level": 3,
+      "content": "Stage 2: Follow the curve"
+    },
+    {
+      "id": "text-021",
+      "type": "text",
+      "content": "Adjust the steering to the left and move forward until the car is facing the next section."
+    },
+    {
+      "id": "stage-3-reach-the-finish",
+      "type": "heading",
+      "level": 3,
+      "content": "Stage 3: Reach the finish"
+    },
+    {
+      "id": "text-023",
+      "type": "text",
+      "content": "Center the steering, continue forward, and stop when the car reaches its destination."
+    },
+    {
+      "id": "text-024",
+      "type": "text",
+      "content": "Each stage represents a smaller problem that you can solve independently.\n\nYour actual track may require a different sequence of movements.\n\nTry sketching your route on paper and labeling the places where your car needs to change direction.\n\nThis plan will help you translate the physical course into Python instructions."
+    },
+    {
+      "id": "from-a-route-to-a-program",
+      "type": "heading",
+      "level": 2,
+      "content": "From a Route to a Program"
+    },
+    {
+      "id": "text-026",
+      "type": "text",
+      "content": "Once you've divided your route into stages, you can begin thinking about the commands needed for each movement.\n\nYou already have several useful tools."
+    },
+    {
+      "id": "table-027",
+      "type": "table",
+      "headers": [
+        "Command",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "car.forward(20)",
+          "Move forward"
+        ],
+        [
+          "car.backward(20)",
+          "Move backward"
+        ],
+        [
+          "car.left(15)",
+          "Adjust steering to the left"
+        ],
+        [
+          "car.right(15)",
+          "Adjust steering to the right"
+        ],
+        [
+          "car.center()",
+          "Center the steering"
+        ],
+        [
+          "time.sleep(1)",
+          "Pause the program"
+        ],
+        [
+          "car.stop()",
+          "Stop the drive motors"
+        ],
+        [
+          "car.close()",
+          "Release control of the robot"
+        ]
+      ]
+    },
+    {
+      "id": "text-028",
+      "type": "text",
+      "content": "You don't need to learn any new movement commands for this project.\n\nInstead, you'll use these familiar tools in new combinations."
+    },
+    {
+      "id": "predicting-how-your-car-will-move",
+      "type": "heading",
+      "level": 2,
+      "content": "Predicting How Your Car Will Move"
+    },
+    {
+      "id": "text-030",
+      "type": "text",
+      "content": "Before running a movement sequence, try to predict what will happen.\n\nImagine your car starts with its steering centered.\n\nYou then turn the steering to the left and run the drive motors for half a second.\n\nWhat kind of path would you expect the car to follow?\n\nWould it rotate in place?\n\nWould it travel in a straight line?\n\nWould it follow a curve?\n\nBecause your Betabox car uses front-wheel steering, it generally follows a curved path when its wheels are turned and its drive motors are running.\n\nThe steering angle influences how tight that curve is.\n\nA smaller steering angle generally produces a wider curve. A larger steering angle generally produces a tighter one.\n\nHowever, a steering angle of 25 degrees does not mean the entire car will turn exactly 25 degrees.\n\nThe amount the car changes direction also depends on how far it travels."
+    },
+    {
+      "id": "prepare-your-tools",
+      "type": "heading",
+      "level": 2,
+      "content": "Prepare your tools"
+    },
+    {
+      "id": "text-032",
+      "type": "text",
+      "content": "The `drive_for()` helper combines forward, wait and stop into one movement. Use a speed greater than zero and at most 30, and a duration greater than zero and at most two seconds. Use several short stages instead of increasing these limits. Keep both helpers unchanged; they are included in each independent editor."
+    },
+    {
+      "id": "code-033",
+      "type": "code",
+      "language": "python",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ndef drive_for(car, speed, seconds):\n    if not 0 < speed <= 30:\n        raise ValueError(\"Use a speed greater than zero and at most 30.\")\n    if not 0 < seconds <= 2:\n        raise ValueError(\"Use a duration greater than 0 and at most 2 seconds.\")\n    try:\n        car.forward(speed)\n        time.sleep(seconds)\n    finally:\n        car.stop()"
+    },
+    {
+      "id": "curved-path",
+      "type": "python",
+      "title": "Your turn: Drive a curved path",
+      "instructions": "Complete the three missing instructions: center the steering, steer left by angle degrees, then use `drive_for(car, 20, 0.5)`. Test on the stand first. With permission, repeat on the floor at 15 degrees and 25 degrees from the same starting position, changing only the angle. If there is room, try right steering. Reset run_curve to False after testing.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ndef drive_for(car, speed, seconds):\n    if not 0 < speed <= 30:\n        raise ValueError(\"Use a speed greater than zero and at most 30.\")\n    if not 0 < seconds <= 2:\n        raise ValueError(\"Use a duration greater than 0 and at most 2 seconds.\")\n    try:\n        car.forward(speed)\n        time.sleep(seconds)\n    finally:\n        car.stop()\n\n\nrun_curve = False\nangle = 15\n\nif run_curve:\n    car = BetaboxCar()\n    try:\n        # TODO: Center the steering.\n        # TODO: Turn left by angle degrees.\n        # TODO: Use drive_for() to move forward at 20 for 0.5 seconds.\n        pass\n    finally:\n        finish_driving(car)\nelse:\n    print(\"Curve test disabled. Complete the code and get approval first.\")\n",
+      "min_lines": 24,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "making-a-driving-plan",
+      "type": "heading",
+      "level": 2,
+      "content": "Making a Driving Plan"
+    },
+    {
+      "id": "text-036",
+      "type": "text",
+      "content": "A useful way to organize your route is to create a movement plan.\n\nHere's an example of how you might organize your ideas before writing code."
+    },
+    {
+      "id": "table-037",
+      "type": "table",
+      "headers": [
+        "Stage",
+        "Movement",
+        "Speed setting",
+        "Steering",
+        "Duration"
+      ],
+      "rows": [
+        [
+          "1",
+          "Forward",
+          "20",
+          "Center",
+          "To be tested"
+        ],
+        [
+          "2",
+          "Forward",
+          "20",
+          "Left",
+          "To be tested"
+        ],
+        [
+          "3",
+          "Forward",
+          "20",
+          "Center",
+          "To be tested"
+        ],
+        [
+          "4",
+          "Stop",
+          "0",
+          "Center",
+          "None"
+        ]
+      ]
+    },
+    {
+      "id": "text-038",
+      "type": "text",
+      "content": "Notice that the movement durations haven't been decided yet.\n\nThat's because every course and car may behave a little differently.\n\nYou'll need to discover which values work for your particular situation."
+    },
+    {
+      "id": "why-real-robots-are-different",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Real Robots Are Different"
+    },
+    {
+      "id": "text-040",
+      "type": "text",
+      "content": "In Unit 1, Python calculations always produced predictable results.\n\nAdding 5 and 3 would always produce 8.\n\nPhysical robots are different.\n\nImagine running the same driving program on two different surfaces.\n\nOne surface is smooth tile, while the other is carpet.\n\nEven though your Python code is identical, the car might travel different distances.\n\nSeveral factors influence its movement."
+    },
+    {
+      "id": "surface-friction",
+      "type": "heading",
+      "level": 3,
+      "content": "Surface friction"
+    },
+    {
+      "id": "text-042",
+      "type": "text",
+      "content": "Some surfaces provide more resistance than others."
+    },
+    {
+      "id": "battery-voltage",
+      "type": "heading",
+      "level": 3,
+      "content": "Battery voltage"
+    },
+    {
+      "id": "text-044",
+      "type": "text",
+      "content": "Changes in the battery's condition can influence motor performance."
+    },
+    {
+      "id": "starting-position",
+      "type": "heading",
+      "level": 3,
+      "content": "Starting position"
+    },
+    {
+      "id": "text-046",
+      "type": "text",
+      "content": "Even a small difference in the car's initial position or direction can affect where it ends up."
+    },
+    {
+      "id": "physical-alignment",
+      "type": "heading",
+      "level": 3,
+      "content": "Physical alignment"
+    },
+    {
+      "id": "text-048",
+      "type": "text",
+      "content": "Small differences in wheel alignment and motor performance can influence the car's path."
+    },
+    {
+      "id": "text-049",
+      "type": "text",
+      "content": "These factors are part of working with real-world systems.\n\nA program that works perfectly in one situation may need adjustments in another."
+    },
+    {
+      "id": "understanding-open-loop-control",
+      "type": "heading",
+      "level": 2,
+      "content": "Understanding Open-Loop Control"
+    },
+    {
+      "id": "text-051",
+      "type": "text",
+      "content": "During this project, your car will follow a predetermined sequence of instructions.\n\nIt might move forward for a particular amount of time, turn, and then continue moving.\n\nHowever, it won't automatically know whether it has reached a corner or crossed the finish line.\n\nIt's simply following the instructions you provided.\n\nThis approach is called open-loop control.\n\nThe car performs an action without using feedback to determine whether the intended result has been achieved.\n\nThink of closing your eyes and taking five steps forward. You might reach your destination, but you aren't checking your position along the way.\n\nOpen-loop control works well for some simple tasks, but it has limitations when conditions change.\n\nIn later lessons, you'll learn how sensors can help your car make adjustments based on what it detects."
+    },
+    {
+      "id": "testing-one-movement-at-a-time",
+      "type": "heading",
+      "level": 2,
+      "content": "Testing One Movement at a Time"
+    },
+    {
+      "id": "text-053",
+      "type": "text",
+      "content": "When developing a driving program, it can be tempting to write the entire sequence and immediately test it.\n\nHowever, if the car doesn't reach its destination, you might have trouble identifying which part of the program caused the problem.\n\nInstead, test smaller sections independently.\n\nFirst, determine how to complete the straight section.\n\nThen experiment with the turn.\n\nFinally, connect the movements into a complete sequence.\n\nThis approach makes it easier to find and correct problems.\n\nBefore testing on the ground, verify new movement sequences with the car securely supported."
+    },
+    {
+      "id": "the-engineering-design-process",
+      "type": "heading",
+      "level": 2,
+      "content": "The Engineering Design Process"
+    },
+    {
+      "id": "text-055",
+      "type": "text",
+      "content": "Engineers rarely create a perfect solution on their first attempt.\n\nInstead, they follow a process of developing and improving their designs.\n\nYou'll use a similar process during this project."
+    },
+    {
+      "id": "list-056",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Plan** — Study the track and decide how your car should move.",
+        "**Build** — Write a Python program based on your plan.",
+        "**Test** — Run the program safely and observe what happens.",
+        "**Evaluate** — Compare the car's actual movement with your intended route.",
+        "**Improve** — Adjust your program based on your observations."
+      ]
+    },
+    {
+      "id": "text-057",
+      "type": "text",
+      "content": "Then repeat the process.\n\nEach unsuccessful attempt provides information that can help you improve your solution.\n\nThis repeated process is called iteration."
+    },
+    {
+      "id": "change-one-thing-at-a-time",
+      "type": "heading",
+      "level": 2,
+      "content": "Change One Thing at a Time"
+    },
+    {
+      "id": "text-059",
+      "type": "text",
+      "content": "Imagine your car doesn't turn far enough around a corner.\n\nYou decide to increase the steering angle, increase the speed, and increase the movement duration at the same time.\n\nYour next attempt works!\n\nBut which change actually solved the problem?\n\nIt would be difficult to know.\n\nWhen testing your program, try changing only one setting at a time.\n\nFor example, keep the speed and duration the same while adjusting the steering angle.\n\nObserve what happens before making another change.\n\nThis approach helps you understand the relationship between your code and your car's behavior.\n\nIt's useful not only in robotics, but also in science, engineering, and many other fields."
+    },
+    {
+      "id": "troubleshooting-your-route",
+      "type": "heading",
+      "level": 2,
+      "content": "Troubleshooting Your Route"
+    },
+    {
+      "id": "text-061",
+      "type": "text",
+      "content": "As you test your program, you might encounter some of these situations."
+    },
+    {
+      "id": "table-062",
+      "type": "table",
+      "headers": [
+        "Observation",
+        "Possible adjustment"
+      ],
+      "rows": [
+        [
+          "The car stops before reaching the next section.",
+          "Increase movement duration slightly."
+        ],
+        [
+          "The car travels too far.",
+          "Decrease movement duration."
+        ],
+        [
+          "The car turns too sharply.",
+          "Reduce the steering angle."
+        ],
+        [
+          "The car follows a curve that is too wide.",
+          "Adjust the steering angle."
+        ],
+        [
+          "The car doesn't begin from the intended position.",
+          "Reset its starting position and direction."
+        ],
+        [
+          "The car moves too quickly.",
+          "Reduce the speed setting."
+        ]
+      ]
+    },
+    {
+      "id": "text-063",
+      "type": "text",
+      "content": "These are starting points for experimentation, not guaranteed solutions.\n\nObserve your car carefully and choose an adjustment based on what actually happened.\n\nKeep your changes small and stay within the instructor-approved driving area.\n\nOnly reposition your car after its motors have stopped."
+    },
+    {
+      "id": "project-navigate-a-track",
+      "type": "heading",
+      "level": 2,
+      "content": "Project: Navigate a Track"
+    },
+    {
+      "id": "text-065",
+      "type": "text",
+      "content": "Identify the start, straight sections, turns and finish area. Sketch your route on paper or copy the movement plan below. Add or remove rows to match your course. Leave unknown values blank until you test them. Keep speed low and each movement short."
+    },
+    {
+      "id": "table-066",
+      "type": "table",
+      "headers": [
+        "Stage",
+        "Steering",
+        "Angle (degrees)",
+        "Speed setting",
+        "Duration (seconds)"
+      ],
+      "rows": [
+        [
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "2",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "3",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "plan-starting-position",
+      "type": "question",
+      "prompt": "Starting position and direction:",
+      "response": "short"
+    },
+    {
+      "id": "finish-area",
+      "type": "question",
+      "prompt": "Finish area:",
+      "response": "short"
+    },
+    {
+      "id": "navigate-route",
+      "type": "python",
+      "title": "Build your route",
+      "instructions": "Use `car.center()`, `car.left(angle)` or `car.right(angle)` to choose steering, then `drive_for(car, speed, seconds)` for each forward movement. Use steering angles 0–30 degrees. You may pause for 0.25 seconds between stopped stages. Do not enable the complete route until short sections have been tested on the stand and then on the floor with instructor approval. Keep the helpers and cleanup unchanged; return run_route to False after each test.",
+      "source": "import time\nfrom betabox_robotics import BetaboxCar\n\n\ndef finish_driving(car):\n    try:\n        car.stop()\n        car.center()\n    finally:\n        car.close()\n\n\ndef drive_for(car, speed, seconds):\n    if not 0 < speed <= 30:\n        raise ValueError(\"Use a speed greater than zero and at most 30.\")\n    if not 0 < seconds <= 2:\n        raise ValueError(\"Use a duration greater than 0 and at most 2 seconds.\")\n    try:\n        car.forward(speed)\n        time.sleep(seconds)\n    finally:\n        car.stop()\n\n\nrun_route = False\n\nif run_route:\n    car = BetaboxCar()\n    try:\n        # TODO: Set up the steering and write your movement stages here.\n        # For each stage, choose steering, speed, and duration.\n        # Remove pass when you have written your instructions.\n        pass\n    finally:\n        finish_driving(car)\nelse:\n    print(\"Route disabled. Complete your plan and get approval first.\")\n",
+      "min_lines": 24,
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true
+    },
+    {
+      "id": "test-and-improve",
+      "type": "heading",
+      "level": 2,
+      "content": "Test and improve"
+    },
+    {
+      "id": "text-071",
+      "type": "text",
+      "content": "Wait until the car is stationary before repositioning it. Keep its starting direction consistent. Record what happened and change one setting at a time. Copy this test log onto paper or into your own notes."
+    },
+    {
+      "id": "table-072",
+      "type": "table",
+      "headers": [
+        "Attempt",
+        "Setting changed",
+        "What happened",
+        "Next adjustment"
+      ],
+      "rows": [
+        [
+          "1",
+          "Initial test",
+          "",
+          ""
+        ],
+        [
+          "2",
+          "",
+          "",
+          ""
+        ],
+        [
+          "3",
+          "",
+          "",
+          ""
+        ],
+        [
+          "4",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "measuring-your-success",
+      "type": "heading",
+      "level": 2,
+      "content": "Measuring Your Success"
+    },
+    {
+      "id": "text-074",
+      "type": "text",
+      "content": "Your goal is more than simply reaching the finish area.\n\nA successful robotics project should demonstrate that you understand how your solution works.\n\nYour project is complete when:"
+    },
+    {
+      "id": "route-success",
+      "type": "checklist",
+      "items": [
+        {
+          "id": "goal-1",
+          "content": "Your car begins at the designated starting position."
+        },
+        {
+          "id": "goal-2",
+          "content": "It follows the intended route."
+        },
+        {
+          "id": "goal-3",
+          "content": "It reaches the finish area."
+        },
+        {
+          "id": "goal-4",
+          "content": "It stops safely."
+        },
+        {
+          "id": "goal-5",
+          "content": "You can explain how your code produces each movement."
+        }
+      ]
+    },
+    {
+      "id": "text-076",
+      "type": "text",
+      "content": "Once you've completed the course, try running your program again from the same starting position.\n\nCan your car complete the route consistently?\n\nRepeatability is an important part of evaluating an engineering solution."
+    },
+    {
+      "id": "extra-challenge",
+      "type": "heading",
+      "level": 3,
+      "content": "Extra challenge"
+    },
+    {
+      "id": "text-078",
+      "type": "text",
+      "content": "Choose one if you finish early: navigate the course in the opposite direction, repeat it with a different low speed setting, or define a reusable function for a movement sequence. Test changes on the stand first and get approval before floor testing."
+    },
+    {
+      "id": "callout-079",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Finish safely",
+      "content": "Confirm motors are stopped, steering centered and the car connection closed. Return both run flags to False. If the car is still moving or cleanup reports an error, safely switch off motor power and ask your instructor. Copy your code and notes before leaving."
+    },
+    {
+      "id": "let-s-reflect",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect"
+    },
+    {
+      "id": "reflection-1",
+      "type": "question",
+      "prompt": "**Reflection 1: Planning Your Route**\n\nHow did you divide your track into smaller movements? Did your original plan change during testing?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-2",
+      "type": "question",
+      "prompt": "**Reflection 2: Steering and Movement**\n\nHow did changing the steering angle affect the path your car followed during the curved-path experiment?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-3",
+      "type": "question",
+      "prompt": "**Reflection 3: Testing and Improvement**\n\nDescribe one problem you encountered. What setting did you change, and how did that change affect your car's movement?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-4",
+      "type": "question",
+      "prompt": "**Reflection 4: Real-World Robotics**\n\nDid your car behave exactly the same during every test? What factors might explain any differences?",
+      "response": "long"
+    },
+    {
+      "id": "reflection-5",
+      "type": "question",
+      "prompt": "**Reflection 5: Thinking Ahead**\n\nYour car followed a predetermined sequence of movements. What would happen if someone placed an unexpected obstacle on the track?\n\nWhat information would your car need to detect the obstacle and respond to it?",
+      "response": "long"
+    },
+    {
+      "id": "lesson-complete",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "text-087",
+      "type": "text",
+      "content": "Congratulations! You've successfully completed your first robotics driving project.\n\nYou've practiced planning routes, combining movement commands, testing physical behavior, and improving your programs through experimentation.\n\nYou've also discovered an important lesson about robotics: writing a program is only part of solving a real-world problem.\n\nTesting and improvement are just as important.\n\nIn Lesson 4: Ultrasonic Sensors, you'll discover how your Betabox car measures distances and detects objects in front of it.\n\nThen you'll use that information to build a robot that can respond to obstacles instead of simply following a predetermined route.\n\nYour robot is about to become much more aware of its surroundings!"
+    }
+  ]
+}

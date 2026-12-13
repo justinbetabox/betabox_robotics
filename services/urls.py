@@ -28,13 +28,20 @@ def print_urls(network: NetworkInformation) -> None:
     for label, urls in (
         ("Launchpad", network.launchpad_urls),
         ("JupyterHub", network.jupyterhub_urls),
-        ("Vision", network.vision_urls),
     ):
         print()
         print(f"{label}:")
 
         for url in urls:
             print(f"  {url}")
+
+    print()
+    print("Internal Services")
+    print("-----------------")
+    print("  Robot Runtime: internal Unix socket")
+    print("  Audio: internal Unix socket")
+    print("  Vision: internal service; access through Launchpad")
+    print("  Python execution: internal per-account Unix sockets")
 
     print()
 

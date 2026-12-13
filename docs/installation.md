@@ -25,6 +25,105 @@ The current Betabox platform targets:
 A normal installation expects a supported Raspberry Pi OS installation and the
 physical Betabox hardware configuration.
 
+## Installation Prerequisites
+
+Before installing Betabox Robotics:
+
+- Use Raspberry Pi OS Bookworm 64-bit.
+- Configure the intended Betabox service account.
+- Ensure the service account has sudo access.
+- Provide Internet access during software installation.
+- Stop student sessions before upgrading an existing robot.
+
+Normal classroom operation does not require Internet access.
+
+### Optional Private Teacher Curriculum
+
+The private teacher curriculum package is optional. A fresh Betabox
+installation does not require any separately distributed curriculum
+assets. Student templates are included in the repository.
+
+When a valid private teacher package is present, completed notebooks
+are provisioned into the administrator's workspace. When the package
+is absent, installation continues normally. Existing notebooks are
+preserved during subsequent provisioning.
+
+An installed but invalid or insecure teacher package will cause
+curriculum validation to fail.
+
+Completed teacher notebooks are distributed separately from the
+Betabox Robotics repository.
+
+The private curriculum archive is named:
+
+    teacher-curriculum.tar.gz
+
+A corresponding SHA-256 checksum file accompanies the archive.
+
+Transfer both files to a private directory in the Betabox service
+account's home directory.
+
+If you choose to install the optional package, verify the archive first:
+
+```bash
+cd ~/betabox-install-assets
+sha256sum -c teacher-curriculum.tar.gz.sha256
+```
+
+To stage the optional trusted archive, use:
+
+```bash
+sudo install -d -o root -g root -m 0700 \
+    /var/lib/betabox \
+    /var/lib/betabox/curriculum
+
+sudo bash -s -- "$PWD/teacher-curriculum.tar.gz" <<'EOF'
+set -euo pipefail
+umask 077
+
+destination=/var/lib/betabox/curriculum
+
+if [[ -e "$destination/teacher" || -L "$destination/teacher" ]]; then
+    echo "Teacher curriculum already exists."
+    exit 1
+fi
+
+staging="$(mktemp -d "$destination/.staging.XXXXXX")"
+trap 'rm -rf "$staging"' EXIT
+
+tar --extract --gzip \
+    --no-same-owner \
+    --no-same-permissions \
+    --file="$1" \
+    --directory="$staging"
+
+mv -T "$staging/teacher" "$destination/teacher"
+EOF
+```
+
+Only extract archives obtained from a trusted Betabox administrator.
+The checksum verifies file integrity; it does not authenticate the source.
+
+The private curriculum must be stored at:
+
+    /var/lib/betabox/curriculum/teacher
+
+Directories must be owned by root:root with permissions 0700.
+Notebook files must have permissions 0600.
+
+When the optional package is present, the installer validates its
+ownership, permissions, lesson counts and filenames against the
+student curriculum included in the repository. When the package is
+absent, the installer validates the student curriculum and continues.
+
+The optional package can be staged later. Run the deployment installer
+again during a maintenance window to provision completed admin notebooks.
+
+Never commit the private curriculum package to the SDK repository.
+
+Existing installations do not require restaging the teacher curriculum
+unless the curriculum package itself has changed.
+
 ## Installation Methods
 
 There are two primary installation workflows:
@@ -253,6 +352,9 @@ The installation process includes configuration of areas such as:
 - systemd services
 - platform permissions
 - deployment assets
+- dedicated Audio service
+- isolated Python execution environment
+- per-account execution sockets
 
 The deployment scripts in the repository are authoritative for the exact
 packages, files, and service definitions installed by a particular revision.
@@ -674,21 +776,27 @@ For a normal classroom robot, the preferred workflow is:
 ```text
 Fresh supported Raspberry Pi OS
               ↓
+Configure Betabox service account
+              ↓
      Bootstrap installer
               ↓
        Deployment installer
+              ↓
+       Installation checks
               ↓
              Reboot
               ↓
         Platform startup
               ↓
-        betabox status
+        betabox verify
               ↓
         betabox doctor
               ↓
        Launchpad verification
               ↓
-       Hardware validation
+        Hardware validation
+              ↓
+       Offline AP validation
 ```
 
 This is the preferred path for creating a reproducible classroom Betabox.

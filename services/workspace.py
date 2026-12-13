@@ -3,7 +3,6 @@ from __future__ import annotations
 import grp
 import os
 import pwd
-import shutil
 import subprocess
 from collections.abc import Iterable
 from pathlib import Path
@@ -14,6 +13,193 @@ from betabox_robotics.services.accounts import (
 )
 
 WORKSPACE_MODE = 0o2770
+
+_WORKSPACE_DIRECTORY_SETUP = r"""
+import os
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+directory = Path(sys.argv[1])
+mode = int(sys.argv[2], 8)
+configure_acl = sys.argv[3] == "1"
+
+if not directory.is_absolute() or ".." in directory.parts:
+    raise RuntimeError(f"Invalid workspace path: {directory}")
+
+for path in (*directory.parents, directory):
+    if path.is_symlink():
+        raise RuntimeError(
+            f"Workspace path cannot be a symbolic link: {path}"
+        )
+
+if configure_acl:
+    directory.mkdir(
+        parents=True,
+        exist_ok=True,
+        mode=0o700,
+    )
+
+flags = (
+    os.O_RDONLY
+    | os.O_DIRECTORY
+    | os.O_NOFOLLOW
+    | os.O_CLOEXEC
+)
+
+fd = os.open(directory, flags)
+
+try:
+    info = os.fstat(fd)
+
+    if not stat.S_ISDIR(info.st_mode):
+        raise RuntimeError(
+            f"Not a workspace directory: {directory}"
+        )
+
+    if info.st_uid != os.getuid():
+        raise RuntimeError(
+            f"Unexpected workspace owner: {directory}"
+        )
+
+    if info.st_gid != os.getgid():
+        raise RuntimeError(
+            f"Unexpected workspace group: {directory}"
+        )
+
+    os.fchmod(fd, mode)
+
+    if configure_acl:
+        subprocess.run(
+            [
+                "/usr/bin/setfacl",
+                "-m",
+                "d:u::rwx,d:g::rwx,d:m::rwx,d:o::---",
+                f"/proc/self/fd/{fd}",
+            ],
+            pass_fds=(fd,),
+            check=True,
+        )
+
+finally:
+    os.close(fd)
+"""
+
+_WORKSPACE_MEDIA_INSTALL = r"""
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+
+
+def validate_directory(directory):
+    if not directory.is_absolute() or ".." in directory.parts:
+        raise RuntimeError(f"Invalid directory: {directory}")
+
+    for path in (*directory.parents, directory):
+        if path.is_symlink():
+            raise RuntimeError(f"Unexpected symbolic link: {path}")
+
+    if not directory.is_dir():
+        raise RuntimeError(f"Missing directory: {directory}")
+
+
+def validate_destination(directory):
+    validate_directory(directory)
+
+    info = directory.stat()
+
+    if info.st_uid != os.getuid():
+        raise RuntimeError(f"Unexpected directory owner: {directory}")
+
+    if info.st_gid != os.getgid():
+        raise RuntimeError(f"Unexpected directory group: {directory}")
+
+
+def copy_file(item, target):
+    if target.is_symlink():
+        raise RuntimeError(f"Unexpected symbolic link: {target}")
+
+    if target.exists():
+        if not target.is_file():
+            raise RuntimeError(f"Unexpected destination: {target}")
+        return
+
+    with item.open("rb") as original:
+        with tempfile.NamedTemporaryFile(
+            dir=target.parent,
+            delete=False,
+        ) as copied:
+            temporary = Path(copied.name)
+
+            try:
+                shutil.copyfileobj(original, copied)
+                copied.flush()
+                os.fchmod(copied.fileno(), 0o660)
+                os.fsync(copied.fileno())
+
+            except BaseException:
+                temporary.unlink(missing_ok=True)
+                raise
+
+    try:
+        try:
+            os.link(
+                temporary,
+                target,
+                follow_symlinks=False,
+            )
+
+        except FileExistsError:
+            if target.is_symlink() or not target.is_file():
+                raise RuntimeError(
+                    f"Unexpected destination: {target}"
+                )
+
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def copy_directory(source, destination):
+    validate_directory(source)
+    validate_destination(destination)
+
+    for item in sorted(source.iterdir()):
+        if item.is_symlink():
+            raise RuntimeError(
+                f"Unexpected source symbolic link: {item}"
+            )
+
+        target = destination / item.name
+
+        if target.is_symlink():
+            raise RuntimeError(
+                f"Unexpected destination symbolic link: {target}"
+            )
+
+        if item.is_dir():
+            if not target.exists():
+                target.mkdir(mode=0o770)
+                target.chmod(0o2770)
+
+            copy_directory(item, target)
+
+        elif item.is_file():
+            copy_file(item, target)
+
+        else:
+            raise RuntimeError(
+                f"Unsupported asset type: {item}"
+            )
+
+
+copy_directory(source, destination)
+"""
 
 
 def _validate_string(
@@ -121,6 +307,44 @@ def workspace_directories(
     )
 
 
+def _run_as_workspace_owner(
+    script: str,
+    *arguments: str,
+    uid: int,
+    gid: int,
+) -> None:
+    """Run filesystem provisioning as the recipient."""
+
+    uid_value = _validate_id(uid, name="uid")
+    gid_value = _validate_id(gid, name="gid")
+
+    if os.geteuid() != 0:
+        raise PermissionError("Workspace provisioning requires root.")
+
+    if uid_value == 0 or gid_value == 0:
+        raise RuntimeError("Refusing to provision a workspace as root.")
+
+    subprocess.run(
+        [
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            script,
+            *arguments,
+        ],
+        user=uid_value,
+        group=gid_value,
+        extra_groups=[],
+        cwd="/",
+        umask=0o077,
+        env={
+            "PATH": "/usr/bin:/bin",
+        },
+        check=True,
+    )
+
+
 def ensure_directory(
     directory: str | Path,
     *,
@@ -133,48 +357,14 @@ def ensure_directory(
         directory,
         name="directory",
     )
-    uid_value = _validate_id(
-        uid,
-        name="uid",
-    )
-    gid_value = _validate_id(
-        gid,
-        name="gid",
-    )
 
-    for parent in directory_path.parents:
-        if parent.is_symlink():
-            raise RuntimeError(f"Workspace parent cannot be a symbolic link: {parent}")
-
-    directory_path.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    if directory_path.is_symlink():
-        raise RuntimeError(
-            f"Workspace directory cannot be a symbolic link: {directory_path}"
-        )
-
-    if not directory_path.is_dir():
-        raise NotADirectoryError(f"Workspace path is not a directory: {directory_path}")
-
-    _set_ownership(
-        directory_path,
-        uid=uid_value,
-        gid=gid_value,
-    )
-
-    directory_path.chmod(WORKSPACE_MODE)
-
-    subprocess.run(
-        [
-            "setfacl",
-            "-m",
-            "d:u::rwx,d:g::rwx,d:m::rwx,d:o::---",
-            str(directory_path),
-        ],
-        check=True,
+    _run_as_workspace_owner(
+        _WORKSPACE_DIRECTORY_SETUP,
+        str(directory_path),
+        "2770",
+        "1",
+        uid=uid,
+        gid=gid,
     )
 
 
@@ -230,84 +420,28 @@ def create_workspace(
     account: ProvisionedAccount,
 ) -> None:
     """Create the workspace for a managed account."""
-    if account.home.is_symlink():
-        raise RuntimeError(
-            f"Account home directory cannot be a symbolic link: {account.home}"
-        )
 
-    if not account.home.is_dir():
-        raise RuntimeError(f"Account home directory does not exist: {account.home}")
+    expected_home = Path("/home") / account.username
+
+    if account.home != expected_home:
+        raise RuntimeError(f"Unexpected account home: {account.home}")
 
     uid, gid = account_ids(account.username)
 
-    _set_ownership(
-        account.home,
+    _run_as_workspace_owner(
+        _WORKSPACE_DIRECTORY_SETUP,
+        str(account.home),
+        "0750",
+        "0",
         uid=uid,
         gid=gid,
     )
-
-    account.home.chmod(0o750)
 
     for directory in workspace_directories(account):
         ensure_directory(
             directory,
             uid=uid,
             gid=gid,
-        )
-
-
-def _set_ownership(
-    path: Path,
-    *,
-    uid: int,
-    gid: int,
-) -> None:
-    os.chown(
-        path,
-        uid,
-        gid,
-        follow_symlinks=False,
-    )
-
-
-def set_ownership_recursive(
-    path: str | Path,
-    *,
-    uid: int,
-    gid: int,
-) -> None:
-    """Set ownership on a path and its contents."""
-
-    target = _validate_path(
-        path,
-        name="path",
-    )
-    uid_value = _validate_id(
-        uid,
-        name="uid",
-    )
-    gid_value = _validate_id(
-        gid,
-        name="gid",
-    )
-
-    if not target.exists() and not target.is_symlink():
-        raise FileNotFoundError(f"Ownership target does not exist: {target}")
-
-    _set_ownership(
-        target,
-        uid=uid_value,
-        gid=gid_value,
-    )
-
-    if not target.is_dir() or target.is_symlink():
-        return
-
-    for child in target.rglob("*"):
-        _set_ownership(
-            child,
-            uid=uid_value,
-            gid=gid_value,
         )
 
 
@@ -318,77 +452,25 @@ def install_directory(
     uid: int,
     gid: int,
 ) -> None:
-    """Copy assets without overwriting existing files."""
+    """Install missing assets as the workspace owner."""
 
     source_path = _validate_path(
         source,
         name="source",
     )
+
     destination_path = _validate_path(
         destination,
         name="destination",
     )
-    uid_value = _validate_id(
-        uid,
-        name="uid",
+
+    _run_as_workspace_owner(
+        _WORKSPACE_MEDIA_INSTALL,
+        str(source_path),
+        str(destination_path),
+        uid=uid,
+        gid=gid,
     )
-    gid_value = _validate_id(
-        gid,
-        name="gid",
-    )
-
-    if not source_path.is_dir():
-        raise FileNotFoundError(f"Asset source directory does not exist: {source_path}")
-
-    for path in (destination_path, *destination_path.parents):
-        if path.is_symlink():
-            raise RuntimeError(
-                f"Asset destination cannot contain a symbolic link: {path}"
-            )
-
-    destination_path.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    if not destination_path.is_dir():
-        raise NotADirectoryError(
-            f"Asset destination is not a directory: {destination_path}"
-        )
-
-    _set_ownership(
-        destination_path,
-        uid=uid_value,
-        gid=gid_value,
-    )
-
-    for item in source_path.iterdir():
-        if item.is_symlink():
-            raise ValueError(f"Asset source contains a symbolic link: {item}")
-
-        target = destination_path / item.name
-
-        if target.exists() or target.is_symlink():
-            continue
-
-        if item.is_dir():
-            _ = shutil.copytree(
-                item,
-                target,
-            )
-        elif item.is_file():
-            _ = shutil.copy2(
-                item,
-                target,
-            )
-        else:
-            raise ValueError(f"Unsupported asset type: {item}")
-
-        set_ownership_recursive(
-            target,
-            uid=uid_value,
-            gid=gid_value,
-        )
 
 
 def populate_media(

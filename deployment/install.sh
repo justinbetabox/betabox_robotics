@@ -48,7 +48,6 @@ echo "Service user:  $SERVICE_USER"
 echo "Service group: $SERVICE_GROUP"
 echo
 
-
 echo "[1/11] Installing system packages..."
 
 sudo apt-get update
@@ -624,6 +623,31 @@ for service in "${INSTALLED_SERVICES[@]}"; do
         "$temporary_service"
 done
 
+echo "Checking for obsolete Vision service override..."
+
+LEGACY_VISION_OVERRIDE="/etc/systemd/system/betabox-video.service.d/unix-socket.conf"
+
+if [[ -f "$LEGACY_VISION_OVERRIDE" ]]; then
+    if sudo cmp -s "$LEGACY_VISION_OVERRIDE" - <<'EOF'
+[Service]
+SupplementaryGroups=betabox
+RuntimeDirectory=betabox-vision
+RuntimeDirectoryMode=0711
+UMask=0077
+ExecStart=
+ExecStart=/opt/betabox/venv/bin/betabox video --host 127.0.0.1 --port 8080
+EOF
+    then
+        sudo rm -f "$LEGACY_VISION_OVERRIDE"
+
+        echo "Removed obsolete Vision service override."
+    else
+        echo "ERROR: Custom Vision service override detected:"
+        echo "  $LEGACY_VISION_OVERRIDE"
+        echo "Review this override before continuing."
+        exit 1
+    fi
+fi
 
 echo "Installing Avahi startup-order override..."
 
@@ -659,6 +683,9 @@ for service in "${ENABLED_SERVICES[@]}"; do
         "$service"
 done
 
+echo "Installing Python execution sandbox..."
+
+bash "$SDK_DIR/deployment/install-execution.sh"
 
 echo "[11/11] Running install check..."
 

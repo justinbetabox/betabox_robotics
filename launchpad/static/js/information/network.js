@@ -155,5 +155,6 @@ export function renderNetwork(network) {
 
     renderUrlList(elements.jupyterhubUrls, network.jupyterhub_urls);
 
-    renderUrlList(elements.visionUrls, network.vision_urls);
+    elements.visionUrls.textContent =
+        "Internal service — accessible through Launchpad.";
 }

@@ -582,11 +582,7 @@ def collect_network_information(
             ip_addresses=addresses,
             port=config_value.network.jupyterhub_port,
         ),
-        vision_urls=public_urls(
-            hostname=current_hostname,
-            ip_addresses=addresses,
-            port=config_value.network.vision_port,
-        ),
+        vision_urls=(),
     )
 
 

@@ -13,6 +13,7 @@ from betabox_robotics.config import (
 )
 from betabox_robotics.services.accounts import (
     BETABOX_ACCOUNTS,
+    EXECUTION_USERNAMES,
 )
 from betabox_robotics.services.install_checks import (
     CheckResult,
@@ -24,9 +25,14 @@ from betabox_robotics.services.install_checks import (
     check_command,
     check_config_line,
     check_executable,
+    check_execution_account_groups,
+    check_execution_account_sudo,
+    check_execution_socket,
     check_import,
     check_nginx_site,
+    check_obsolete_audio_sudoers,
     check_offline_dns,
+    check_private_curriculum,
     check_runtime_media,
     check_service_enabled,
     check_service_installed,
@@ -85,9 +91,11 @@ def collect_checks(
     checks: list[CheckResult] = []
     verification = config_value.verification
 
+    # Python dependencies.
     for module in verification.required_python_modules:
         checks.append(check_import(module))
 
+    # Betabox command-line interface.
     checks.append(
         check_command(
             [
@@ -95,7 +103,7 @@ def collect_checks(
                 "--help",
             ],
             "cli:betabox",
-            timeout=(verification.command_timeout_seconds),
+            timeout=verification.command_timeout_seconds,
         )
     )
 
@@ -107,7 +115,7 @@ def collect_checks(
                 "--help",
             ],
             "cli:betabox-launchpad",
-            timeout=(verification.command_timeout_seconds),
+            timeout=verification.command_timeout_seconds,
         )
     )
 
@@ -122,6 +130,7 @@ def collect_checks(
         )
     )
 
+    # Raspberry Pi boot configuration.
     for line in verification.required_boot_config_lines:
         checks.append(
             check_config_line(
@@ -130,6 +139,7 @@ def collect_checks(
             )
         )
 
+    # Managed account workspaces.
     for account in BETABOX_ACCOUNTS:
         checks.append(
             check_account_workspace(
@@ -140,6 +150,9 @@ def collect_checks(
 
     checks.append(check_runtime_media(service_user_value))
 
+    # Required templates and optional teacher curriculum.
+    checks.append(check_private_curriculum())
+
     # Offline clock recovery installation checks.
     checks.append(check_executable("fake-hwclock"))
 
@@ -148,11 +161,14 @@ def collect_checks(
     checks.append(check_service_enabled("systemd-timesyncd.service"))
 
     checks.append(check_clock_helper())
+
     checks.append(check_clock_sudoers(service_user_value))
 
+    # Required system executables.
     for executable in verification.required_executables:
         checks.append(check_executable(executable))
 
+    # Nginx configuration.
     checks.append(
         check_command(
             ["nginx", "-t"],
@@ -168,19 +184,81 @@ def collect_checks(
         )
     )
 
+    # Core platform services.
     for unit in config_value.services.all_units:
         checks.append(check_service_installed(unit))
+
         checks.append(
             check_service_enabled(
                 unit,
-                timeout=(verification.command_timeout_seconds),
+                timeout=verification.command_timeout_seconds,
             )
         )
 
+    # Global execution security checks.
+    checks.append(
+        check_command(
+            ["/usr/sbin/visudo", "--check"],
+            "execution-security:sudoers-valid",
+            timeout=verification.command_timeout_seconds,
+        )
+    )
+
+    checks.append(check_obsolete_audio_sudoers())
+
+    # Python execution sandbox installation.
+    for username in sorted(EXECUTION_USERNAMES):
+        unit = f"betabox-execution-{username}"
+
+        socket_unit = f"{unit}.socket"
+        service_template = f"{unit}@.service"
+
+        checks.append(check_service_installed(socket_unit))
+
+        checks.append(check_service_installed(service_template))
+
+        checks.append(
+            check_service_enabled(
+                socket_unit,
+                timeout=verification.command_timeout_seconds,
+            )
+        )
+
+        checks.append(
+            check_command(
+                [
+                    "systemctl",
+                    "is-active",
+                    socket_unit,
+                ],
+                f"execution-socket-active:{username}",
+                timeout=verification.command_timeout_seconds,
+            )
+        )
+
+        checks.append(
+            check_execution_socket(
+                username,
+                service_user_value,
+            )
+        )
+
+        checks.append(check_execution_account_groups(username))
+
+        checks.append(
+            check_execution_account_sudo(
+                username,
+                timeout=verification.command_timeout_seconds,
+            )
+        )
+
+    # Network configuration.
     checks.append(check_avahi_override())
 
     checks.append(check_nginx_site())
+
     checks.append(check_offline_dns(config_value))
+
     checks.append(check_ap_profile(config_value))
 
     return tuple(checks)
@@ -236,7 +314,8 @@ def parse_args(
     _ = parser.add_argument(
         "--service-user",
         help=(
-            "Linux account used by Betabox services. Defaults to SUDO_USER when run through sudo."
+            "Linux account used by Betabox services. "
+            "Defaults to SUDO_USER when run through sudo."
         ),
     )
 

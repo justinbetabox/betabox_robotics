@@ -2,6 +2,15 @@ from .clock import (
     check_clock_helper,
     check_clock_sudoers,
 )
+from .curriculum import (
+    check_private_curriculum,
+)
+from .execution import (
+    check_execution_account_groups,
+    check_execution_account_sudo,
+    check_execution_socket,
+    check_obsolete_audio_sudoers,
+)
 from .media import (
     check_account_workspace,
     check_media_root,
@@ -39,10 +48,15 @@ __all__ = [
     "check_command",
     "check_config_line",
     "check_executable",
+    "check_execution_account_groups",
+    "check_execution_account_sudo",
+    "check_execution_socket",
     "check_import",
     "check_media_root",
     "check_nginx_site",
+    "check_obsolete_audio_sudoers",
     "check_offline_dns",
+    "check_private_curriculum",
     "check_runtime_media",
     "check_service_enabled",
     "check_service_installed",

@@ -1,0 +1,54 @@
+{
+  "id": "using-your-car",
+  "blocks": [
+    {
+      "id": "introduction-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "Meet Your Robot"
+    },
+    {
+      "id": "introduction-text",
+      "type": "text",
+      "content": "Your Betabox car is a **programmable robot** that you can control using Python."
+    },
+    {
+      "id": "learning-objectives",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Import the Betabox robotics library.",
+        "Create a car object.",
+        "Read the battery voltage."
+      ]
+    },
+    {
+      "id": "section-divider",
+      "type": "divider"
+    },
+    {
+      "id": "safety-warning",
+      "type": "callout",
+      "variant": "warning",
+      "title": "Robot Safety",
+      "content": "Keep your robot stationary during this activity."
+    },
+    {
+      "id": "import-example",
+      "type": "code",
+      "language": "python",
+      "source": "from betabox_robotics import BetaboxCar"
+    },
+    {
+      "id": "battery-example",
+      "type": "python",
+      "title": "Read the Battery Voltage",
+      "instructions": "Run the program to read your robot's battery voltage.",
+      "source": "from betabox_robotics import BetaboxCar\n\nwith BetaboxCar() as car:\n    print(car.battery())",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6
+    }
+  ]
+}

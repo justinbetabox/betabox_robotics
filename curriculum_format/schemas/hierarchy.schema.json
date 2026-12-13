@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:betabox:curriculum:1.0.0:hierarchy",
+  "title": "Betabox Curriculum Hierarchy",
+  "$ref": "#/$defs/curriculum",
+  "$defs": {
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "curriculum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "courses"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "courses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/course"
+          }
+        }
+      }
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "description",
+        "units"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "slug": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/slug"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "description",
+        "lessons"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "slug": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/slug"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "lessons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/lesson"
+          }
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "slug": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/slug"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        }
+      }
+    }
+  }
+}

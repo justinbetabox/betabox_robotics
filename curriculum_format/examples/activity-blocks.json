@@ -1,0 +1,120 @@
+[
+  {
+    "id": "sensor-table",
+    "type": "table",
+    "headers": ["Sensor", "Measures"],
+    "rows": [
+      ["Ultrasonic", "Distance"],
+      ["Grayscale", "Reflected light"],
+      ["Battery", "Voltage"],
+      ["Camera", "Images"]
+    ]
+  },
+  {
+    "id": "robot-preparation",
+    "type": "checklist",
+    "title": "Prepare Your Robot",
+    "items": [
+      {
+        "id": "power-on",
+        "content": "Turn on your robot."
+      },
+      {
+        "id": "connect-wifi",
+        "content": "Connect to your robot's Wi-Fi network."
+      },
+      {
+        "id": "open-launchpad",
+        "content": "Open Betabox Launchpad."
+      }
+    ]
+  },
+  {
+    "id": "battery-challenge",
+    "type": "challenge",
+    "title": "Battery Monitor",
+    "instructions": "Write a program that reads the battery voltage and displays a message when the battery is low.",
+    "blocks": [
+      {
+        "id": "battery-challenge-editor",
+        "type": "python",
+        "source": "from betabox_robotics import BetaboxCar\n\n# Write your program here."
+      }
+    ]
+  },
+  {
+    "id": "sensor-reflection",
+    "type": "question",
+    "prompt": "Why might a robot need more than one sensor?",
+    "response": "long"
+  },
+  {
+    "id": "battery-hint",
+    "type": "collapsible",
+    "title": "Need a Hint?",
+    "initially_open": false,
+    "blocks": [
+      {
+        "id": "battery-hint-text",
+        "type": "text",
+        "content": "Think about how an `if` statement could compare the battery voltage against a threshold."
+      }
+    ]
+  },
+  {
+    "id": "movement-comparison",
+    "type": "columns",
+    "columns": [
+      {
+        "blocks": [
+          {
+            "id": "forward-heading",
+            "type": "heading",
+            "level": 3,
+            "content": "Forward"
+          },
+          {
+            "id": "forward-description",
+            "type": "text",
+            "content": "Move the car ahead."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "backward-heading",
+            "type": "heading",
+            "level": 3,
+            "content": "Backward"
+          },
+          {
+            "id": "backward-description",
+            "type": "text",
+            "content": "Move the car in reverse."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "distance-sensor-quiz",
+    "type": "quiz",
+    "prompt": "Which sensor measures distance?",
+    "selection": "single",
+    "choices": [
+      {
+        "id": "camera",
+        "content": "Camera"
+      },
+      {
+        "id": "ultrasonic",
+        "content": "Ultrasonic sensor"
+      },
+      {
+        "id": "grayscale",
+        "content": "Grayscale sensor"
+      }
+    ]
+  }
+]

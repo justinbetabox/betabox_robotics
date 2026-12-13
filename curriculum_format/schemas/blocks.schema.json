@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:betabox:curriculum:1.0.0:blocks",
+  "title": "Betabox Curriculum Content Blocks",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/heading"
+    },
+    {
+      "$ref": "#/$defs/text"
+    },
+    {
+      "$ref": "#/$defs/list"
+    },
+    {
+      "$ref": "#/$defs/divider"
+    },
+    {
+      "$ref": "#/$defs/callout"
+    },
+    {
+      "$ref": "#/$defs/code"
+    },
+    {
+      "$ref": "#/$defs/python"
+    },
+    {
+      "$ref": "#/$defs/image"
+    },
+    {
+      "$ref": "#/$defs/video"
+    },
+    {
+      "$ref": "#/$defs/audio"
+    },
+    {
+      "$ref": "#/$defs/download"
+    },
+    {
+      "$ref": "#/$defs/table"
+    },
+    {
+      "$ref": "#/$defs/checklist"
+    },
+    {
+      "$ref": "#/$defs/challenge"
+    },
+    {
+      "$ref": "#/$defs/question"
+    },
+    {
+      "$ref": "#/$defs/collapsible"
+    },
+    {
+      "$ref": "#/$defs/columns"
+    },
+    {
+      "$ref": "#/$defs/quiz"
+    }
+  ],
+  "$defs": {
+    "heading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "level",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "heading"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "text"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "ordered",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "list"
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "divider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "divider"
+        }
+      }
+    },
+    "callout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "variant",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "callout"
+        },
+        "variant": {
+          "enum": [
+            "note",
+            "tip",
+            "warning",
+            "important"
+          ]
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        }
+      }
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "language",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "code"
+        },
+        "language": {
+          "enum": [
+            "python",
+            "text"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 65536
+        }
+      }
+    },
+    "python": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "python"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 65536
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "runnable": {
+          "type": "boolean",
+          "default": true
+        },
+        "show_line_numbers": {
+          "type": "boolean",
+          "default": true
+        },
+        "min_lines": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 40,
+          "default": 5
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "asset_id",
+        "alt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "image"
+        },
+        "asset_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "size": {
+          "enum": [
+            "small",
+            "medium",
+            "full"
+          ],
+          "default": "full"
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "asset_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "video"
+        },
+        "asset_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "poster_asset_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "captions_asset_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "transcript": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "asset_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "audio"
+        },
+        "asset_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "transcript": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        }
+      }
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "asset_id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "download"
+        },
+        "asset_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "label": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "table"
+        },
+        "headers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "maxItems": 12
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 4000
+            },
+            "maxItems": 12
+          },
+          "maxItems": 200
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "checklist"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "content"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+              },
+              "content": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          },
+          "maxItems": 100
+        }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "instructions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "challenge"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:betabox:curriculum:1.0.0:blocks"
+          },
+          "maxItems": 200
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "prompt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "question"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "response": {
+          "enum": [
+            "none",
+            "short",
+            "long"
+          ],
+          "default": "long"
+        }
+      }
+    },
+    "collapsible": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "collapsible"
+        },
+        "title": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/title"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:betabox:curriculum:1.0.0:blocks"
+          },
+          "maxItems": 200
+        },
+        "initially_open": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "columns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "columns"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "columns"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "blocks"
+            ],
+            "properties": {
+              "blocks": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "urn:betabox:curriculum:1.0.0:blocks"
+                },
+                "maxItems": 200
+              }
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "choices"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "type": {
+          "const": "quiz"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "content"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+              },
+              "content": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          },
+          "maxItems": 8
+        },
+        "selection": {
+          "enum": [
+            "single",
+            "multiple"
+          ],
+          "default": "single"
+        }
+      }
+    }
+  }
+}

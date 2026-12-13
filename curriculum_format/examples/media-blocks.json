@@ -1,0 +1,40 @@
+[
+  {
+    "id": "car-overview-image",
+    "type": "image",
+    "asset_id": "car-top-view",
+    "alt": "Top view of the Betabox robotic car.",
+    "caption": "Identify the major components of your robot.",
+    "size": "full"
+  },
+  {
+    "id": "sensor-image",
+    "type": "image",
+    "asset_id": "ultrasonic-sensor",
+    "alt": "The ultrasonic distance sensor.",
+    "size": "medium"
+  },
+  {
+    "id": "driving-video",
+    "type": "video",
+    "asset_id": "driving-demonstration",
+    "title": "Driving Your Car",
+    "caption": "Observe how the car moves and turns.",
+    "poster_asset_id": "car-top-view",
+    "captions_asset_id": "driving-captions"
+  },
+  {
+    "id": "audio-demonstration",
+    "type": "audio",
+    "asset_id": "robot-greeting",
+    "title": "Robot Greeting",
+    "transcript": "Hello! Welcome to Betabox."
+  },
+  {
+    "id": "python-resource",
+    "type": "download",
+    "asset_id": "driving-starter-code",
+    "label": "Download starter Python code",
+    "description": "Use this file as a starting point for your project."
+  }
+]

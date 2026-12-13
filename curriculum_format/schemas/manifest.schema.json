@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:betabox:curriculum:1.0.0:manifest",
+  "title": "Betabox Curriculum Package Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "curriculum_version",
+    "package_type",
+    "compatibility",
+    "curriculum",
+    "assets",
+    "files"
+  ],
+  "properties": {
+    "format_version": {
+      "const": "1.0.0"
+    },
+    "curriculum_version": {
+      "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/version"
+    },
+    "package_type": {
+      "const": "student-curriculum"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/compatibility"
+    },
+    "curriculum": {
+      "$ref": "urn:betabox:curriculum:1.0.0:hierarchy"
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "maxItems": 1000
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "maxItems": 1999
+    }
+  },
+  "$defs": {
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform_id",
+        "minimum_sdk_version"
+      ],
+      "properties": {
+        "platform_id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "minimum_sdk_version": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/version"
+        },
+        "maximum_sdk_version_exclusive": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/version"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "media_type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:betabox:curriculum:1.0.0:common#/$defs/identifier"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^assets/(?:images|videos|audio|captions|downloads)/[a-z0-9]+(?:-[a-z0-9]+)*\\.(?:webp|png|jpg|jpeg|mp4|webm|mp3|wav|ogg|vtt|pdf|txt|py|csv|json)(?![\\s\\S])"
+        },
+        "media_type": {
+          "enum": [
+            "image/webp",
+            "image/png",
+            "image/jpeg",
+            "video/mp4",
+            "video/webm",
+            "audio/mpeg",
+            "audio/wav",
+            "audio/ogg",
+            "text/vtt",
+            "application/pdf",
+            "text/plain",
+            "text/x-python",
+            "text/csv",
+            "application/json"
+          ]
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "size_bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^(?:courses/[a-z0-9]+(?:-[a-z0-9]+)*/units/[a-z0-9]+(?:-[a-z0-9]+)*/lessons/[a-z0-9]+(?:-[a-z0-9]+)*\\.json|assets/(?:images|videos|audio|captions|downloads)/[a-z0-9]+(?:-[a-z0-9]+)*\\.(?:webp|png|jpg|jpeg|mp4|webm|mp3|wav|ogg|vtt|pdf|txt|py|csv|json))(?![\\s\\S])"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 134217728
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  }
+}

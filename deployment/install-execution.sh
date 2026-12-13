@@ -80,6 +80,7 @@ Description=Betabox Python Execution (${account})
 Type=exec
 
 User=${account}
+SupplementaryGroups=betabox
 
 WorkingDirectory=/home/${account}
 
@@ -111,6 +112,11 @@ InaccessiblePaths=-/var/lib/betabox/curriculum/teacher
 TemporaryFileSystem=/tmp:rw,size=32M,mode=1777
 TemporaryFileSystem=/var/tmp:rw,size=32M,mode=1777
 TemporaryFileSystem=/run:ro
+
+# Authorized hardware service sockets
+BindReadOnlyPaths=-/run/betabox
+BindReadOnlyPaths=-/run/betabox-vision
+BindReadOnlyPaths=-/run/betabox-audio
 
 # Hardware and kernel protection
 PrivateDevices=yes

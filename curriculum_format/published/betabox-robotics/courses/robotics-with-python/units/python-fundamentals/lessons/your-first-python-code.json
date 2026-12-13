@@ -1,0 +1,603 @@
+{
+  "id": "your-first-python-code",
+  "blocks": [
+    {
+      "id": "migrated-001",
+      "type": "text",
+      "content": "Throughout this lesson, you'll find interactive Python editors that allow you to write and run your own programs.\n\nSign in to your Betabox account to run Python. Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before you run an example, then compare the output with your prediction.\n\nEach editor is a separate program. Your changes are not saved automatically yet."
+    },
+    {
+      "id": "migrated-002",
+      "type": "heading",
+      "level": 2,
+      "content": "Welcome to Python"
+    },
+    {
+      "id": "migrated-003",
+      "type": "text",
+      "content": "Welcome to Betabox Learn! It's time to start writing Python instructions of your own.\n\nPython is the programming language you'll use throughout your Betabox journey. It's what will eventually allow you to control your robot, respond to sensor readings, and create programs that make decisions.\n\nBut before we start controlling a car, we need to learn how to communicate with a computer.\n\nIn this lesson, you'll discover how Python follows instructions, works with numbers and text, and helps you identify mistakes in your code.\n\n**Your goals for this lesson**\n\nBy the end, you'll be able to:"
+    },
+    {
+      "id": "migrated-004",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Write Python instructions that display information.",
+        "Use Python to perform calculations.",
+        "Recognize the difference between text and numbers.",
+        "Combine pieces of text.",
+        "Add comments to explain your code.",
+        "Recognize and fix simple programming errors."
+      ]
+    },
+    {
+      "id": "migrated-005",
+      "type": "text",
+      "content": "You won't need your robot for this lesson. We'll focus on the building blocks of Python programming."
+    },
+    {
+      "id": "migrated-006",
+      "type": "heading",
+      "level": 2,
+      "content": "Giving Instructions to a Computer"
+    },
+    {
+      "id": "migrated-007",
+      "type": "text",
+      "content": "Computers are incredibly powerful, but they need instructions to know what to do.\n\nA program is a collection of instructions written in a language the computer can understand and execute.\n\nPython is one of those languages.\n\nWhen you write Python code, you're telling the computer to perform specific actions.\n\nFor example:"
+    },
+    {
+      "id": "migrated-008",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Hello, programmer!\")\n"
+    },
+    {
+      "id": "migrated-009",
+      "type": "text",
+      "content": "This instruction tells Python to display a message.\n\nLet's look at its different parts.\n\n**print**\n\nThe word `print` is the name of a built-in Python function. It's a tool that allows you to display information.\n\n**Parentheses ( )**\n\nThe parentheses surround the information you want to display.\n\n**Quotation marks \" \"**\n\nQuotation marks tell Python that the words inside them are text.\n\nWhen Python executes this instruction, the message appears as output.\n\nYou'll use `print()` frequently while learning because it provides an easy way to see what your program is doing.\n\nLater, you'll use it to display information such as robot speeds, distances, and sensor measurements."
+    },
+    {
+      "id": "say-something",
+      "type": "python",
+      "title": "Try it 1: Say something",
+      "source": "print(\"Ready to write Python!\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run the greeting below. Change it to a message of your choice and run it again.\n\n**Look for:** Does changing the code change the output immediately, or only after you run the program?"
+    },
+    {
+      "id": "migrated-010",
+      "type": "heading",
+      "level": 3,
+      "content": "Following Instructions in Order"
+    },
+    {
+      "id": "migrated-011",
+      "type": "text",
+      "content": "Python generally runs ordinary instructions in the order they are written, from top to bottom.\n\nImagine a program that displays three messages:"
+    },
+    {
+      "id": "migrated-012",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Ready\")\nprint(\"Set\")\nprint(\"Go!\")\n"
+    },
+    {
+      "id": "migrated-013",
+      "type": "text",
+      "content": "Python follows each instruction in sequence.\n\nThe output would be:"
+    },
+    {
+      "id": "migrated-014",
+      "type": "code",
+      "language": "text",
+      "source": "Ready\nSet\nGo!\n"
+    },
+    {
+      "id": "migrated-015",
+      "type": "text",
+      "content": "The order of instructions matters. As your programs become more advanced, changing that order can change what the program does."
+    },
+    {
+      "id": "multiple-instructions",
+      "type": "python",
+      "title": "Try it 2: Multiple instructions",
+      "source": "print(\"Here are my results:\")\nprint(12)\nprint(4 + 5)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 5,
+      "instructions": "Before running the next program, predict how many lines will appear. Notice what Python prints when you give it text, a number, and a calculation.\n\nThen add another `print()` instruction at the bottom."
+    },
+    {
+      "id": "migrated-016",
+      "type": "heading",
+      "level": 2,
+      "content": "Python as a Calculator"
+    },
+    {
+      "id": "migrated-017",
+      "type": "text",
+      "content": "Python isn't limited to displaying messages. It can also perform mathematical calculations.\n\nIn fact, many programs rely on math to solve problems.\n\nPython uses familiar mathematical symbols called operators."
+    },
+    {
+      "id": "migrated-018",
+      "type": "table",
+      "headers": [
+        "**Operator**",
+        "**Operation**",
+        "**Example**"
+      ],
+      "rows": [
+        [
+          "+",
+          "Addition",
+          "8 + 4"
+        ],
+        [
+          "-",
+          "Subtraction",
+          "15 - 6"
+        ],
+        [
+          "\\*",
+          "Multiplication",
+          "3 \\* 7"
+        ],
+        [
+          "/",
+          "Division",
+          "20 / 5"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-019",
+      "type": "text",
+      "content": "Notice that multiplication uses an asterisk (`*`) rather than the multiplication symbol you might use in mathematics.\n\nDivision uses a forward slash (`/`).\n\nYou can place a calculation inside `print()` to display the answer.\n\nFor example:"
+    },
+    {
+      "id": "migrated-020",
+      "type": "code",
+      "language": "text",
+      "source": "print(12 + 8)\n"
+    },
+    {
+      "id": "migrated-021",
+      "type": "text",
+      "content": "Python calculates the result and displays `20`."
+    },
+    {
+      "id": "calculator",
+      "type": "python",
+      "title": "Try it 3: Python calculator",
+      "source": "print(7 + 5)\nprint(18 - 4)\nprint(3 * 6)\nprint(24 / 3)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Run these calculations. Then edit **one** of them so its answer is `20`.\n\nUse `+`, `-`, `*`, or `/`. Experiment with other numbers if you want."
+    },
+    {
+      "id": "migrated-022",
+      "type": "heading",
+      "level": 3,
+      "content": "Why Does This Matter for Robotics?"
+    },
+    {
+      "id": "migrated-023",
+      "type": "text",
+      "content": "Imagine you want a robot to travel a certain distance, adjust its speed, or react when an object gets too close.\n\nPrograms often need to calculate values to make those things happen.\n\nLearning to work with numbers now prepares you to build more interesting programs later."
+    },
+    {
+      "id": "migrated-024",
+      "type": "heading",
+      "level": 3,
+      "content": "Order of Operations"
+    },
+    {
+      "id": "migrated-025",
+      "type": "text",
+      "content": "Consider this expression:"
+    },
+    {
+      "id": "migrated-026",
+      "type": "code",
+      "language": "text",
+      "source": "4 + 2 * 3\n"
+    },
+    {
+      "id": "migrated-027",
+      "type": "text",
+      "content": "Would the answer be 18 or 10?\n\nPython follows the mathematical order of operations, so multiplication happens before addition.\n\nThat gives us:"
+    },
+    {
+      "id": "migrated-028",
+      "type": "code",
+      "language": "text",
+      "source": "4 + 6 = 10\n"
+    },
+    {
+      "id": "migrated-029",
+      "type": "text",
+      "content": "But what if we wanted to add first?\n\nWe could write:"
+    },
+    {
+      "id": "migrated-030",
+      "type": "code",
+      "language": "text",
+      "source": "(4 + 2) * 3\n"
+    },
+    {
+      "id": "migrated-031",
+      "type": "text",
+      "content": "The parentheses tell Python to calculate that part first, producing `18`.\n\nParentheses are useful when you want to control the order of calculations or make an expression easier to understand."
+    },
+    {
+      "id": "grouping",
+      "type": "python",
+      "title": "Experiment: Does grouping change the answer?",
+      "source": "print(3 + 2 * 5)\nprint((3 + 2) * 5)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Predict both results before running the cell. Then add or move parentheses to make the two results match.\n\n**Notice:** The symbols stay the same, but the order of the calculations can change."
+    },
+    {
+      "id": "migrated-032",
+      "type": "heading",
+      "level": 2,
+      "content": "Working With Text"
+    },
+    {
+      "id": "migrated-033",
+      "type": "text",
+      "content": "Programs often work with words as well as numbers.\n\nMaybe you want to display a greeting, name a robot, or show a message when a task finishes.\n\nIn Python, a piece of text is called a **string**.\n\nStrings are written inside quotation marks.\n\nExamples include:"
+    },
+    {
+      "id": "migrated-034",
+      "type": "code",
+      "language": "text",
+      "source": "\"Hello!\"\n\"My robot\"\n\"Python is fun\"\n"
+    },
+    {
+      "id": "migrated-035",
+      "type": "text",
+      "content": "You can use either single or double quotation marks, as long as they match correctly.\n\nFor example, `\"Hello\"` and `'Hello'` are both valid strings."
+    },
+    {
+      "id": "migrated-036",
+      "type": "heading",
+      "level": 3,
+      "content": "Text and Numbers Are Different"
+    },
+    {
+      "id": "migrated-037",
+      "type": "text",
+      "content": "Compare these two pieces of information:"
+    },
+    {
+      "id": "migrated-038",
+      "type": "code",
+      "language": "text",
+      "source": "25\n\"25\"\n"
+    },
+    {
+      "id": "migrated-039",
+      "type": "text",
+      "content": "They may look similar, but Python treats them differently.\n\nThe first is a number that Python can use in calculations.\n\nThe second is a string containing the characters `2` and `5`.\n\nThis distinction matters because the same symbol can behave differently depending on what you're working with.\n\nFor example:\n\n`3 + 4` produces `7`.\n\nBut:\n\n`\"3\" + \"4\"` produces `\"34\"`.\n\nWhy?\n\nBecause Python adds the numbers in the first example, but joins the strings in the second.\n\nThis is an important difference to remember as you begin writing programs."
+    },
+    {
+      "id": "numbers-and-strings",
+      "type": "python",
+      "title": "Experiment: The same symbol, different result",
+      "source": "print(6 + 2)\nprint(\"6\" + \"2\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Predict the two outputs. Run the program, then edit one line to find another example where numbers and strings behave differently."
+    },
+    {
+      "id": "migrated-040",
+      "type": "heading",
+      "level": 3,
+      "content": "Combining Strings"
+    },
+    {
+      "id": "migrated-041",
+      "type": "text",
+      "content": "Python can join two strings together using the `+` operator.\n\nThis is called **string concatenation**.\n\nFor example:"
+    },
+    {
+      "id": "migrated-042",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Great \" + \"job!\")\n"
+    },
+    {
+      "id": "migrated-043",
+      "type": "text",
+      "content": "The result is:\n\nGreat job!\n\nNotice the space after the word \"Great\" in the first string.\n\nPython doesn't automatically insert spaces when joining text. You have to include any spaces or punctuation you want in the result.\n\nThis gives you control over how your messages appear.\n\nLater, you'll learn how to build messages using information stored in variables, such as a robot's current speed or battery level.\n\nFor now, joining strings is a simple way to practice working with text."
+    },
+    {
+      "id": "join-text",
+      "type": "python",
+      "title": "Try it 4: Join some text",
+      "source": "print(\"Hello, \" + \"coder!\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run the program below. Then edit the strings to display a message of your own.\n\nTry removing the space after `Hello,` and running it again. What happens?"
+    },
+    {
+      "id": "migrated-044",
+      "type": "heading",
+      "level": 2,
+      "content": "Leaving Notes in Your Code"
+    },
+    {
+      "id": "migrated-045",
+      "type": "text",
+      "content": "As programs get longer, it can become difficult to remember what every instruction does.\n\nThat's why programmers use **comments**.\n\nA comment is a note written inside the code for people to read.\n\nPython ignores comments when executing a program.\n\nComments begin with the `#` symbol.\n\nFor example:"
+    },
+    {
+      "id": "migrated-046",
+      "type": "code",
+      "language": "text",
+      "source": "# Display a friendly greeting\nprint(\"Welcome to Python!\")\n"
+    },
+    {
+      "id": "migrated-047",
+      "type": "text",
+      "content": "The first line explains what the following instruction does, but Python only executes the `print()` statement.\n\nComments can be particularly helpful when you're experimenting, working with other programmers, or returning to a project you haven't opened in a while.\n\nGood comments explain the purpose of the code rather than repeating exactly what the instructions already say."
+    },
+    {
+      "id": "comments",
+      "type": "python",
+      "title": "Try it 5: Explain your work with a comment",
+      "source": "# Tell the user the program is ready.\nprint(\"My program is ready!\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run this example. Change the message, and write a comment above it that explains what your program is trying to accomplish.\n\nComments are for someone reading your code. They don't appear as program output."
+    },
+    {
+      "id": "migrated-048",
+      "type": "heading",
+      "level": 2,
+      "content": "Mistakes Are Part of Programming"
+    },
+    {
+      "id": "migrated-049",
+      "type": "text",
+      "content": "Every programmer makes mistakes.\n\nEven experienced developers regularly encounter programs that don't behave as expected.\n\nThe process of finding and correcting mistakes is called **debugging**.\n\nPython often helps by displaying an error message when something goes wrong.\n\nThese messages provide clues about what needs to be fixed."
+    },
+    {
+      "id": "migrated-050",
+      "type": "heading",
+      "level": 3,
+      "content": "Syntax Errors"
+    },
+    {
+      "id": "migrated-051",
+      "type": "text",
+      "content": "Python has rules about how instructions must be written. These rules are called syntax.\n\nFor example, this instruction is missing a closing parenthesis:"
+    },
+    {
+      "id": "migrated-052",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Hello!\"\n"
+    },
+    {
+      "id": "migrated-053",
+      "type": "text",
+      "content": "Python cannot interpret it correctly and will report a `SyntaxError`.\n\nCorrecting the missing symbol allows the program to run."
+    },
+    {
+      "id": "migrated-054",
+      "type": "heading",
+      "level": 3,
+      "content": "Name Errors"
+    },
+    {
+      "id": "migrated-055",
+      "type": "text",
+      "content": "Python also needs to recognize the names you use.\n\nImagine accidentally typing:"
+    },
+    {
+      "id": "migrated-056",
+      "type": "code",
+      "language": "text",
+      "source": "prnt(\"Hello!\")\n"
+    },
+    {
+      "id": "migrated-057",
+      "type": "text",
+      "content": "Python doesn't recognize `prnt` as the built-in `print` function.\n\nThat would produce a `NameError`.\n\nThe computer isn't trying to be difficult. It's simply telling you that it doesn't recognize something in your program."
+    },
+    {
+      "id": "migrated-058",
+      "type": "heading",
+      "level": 3,
+      "content": "Capitalization Matters"
+    },
+    {
+      "id": "migrated-059",
+      "type": "text",
+      "content": "Python is **case-sensitive**.\n\nThis means uppercase and lowercase letters are treated differently.\n\nFor example:"
+    },
+    {
+      "id": "migrated-060",
+      "type": "code",
+      "language": "text",
+      "source": "print\n"
+    },
+    {
+      "id": "migrated-061",
+      "type": "text",
+      "content": "and"
+    },
+    {
+      "id": "migrated-062",
+      "type": "code",
+      "language": "text",
+      "source": "Print\n"
+    },
+    {
+      "id": "migrated-063",
+      "type": "text",
+      "content": "are not the same name in Python.\n\nEven a single capital letter can change how Python interprets your code."
+    },
+    {
+      "id": "migrated-064",
+      "type": "heading",
+      "level": 3,
+      "content": "A Simple Debugging Strategy"
+    },
+    {
+      "id": "migrated-065",
+      "type": "text",
+      "content": "When a program doesn't work, try this approach:"
+    },
+    {
+      "id": "migrated-066",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Read the error message.",
+        "Look at the line Python identifies.",
+        "Check spelling, quotation marks, parentheses, and capitalization.",
+        "Make one correction.",
+        "Run the code again and see what changed."
+      ]
+    },
+    {
+      "id": "migrated-067",
+      "type": "text",
+      "content": "You won't always solve a problem on your first attempt, and that's okay.\n\nDebugging is a skill that improves with practice."
+    },
+    {
+      "id": "migrated-070",
+      "type": "challenge",
+      "title": "Debugging lab: Fix three mistakes",
+      "instructions": "Each of the three marked lines below contains a different mistake.\n\n**For each one:**",
+      "blocks": [
+        {
+          "id": "migrated-068",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Remove the `#` and space from the code line under **one** `BUG` heading only.",
+            "Run the program and inspect the error.",
+            "Fix the mistake and rerun the program until it works.",
+            "Move to the next bug."
+          ]
+        },
+        {
+          "id": "migrated-069",
+          "type": "text",
+          "content": "**Tip:** Check parentheses, spelling, and capitalization. Don't remove the `#` from the instruction comments. When you're done, all three corrected instructions should run."
+        },
+        {
+          "id": "debugging",
+          "type": "python",
+          "source": "# BUG 1: A closing symbol is missing.\n# print(\"I fixed the first bug!\"\n\n# BUG 2: The function name is misspelled.\n# prnt(\"I fixed the second bug!\")\n\n# BUG 3: Capitalization matters.\n# Print(\"I fixed the third bug!\")",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 10
+        }
+      ]
+    },
+    {
+      "id": "migrated-071",
+      "type": "heading",
+      "level": 2,
+      "content": "Time to Write Some Python!"
+    },
+    {
+      "id": "migrated-072",
+      "type": "text",
+      "content": "Now you're ready to put these ideas together in a program of your own.\n\nRemember to experiment. Try changing values, predicting results, and exploring what happens when you give Python different instructions."
+    },
+    {
+      "id": "migrated-075",
+      "type": "challenge",
+      "title": "Your challenge: Write a mini-program",
+      "instructions": "Make a small program that introduces itself and shows a result.\n\nYour program must:",
+      "blocks": [
+        {
+          "id": "migrated-073",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Include at least **one helpful comment**.",
+            "Use at least **three `print()` instructions**.",
+            "Join **two strings** using `+`.",
+            "Display the result of **one calculation**."
+          ]
+        },
+        {
+          "id": "migrated-074",
+          "type": "text",
+          "content": "Choose your own theme: a fictional robot, a game, or something you enjoy. You can reuse ideas from earlier exercises, but write your program here yourself.\n\n**Extra challenge:** Change one calculation to use parentheses in a meaningful way."
+        },
+        {
+          "id": "mini-program",
+          "type": "python",
+          "source": "# Your mini-program goes here.\n# Add your print() instructions below.",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 4
+        }
+      ]
+    },
+    {
+      "id": "migrated-076",
+      "type": "heading",
+      "level": 3,
+      "content": "Final Check"
+    },
+    {
+      "id": "migrated-077",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Check that all three debugging instructions have been corrected.",
+        "Run each editor separately from the beginning of the lesson and check for unexpected errors.",
+        "If something fails, read the error, make a correction, and run that program again."
+      ]
+    },
+    {
+      "id": "migrated-078",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect."
+    },
+    {
+      "id": "migrated-079",
+      "type": "text",
+      "content": "After completing the coding activities, think about what you discovered.\n\n**Reflection 1: Your First Instructions**\n\nWhat did you change in one of your programs, and how did that change affect the output?\n\n**Reflection 2: Numbers and Text**\n\nDuring your experiments, what difference did you notice between adding numbers and combining strings?\n\n**Reflection 3: Finding Mistakes**\n\nDescribe one error you encountered or fixed. What helped you figure out what was wrong?\n\n**Reflection 4: Your Own Program**\n\nWhat did you create for the final challenge? If you had more time, what would you add or improve?"
+    },
+    {
+      "id": "migrated-080",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "migrated-081",
+      "type": "text",
+      "content": "Congratulations! You've taken another important step toward becoming a programmer.\n\nYou can now write instructions, perform calculations, display text, use comments, and begin debugging mistakes.\n\nThese skills will become even more useful as your programs grow.\n\nIn **Lesson 2: Variables and Values**, you'll learn how programs can store information, give it a name, and use it again later.\n\nThat's when your Python programs will start becoming much more flexible.\n\nReady for the next challenge? Continue to Lesson 2."
+    }
+  ]
+}

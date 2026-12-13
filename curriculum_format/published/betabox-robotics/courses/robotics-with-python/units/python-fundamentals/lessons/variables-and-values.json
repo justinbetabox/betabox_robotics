@@ -1,0 +1,768 @@
+{
+  "id": "variables-and-values",
+  "blocks": [
+    {
+      "id": "migrated-001",
+      "type": "text",
+      "content": "Use the Run Code button beneath each editor to execute your program and see its output. Each editor is a separate program. Your changes are not saved automatically yet."
+    },
+    {
+      "id": "migrated-002",
+      "type": "heading",
+      "level": 2,
+      "content": "Teaching Python to Remember"
+    },
+    {
+      "id": "migrated-003",
+      "type": "text",
+      "content": "In the last lesson, you learned how to write Python instructions, perform calculations, display messages, and find mistakes in your code.\n\nNow we're going to make those programs more flexible.\n\nImagine you're writing a program for your Betabox car. The program might need to remember the car's name, how fast it should travel, how far away an obstacle is, or whether it's ready to begin a mission.\n\nYou could write these values directly into every instruction, but what happens when something changes?\n\nThat's where **variables** come in!\n\nVariables let programs store information, give it a meaningful name, and use that information again later.\n\nIn this lesson, you'll learn how Python remembers values and how changing those values can change what your program does.\n\n**Your goals for this lesson**\n\nBy the end, you'll be able to:"
+    },
+    {
+      "id": "migrated-004",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Create and use Python variables.",
+        "Store different kinds of information.",
+        "Recognize strings, integers, floats, and Booleans.",
+        "Change the values stored in variables.",
+        "Use variables in calculations.",
+        "Display variables alongside descriptive messages.",
+        "Choose meaningful variable names.",
+        "Identify and correct common variable mistakes."
+      ]
+    },
+    {
+      "id": "migrated-005",
+      "type": "text",
+      "content": "You won't need your robot just yet. We'll practice using information that a future robot program might need."
+    },
+    {
+      "id": "migrated-006",
+      "type": "heading",
+      "level": 2,
+      "content": "What Is a Variable?"
+    },
+    {
+      "id": "migrated-007",
+      "type": "text",
+      "content": "Imagine you're preparing your robot for a mission.\n\nYou decide to name it Betabox.\n\nRather than typing the name every time your program needs it, you can give that information a label.\n\nIn Python, you could write:"
+    },
+    {
+      "id": "migrated-008",
+      "type": "code",
+      "language": "text",
+      "source": "car_name = \"Betabox\"\n"
+    },
+    {
+      "id": "migrated-009",
+      "type": "text",
+      "content": "Congratulations! You've just created a variable.\n\nThe variable is called `car_name`, and its value is the text `\"Betabox\"`.\n\nThink of a variable as a label attached to a piece of information. Whenever your program uses that label, Python can find the value associated with it.\n\nFor example:"
+    },
+    {
+      "id": "migrated-010",
+      "type": "code",
+      "language": "text",
+      "source": "print(car_name)\n"
+    },
+    {
+      "id": "migrated-011",
+      "type": "text",
+      "content": "Python looks up the value of `car_name` and displays:\n\nBetabox\n\nNotice that we didn't need to type the word Betabox again. We simply used the variable's name.\n\nThis is especially helpful in larger programs, where the same information might be needed many times."
+    },
+    {
+      "id": "migrated-012",
+      "type": "heading",
+      "level": 3,
+      "content": "Understanding the Equals Sign"
+    },
+    {
+      "id": "migrated-013",
+      "type": "text",
+      "content": "You probably recognize the equals sign (`=`) from mathematics.\n\nBut in Python, it has a special job.\n\nIt's called the **assignment operator**.\n\nWhen you write:"
+    },
+    {
+      "id": "migrated-014",
+      "type": "code",
+      "language": "text",
+      "source": "speed = 50\n"
+    },
+    {
+      "id": "migrated-015",
+      "type": "text",
+      "content": "You're telling Python to assign the value `50` to the variable named `speed`.\n\nYou're not asking Python whether two things are equal. You're giving information a name.\n\nWe can describe the instruction as:\n\nStore 50 in a variable called speed.\n\nOnce the assignment has been executed, the program can use `speed` wherever it needs that value.\n\nYou'll learn how Python checks whether values are equal in the next lesson."
+    },
+    {
+      "id": "name-information",
+      "type": "python",
+      "title": "Try it 1: Give information a name",
+      "source": "car_name = \"Betabox\"\nprint(\"Car name:\", car_name)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run the program. Change the car's name and run it again.\n\n**Notice:** The name `car_name` stays the same even when you give it a different value."
+    },
+    {
+      "id": "personal-name",
+      "type": "python",
+      "title": "Your turn: Make it personal",
+      "source": "# Create student_name and display it.",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Create a variable named `student_name` containing your name. Display it with `print()`."
+    },
+    {
+      "id": "migrated-016",
+      "type": "heading",
+      "level": 2,
+      "content": "Different Kinds of Information"
+    },
+    {
+      "id": "migrated-017",
+      "type": "text",
+      "content": "Not all information is the same.\n\nA robot's name is text. Its speed might be a whole number. A sensor measurement might include decimals. Its readiness might be represented by a yes-or-no value.\n\nPython recognizes these differences using something called **data types**.\n\nLet's explore four common types you'll encounter throughout the course."
+    },
+    {
+      "id": "migrated-018",
+      "type": "heading",
+      "level": 3,
+      "content": "Strings: Text"
+    },
+    {
+      "id": "migrated-019",
+      "type": "text",
+      "content": "A string is a piece of text.\n\nIn Python, strings are represented by the type `str`.\n\nFor example:"
+    },
+    {
+      "id": "migrated-020",
+      "type": "code",
+      "language": "text",
+      "source": "car_name = \"Betabox\"\n"
+    },
+    {
+      "id": "migrated-021",
+      "type": "text",
+      "content": "Strings are written inside quotation marks. They can contain letters, numbers, spaces, and other characters.\n\nYou might use strings to store names, messages, or descriptions."
+    },
+    {
+      "id": "migrated-022",
+      "type": "heading",
+      "level": 3,
+      "content": "Integers: Whole Numbers"
+    },
+    {
+      "id": "migrated-023",
+      "type": "text",
+      "content": "An integer is a whole number without a decimal part.\n\nPython calls this type `int`.\n\nFor example:"
+    },
+    {
+      "id": "migrated-024",
+      "type": "code",
+      "language": "text",
+      "source": "speed = 50\n"
+    },
+    {
+      "id": "migrated-025",
+      "type": "text",
+      "content": "Integers are useful for counting, keeping scores, recording whole-number settings, and many other tasks."
+    },
+    {
+      "id": "migrated-026",
+      "type": "heading",
+      "level": 3,
+      "content": "Floats: Decimal Numbers"
+    },
+    {
+      "id": "migrated-027",
+      "type": "text",
+      "content": "A float is a number that can represent a fractional value, such as a number written with a decimal point.\n\nPython calls this type `float`.\n\nFor example:"
+    },
+    {
+      "id": "migrated-028",
+      "type": "code",
+      "language": "text",
+      "source": "distance = 25.5\n"
+    },
+    {
+      "id": "migrated-029",
+      "type": "text",
+      "content": "Floats are useful when a measurement needs more precision than a whole number.\n\nA robot might measure a distance of 25.5 centimeters, for instance, rather than exactly 25 or 26."
+    },
+    {
+      "id": "migrated-030",
+      "type": "heading",
+      "level": 3,
+      "content": "Booleans: True or False"
+    },
+    {
+      "id": "migrated-031",
+      "type": "text",
+      "content": "Sometimes a program needs to remember whether something is true.\n\nIs the robot ready?\n\nHas an obstacle been detected?\n\nIs a particular feature enabled?\n\nPython uses the Boolean type, called `bool`, for this information.\n\nFor example:"
+    },
+    {
+      "id": "migrated-032",
+      "type": "code",
+      "language": "text",
+      "source": "ready = True\n"
+    },
+    {
+      "id": "migrated-033",
+      "type": "text",
+      "content": "A Boolean can have one of two values:\n\n`True` or `False`\n\nNotice the capital letters and the absence of quotation marks.\n\nThe value `True` is different from the string `\"True\"`.\n\nOne is a Boolean, while the other is ordinary text.\n\nThis distinction will become especially important when you begin writing programs that make decisions."
+    },
+    {
+      "id": "different-values",
+      "type": "python",
+      "title": "Try it 2: Explore different values",
+      "source": "car_name = \"Betabox\"\nspeed = 50\ndistance = 25.5\nready = True\n\nprint(\"Name:\", car_name)\nprint(\"Speed:\", speed)\nprint(\"Distance:\", distance)\nprint(\"Ready:\", ready)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 10,
+      "instructions": "Run the program. Change one value and run it again.\n\n**Look for:** Which values have quotation marks? Which ones don't?"
+    },
+    {
+      "id": "migrated-034",
+      "type": "heading",
+      "level": 2,
+      "content": "How Does Python Know the Type?"
+    },
+    {
+      "id": "migrated-035",
+      "type": "text",
+      "content": "You don't usually have to tell Python what type of information you're storing.\n\nPython determines the type from the value you assign.\n\nBut what if you want to check?\n\nPython provides a built-in function called `type()`.\n\nFor example:"
+    },
+    {
+      "id": "migrated-036",
+      "type": "code",
+      "language": "text",
+      "source": "speed = 50\nprint(type(speed))\n"
+    },
+    {
+      "id": "migrated-037",
+      "type": "text",
+      "content": "Python reports that the value is an integer.\n\nIf you changed the value to `50.5`, Python would recognize it as a float instead.\n\nThis is useful when debugging because different types of information don't always behave the same way.\n\nRemember how adding numbers produced a calculation in Lesson 1, while adding strings joined the text together?\n\nData types help explain why that happens."
+    },
+    {
+      "id": "inspect-types",
+      "type": "python",
+      "title": "Experiment: Ask Python what type it is",
+      "source": "car_name = \"Betabox\"\nspeed = 50\ndistance = 25.5\nready = True\n\nprint(\"car_name:\", type(car_name))\nprint(\"speed:\", type(speed))\nprint(\"distance:\", type(distance))\nprint(\"ready:\", type(ready))",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 10,
+      "instructions": "Run the program to inspect each type. Then change `speed` to `50.5` in this editor and run again.\n\n**Extra experiment:** Change `ready` from `True` to `\"True\"`. What changes?"
+    },
+    {
+      "id": "migrated-038",
+      "type": "heading",
+      "level": 2,
+      "content": "Variables Can Change"
+    },
+    {
+      "id": "migrated-039",
+      "type": "text",
+      "content": "Here's one of the most useful things about variables: **their values can change while a program runs.**\n\nImagine you're keeping track of your robot's planned speed.\n\nAt first, you might write:"
+    },
+    {
+      "id": "migrated-040",
+      "type": "code",
+      "language": "text",
+      "source": "speed = 20\n"
+    },
+    {
+      "id": "migrated-041",
+      "type": "text",
+      "content": "Later, you decide to increase the speed:"
+    },
+    {
+      "id": "migrated-042",
+      "type": "code",
+      "language": "text",
+      "source": "speed = 40\n"
+    },
+    {
+      "id": "migrated-043",
+      "type": "text",
+      "content": "The second instruction assigns a new value to the same variable.\n\nNow, when your program uses `speed`, it gets `40`.\n\nThe name hasn't changed. Only the information associated with it has changed.\n\nThis is called **reassignment**."
+    },
+    {
+      "id": "migrated-044",
+      "type": "heading",
+      "level": 3,
+      "content": "Why Changing Values Matters"
+    },
+    {
+      "id": "migrated-045",
+      "type": "text",
+      "content": "Imagine a robot that measures the distance to an obstacle.\n\nAt one moment, the distance might be 100 centimeters.\n\nA little later, it might be 60 centimeters.\n\nEventually, it could be just 15 centimeters.\n\nIf the robot's program stores the latest measurement in a variable, it can work with changing information rather than relying on a fixed number.\n\nThis is one of the foundations of responsive programming.\n\nLater, you'll use changing values to help your car react to the world around it."
+    },
+    {
+      "id": "migrated-046",
+      "type": "heading",
+      "level": 3,
+      "content": "Variables and Independent Programs"
+    },
+    {
+      "id": "migrated-047",
+      "type": "text",
+      "content": "Each editor on this page runs as a separate Python program. Python remembers variables while that program is running, but a new run starts fresh.\n\nDefine a variable before you use it in the same editor. Changing the text of a program does not change its output until you run it again."
+    },
+    {
+      "id": "reassign-speed",
+      "type": "python",
+      "title": "Try it 3: Give a variable a new value",
+      "source": "speed = 20\nprint(\"First speed:\", speed)\n\nspeed = 40\nprint(\"Updated speed:\", speed)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Predict what the program will display. Then run it.\n\nChange the final assignment to another number and try again."
+    },
+    {
+      "id": "changing-count",
+      "type": "python",
+      "title": "Experiment: A value that changes within a program",
+      "source": "count = 1\nprint(\"Starting count:\", count)\n\ncount = count + 1\nprint(\"Current count:\", count)\n\ncount = count + 1\nprint(\"Current count:\", count)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 9,
+      "instructions": "Predict the three outputs. Run the program, then run it again.\n\nNotice that the count starts at 1 on every run. Add another update and print statement to make the count reach 4 within one run."
+    },
+    {
+      "id": "migrated-048",
+      "type": "heading",
+      "level": 2,
+      "content": "Using Variables in Calculations"
+    },
+    {
+      "id": "migrated-049",
+      "type": "text",
+      "content": "Variables can do much more than hold information.\n\nYou can use them in mathematical expressions, just like numbers.\n\nSuppose you're planning a fictional robot mission.\n\nYou know the distance of the route and the speed you want to use.\n\nYou could write:"
+    },
+    {
+      "id": "migrated-050",
+      "type": "code",
+      "language": "text",
+      "source": "distance = 10\nspeed = 2\n"
+    },
+    {
+      "id": "migrated-051",
+      "type": "text",
+      "content": "These values represent a distance of 10 meters and a speed of 2 meters per second.\n\nTo calculate the time needed to travel that distance at a constant speed, divide distance by speed:"
+    },
+    {
+      "id": "migrated-052",
+      "type": "code",
+      "language": "text",
+      "source": "travel_time = distance / speed\n"
+    },
+    {
+      "id": "migrated-053",
+      "type": "text",
+      "content": "Now the variable `travel_time` stores the result.\n\nIn this example, the calculation gives 5 seconds.\n\nThis works because Python looks up the values of `distance` and `speed`, performs the calculation, and assigns the result to `travel_time`.\n\nIf either value changes, you can run the calculation again to produce a new result.\n\nYou can even store the results of more complicated expressions.\n\nThis is useful because meaningful variable names make calculations easier to read and understand.\n\n**Important:** The example above is a simplified calculation for planning a mission. Real robot movement depends on factors such as motor performance, the surface, and the robot's hardware."
+    },
+    {
+      "id": "travel-time",
+      "type": "python",
+      "title": "Try it 4: Calculate with named values",
+      "source": "distance_m = 12.5\nspeed_m_s = 2.5\n\ntravel_time_s = distance_m / speed_m_s\nprint(\"Travel time (seconds):\", travel_time_s)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "This fictional mission travels a distance in meters at a constant speed in meters per second. Predict the travel time, then run the program.\n\nTry different positive values for `distance_m` and `speed_m_s`. Keep `speed_m_s` greater than zero."
+    },
+    {
+      "id": "migrated-054",
+      "type": "heading",
+      "level": 2,
+      "content": "Updating a Variable Using Its Own Value"
+    },
+    {
+      "id": "migrated-055",
+      "type": "text",
+      "content": "There's another useful way to change a variable.\n\nConsider a game in which your robot earns points for completing tasks.\n\nAt the beginning, you have 10 points:"
+    },
+    {
+      "id": "migrated-056",
+      "type": "code",
+      "language": "text",
+      "source": "score = 10\n"
+    },
+    {
+      "id": "migrated-057",
+      "type": "text",
+      "content": "Then you earn 5 more:"
+    },
+    {
+      "id": "migrated-058",
+      "type": "code",
+      "language": "text",
+      "source": "score = score + 5\n"
+    },
+    {
+      "id": "migrated-059",
+      "type": "text",
+      "content": "At first, that instruction might look strange.\n\nHow can something equal itself plus five?\n\nRemember that Python uses `=` for assignment, not for stating a mathematical equality.\n\nPython follows these steps:"
+    },
+    {
+      "id": "migrated-060",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Find the current value stored in `score`.",
+        "Add 5 to that value.",
+        "Store the result back in `score`."
+      ]
+    },
+    {
+      "id": "migrated-061",
+      "type": "text",
+      "content": "Now the variable contains 15.\n\nThe same technique works for counting completed tasks, updating measurements, and keeping track of changing information.\n\nYou'll use it again when learning about loops."
+    },
+    {
+      "id": "update-score",
+      "type": "python",
+      "title": "Experiment: Update a score",
+      "source": "score = 10\nscore = score + 5\nscore = score + 2\n\nprint(\"Final score:\", score)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Predict the final score before running this program. Then change the starting score and the number of bonus points."
+    },
+    {
+      "id": "migrated-062",
+      "type": "heading",
+      "level": 2,
+      "content": "Displaying Information Clearly"
+    },
+    {
+      "id": "migrated-063",
+      "type": "text",
+      "content": "When a program becomes more complicated, simply printing numbers isn't always enough.\n\nImagine seeing this output:\n\n50\n\n25.5\n\nTrue\n\nWhat does each value represent?\n\nIt might be difficult to tell.\n\nOne easy solution is to display a description alongside each variable.\n\nFor example:"
+    },
+    {
+      "id": "migrated-064",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Speed:\", speed)\n"
+    },
+    {
+      "id": "migrated-065",
+      "type": "text",
+      "content": "Python displays the label and the variable's current value.\n\nYou can do the same for distance, readiness, and other information.\n\nClear output helps other people understand your program and makes debugging much easier.\n\nLater, when you begin reading actual sensor data, descriptive messages will help you understand what your car is detecting."
+    },
+    {
+      "id": "migrated-066",
+      "type": "heading",
+      "level": 2,
+      "content": "Choosing Good Variable Names"
+    },
+    {
+      "id": "migrated-067",
+      "type": "text",
+      "content": "A variable name should help explain the information it represents.\n\nConsider these two examples:"
+    },
+    {
+      "id": "migrated-068",
+      "type": "code",
+      "language": "text",
+      "source": "x = 25\ndistance = 25\n"
+    },
+    {
+      "id": "migrated-069",
+      "type": "text",
+      "content": "Both are valid Python instructions.\n\nBut which one tells you more about the meaning of the number?\n\nThe name `distance` is more descriptive.\n\nGood variable names make programs easier to read, understand, and maintain.\n\nThis becomes increasingly important as your programs grow."
+    },
+    {
+      "id": "migrated-070",
+      "type": "heading",
+      "level": 3,
+      "content": "Rules for Variable Names"
+    },
+    {
+      "id": "migrated-071",
+      "type": "text",
+      "content": "Python has some rules about variable names."
+    },
+    {
+      "id": "migrated-072",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Names can contain letters, numbers, and underscores.",
+        "Names cannot begin with a number.",
+        "Names cannot contain spaces.",
+        "Names are case-sensitive.",
+        "Names cannot be Python reserved keywords."
+      ]
+    },
+    {
+      "id": "migrated-073",
+      "type": "text",
+      "content": "For example, `car_name` and `battery_voltage` are valid names.\n\nBut `car name` is invalid because it contains a space.\n\nAnd `2speed` is invalid because it begins with a number."
+    },
+    {
+      "id": "migrated-074",
+      "type": "heading",
+      "level": 3,
+      "content": "What Is Snake Case?"
+    },
+    {
+      "id": "migrated-075",
+      "type": "text",
+      "content": "Python programmers commonly use a naming style called **snake\\_case**.\n\nIn snake case, words are written in lowercase and separated by underscores.\n\nExamples include:"
+    },
+    {
+      "id": "migrated-076",
+      "type": "code",
+      "language": "text",
+      "source": "car_name\nsensor_distance\nbattery_voltage\n"
+    },
+    {
+      "id": "migrated-077",
+      "type": "text",
+      "content": "The underscores make multiword names easier to read.\n\nWe'll use this style throughout our Betabox lessons."
+    },
+    {
+      "id": "migrated-078",
+      "type": "heading",
+      "level": 3,
+      "content": "Capitalization Matters"
+    },
+    {
+      "id": "migrated-079",
+      "type": "text",
+      "content": "Python treats uppercase and lowercase letters as different.\n\nFor example:"
+    },
+    {
+      "id": "migrated-080",
+      "type": "code",
+      "language": "text",
+      "source": "speed\n"
+    },
+    {
+      "id": "migrated-081",
+      "type": "text",
+      "content": "and"
+    },
+    {
+      "id": "migrated-082",
+      "type": "code",
+      "language": "text",
+      "source": "Speed\n"
+    },
+    {
+      "id": "migrated-083",
+      "type": "text",
+      "content": "are two different variable names.\n\nIf you create one but accidentally use the other, Python may report a `NameError`.\n\nConsistent naming can prevent many frustrating mistakes."
+    },
+    {
+      "id": "readable-names",
+      "type": "python",
+      "title": "Try it 5: Choose readable names",
+      "source": "battery_level = 85\nobstacle_detected = False\n\nprint(\"Battery level:\", battery_level)\nprint(\"Obstacle detected:\", obstacle_detected)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Run this example, then add another clearly named variable of your own. Print it with a useful label.\n\nUse lowercase names and underscores, such as `battery_level`."
+    },
+    {
+      "id": "migrated-084",
+      "type": "heading",
+      "level": 2,
+      "content": "Debugging Variables"
+    },
+    {
+      "id": "migrated-085",
+      "type": "text",
+      "content": "As you experiment, you'll occasionally use a name that Python doesn't recognize or write an assignment incorrectly.\n\nThat's normal.\n\nHere are two mistakes to watch for."
+    },
+    {
+      "id": "migrated-086",
+      "type": "heading",
+      "level": 3,
+      "content": "Invalid Variable Names"
+    },
+    {
+      "id": "migrated-087",
+      "type": "text",
+      "content": "If you write:"
+    },
+    {
+      "id": "migrated-088",
+      "type": "code",
+      "language": "text",
+      "source": "car name = \"Betabox\"\n"
+    },
+    {
+      "id": "migrated-089",
+      "type": "text",
+      "content": "Python will report a syntax error because variable names can't contain spaces.\n\nChanging the name to `car_name` fixes the problem."
+    },
+    {
+      "id": "migrated-090",
+      "type": "heading",
+      "level": 3,
+      "content": "Using a Name That Doesn't Exist"
+    },
+    {
+      "id": "migrated-091",
+      "type": "text",
+      "content": "Suppose you've created:"
+    },
+    {
+      "id": "migrated-092",
+      "type": "code",
+      "language": "text",
+      "source": "battery_level = 85\n"
+    },
+    {
+      "id": "migrated-093",
+      "type": "text",
+      "content": "But later you try to display:"
+    },
+    {
+      "id": "migrated-094",
+      "type": "code",
+      "language": "text",
+      "source": "print(battery)\n"
+    },
+    {
+      "id": "migrated-095",
+      "type": "text",
+      "content": "Python doesn't automatically know that `battery` is supposed to refer to `battery_level`.\n\nIt may report a `NameError` because that name hasn't been defined.\n\nTo fix it, you need to use the correct variable name.\n\nWhen debugging, check spelling, capitalization, and whether the variable was created before being used."
+    },
+    {
+      "id": "migrated-098",
+      "type": "challenge",
+      "title": "Debugging lab: Repair variable names",
+      "instructions": "The program contains three challenges. Each faulty line is commented out so the program runs normally.\n\nFor each challenge:",
+      "blocks": [
+        {
+          "id": "migrated-096",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Remove the `#` and space from one faulty code line, not the explanatory comment.",
+            "Run the program to see the error.",
+            "Fix the name or spelling so it works.",
+            "Repeat with the next challenge."
+          ]
+        },
+        {
+          "id": "migrated-097",
+          "type": "text",
+          "content": "**Tip:** Check spaces, leading digits, capitalization, and whether a variable was created before it was used."
+        },
+        {
+          "id": "debug-variable-names",
+          "type": "python",
+          "source": "# BUG 1: Variable names cannot contain spaces.\n# car name = \"Betabox\"\n\n# BUG 2: Variable names cannot start with a digit.\n# 2speed = 50\n\n# BUG 3: Use the same capitalization as the defined variable.\nrobot_name = \"Betabox\"\n# print(Robot_name)",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 10
+        }
+      ]
+    },
+    {
+      "id": "migrated-099",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Variables Matter for Your Robot"
+    },
+    {
+      "id": "migrated-100",
+      "type": "text",
+      "content": "You might be wondering why we're spending so much time learning to store information when our goal is to program a robotic car.\n\nIt's because almost everything an interesting robot does involves information.\n\nA robot might need to remember its current speed, the latest distance measurement, whether an obstacle has been detected, or what action it should perform next.\n\nVariables allow that information to be represented and updated inside a program.\n\nThe next step is teaching the program to make decisions using those values.\n\nSoon, you'll be able to combine variables with comparisons and conditions to create programs that behave differently depending on what's happening around them.\n\nBut first, let's practice!"
+    },
+    {
+      "id": "migrated-101",
+      "type": "heading",
+      "level": 2,
+      "content": "Time to Experiment!"
+    },
+    {
+      "id": "migrated-102",
+      "type": "text",
+      "content": "You've practiced creating variables, checking data types, updating values, calculating results, and debugging names. Now combine those skills in a small program for an imaginary car mission.\n\nDon't worry about making everything perfect on the first attempt. Experiment with different values, predict what will happen, and use the results to improve your code."
+    },
+    {
+      "id": "migrated-105",
+      "type": "challenge",
+      "title": "Your challenge: Car Mission Data",
+      "instructions": "Create a small program that records information for an **imaginary** car mission. This is a planning exercise, not a command to the physical robot.\n\nYour program should:",
+      "blocks": [
+        {
+          "id": "migrated-103",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Create `car_name` as a string.",
+            "Create `speed` as a positive number representing meters per second.",
+            "Create `distance` as a positive number representing meters.",
+            "Create `ready` as a Boolean (`True` or `False`).",
+            "Calculate `travel_time = distance / speed`.",
+            "Display all five values using clear labels."
+          ]
+        },
+        {
+          "id": "migrated-104",
+          "type": "text",
+          "content": "**Extra challenge:** Add another named value, such as `battery_level`, and update it once before displaying it.\n\nKeep `speed` greater than zero."
+        },
+        {
+          "id": "car-mission-data",
+          "type": "python",
+          "source": "# Your Car Mission Data program goes here.\n# Write your own variables, calculation, and print() statements below.",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 4
+        }
+      ]
+    },
+    {
+      "id": "migrated-106",
+      "type": "heading",
+      "level": 3,
+      "content": "Final check"
+    },
+    {
+      "id": "migrated-107",
+      "type": "text",
+      "content": "Run each completed exercise again and make sure it produces the expected output without unexpected errors. Check that any debugging lines you enabled are fixed, and that your mission program displays all five values."
+    },
+    {
+      "id": "migrated-108",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect."
+    },
+    {
+      "id": "migrated-109",
+      "type": "text",
+      "content": "Now that you've experimented with variables in the editors on this page, think about what you discovered.\n\n**Reflection 1: Changing Values**\n\nWhat happened as the count was updated within one run? What happened when you ran the entire program again? Why?\n\n**Reflection 2: Different Data Types**\n\nWhat did you discover when using `type()`? How did changing a value affect the type Python reported?\n\n**Reflection 3: Debugging Names**\n\nWhich variable naming mistake did you find most interesting or challenging? How did you correct it?\n\n**Reflection 4: Your Car Mission**\n\nWhat information did you store in your mission program? What estimated travel time did your program calculate?\n\n**Reflection 5: Thinking Ahead**\n\nImagine your robot is driving toward an obstacle. What information might it need to store and update to decide when to stop?"
+    },
+    {
+      "id": "migrated-110",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "migrated-111",
+      "type": "text",
+      "content": "Congratulations! You now know how to use variables to make your Python programs more flexible.\n\nYou've learned how to store information, work with different data types, update values, perform calculations, and choose names that make your code easier to understand.\n\nIn **Lesson 3: Comparisons and Decisions**, you'll discover how Python can compare information and choose what to do based on the results.\n\nYou'll be taking another important step toward programming a robot that can respond to its surroundings.\n\nReady to continue? Head to Lesson 3!"
+    }
+  ]
+}

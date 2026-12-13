@@ -1,0 +1,759 @@
+{
+  "id": "imports",
+  "blocks": [
+    {
+      "id": "migrated-001",
+      "type": "text",
+      "content": "Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before running an example, then change the code and test your predictions. Each editor is a separate program and starts fresh each time you run it. Your changes are not saved automatically yet."
+    },
+    {
+      "id": "migrated-002",
+      "type": "heading",
+      "level": 2,
+      "content": "Expanding Your Programming Toolbox"
+    },
+    {
+      "id": "migrated-003",
+      "type": "text",
+      "content": "Throughout this unit, you've learned how to write instructions, store information, make decisions, create functions, repeat tasks, and organize collections of information.\n\nBut what happens when you need your program to do something more complicated?\n\nImagine you want to work with a camera, communicate with a sensor, or control a robot's motors.\n\nWriting all the code needed to perform these tasks from scratch would take a lot of time.\n\nFortunately, Python allows you to use tools that other programmers have already created.\n\nIn this lesson, you'll discover how to access these tools using imports, modules, and libraries.\n\n**Your goals for this lesson**\n\nBy the end, you'll be able to:"
+    },
+    {
+      "id": "migrated-004",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Understand what modules and libraries provide.",
+        "Import modules into your Python programs.",
+        "Access functions and values from imported modules.",
+        "Import specific tools from a module.",
+        "Recognize different import styles.",
+        "Understand how imports work in independent Python editors.",
+        "Recognize the library you'll use to program your Betabox car."
+      ]
+    },
+    {
+      "id": "migrated-005",
+      "type": "text",
+      "content": "You won't need your physical robot for this lesson."
+    },
+    {
+      "id": "migrated-006",
+      "type": "heading",
+      "level": 2,
+      "content": "Python Has More Tools Than You Think"
+    },
+    {
+      "id": "migrated-007",
+      "type": "text",
+      "content": "You've already used several functions that come with Python.\n\nThese include:"
+    },
+    {
+      "id": "migrated-008",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`print()` to display information.",
+        "`len()` to determine length.",
+        "`type()` to identify data types.",
+        "`abs()` to calculate absolute values.",
+        "`round()` to round numbers."
+      ]
+    },
+    {
+      "id": "migrated-009",
+      "type": "text",
+      "content": "These are called built-in functions because Python makes them available automatically.\n\nHowever, Python contains many additional tools that aren't automatically available by name when you begin writing a program.\n\nThese tools are organized into modules."
+    },
+    {
+      "id": "migrated-010",
+      "type": "heading",
+      "level": 2,
+      "content": "What Is a Module?"
+    },
+    {
+      "id": "migrated-011",
+      "type": "text",
+      "content": "A module is a unit of Python code that provides functions, values, and other tools your program can use.\n\nThink of a module as a toolbox designed for a particular kind of work.\n\nJust as a mechanical toolbox might contain screwdrivers, wrenches, and pliers, a Python module might contain several functions designed for related tasks.\n\nFor example, Python includes a module called `math`.\n\nThe `math` module provides tools for performing mathematical operations beyond basic addition, subtraction, multiplication, and division.\n\nOther modules provide tools for working with dates, generating random numbers, and performing many additional tasks.\n\nBefore we can use the tools inside a module, we need to tell Python that our program needs them.\n\nThis is called importing."
+    },
+    {
+      "id": "migrated-012",
+      "type": "heading",
+      "level": 2,
+      "content": "Importing a Module"
+    },
+    {
+      "id": "migrated-013",
+      "type": "text",
+      "content": "Python uses the `import` keyword to make a module available to your program.\n\nFor example:"
+    },
+    {
+      "id": "migrated-014",
+      "type": "code",
+      "language": "text",
+      "source": "import math\n"
+    },
+    {
+      "id": "migrated-015",
+      "type": "text",
+      "content": "This instruction makes the `math` module available under the name `math`.\n\nIf you run this instruction by itself, you won't see any output.\n\nThat's perfectly normal!\n\nPython has made the module available, but we haven't asked it to display anything yet.\n\nWe can now access the mathematical tools that the module provides."
+    },
+    {
+      "id": "import-math",
+      "type": "python",
+      "title": "Try it 1: Import your first module",
+      "source": "import math",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run this program. Does anything appear in the output? An import by itself does not display information."
+    },
+    {
+      "id": "migrated-016",
+      "type": "heading",
+      "level": 2,
+      "content": "Using Tools From a Module"
+    },
+    {
+      "id": "migrated-017",
+      "type": "text",
+      "content": "Imagine you want to calculate the square root of a number.\n\nThe square root of a number is a value that, when multiplied by itself, produces the original number.\n\nFor example, the square root of 64 is 8 because:\n\n8 × 8 = 64\n\nPython's `math` module contains a function called `sqrt()` that performs this calculation.\n\nOnce you've imported the module, you can use it like this:"
+    },
+    {
+      "id": "migrated-018",
+      "type": "code",
+      "language": "text",
+      "source": "import math\n\nanswer = math.sqrt(64)\n\nprint(answer)\n"
+    },
+    {
+      "id": "migrated-019",
+      "type": "text",
+      "content": "The output is:\n\n8.0\n\nNotice how the function call is written:"
+    },
+    {
+      "id": "migrated-020",
+      "type": "code",
+      "language": "text",
+      "source": "math.sqrt(64)\n"
+    },
+    {
+      "id": "migrated-021",
+      "type": "text",
+      "content": "The name `math` tells Python which module you want to use.\n\nThe period (`.`) connects the module to the tool you're accessing.\n\nThe name `sqrt` identifies the function, and the parentheses contain its argument.\n\nYou can read this instruction as:\n\nUse the square root function from the math module.\n\nThis way of accessing tools will appear frequently when you begin programming your robot."
+    },
+    {
+      "id": "square-root",
+      "type": "python",
+      "title": "Try it 2: Use an imported function",
+      "source": "import math\n\nprint(math.sqrt(81))",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run the example. Change the number to `121`, then `144`, and predict the result before each run. Notice that the import is included in this editor too."
+    },
+    {
+      "id": "migrated-022",
+      "type": "heading",
+      "level": 2,
+      "content": "One Module, Many Tools"
+    },
+    {
+      "id": "migrated-023",
+      "type": "text",
+      "content": "A module can provide many different functions.\n\nHere are three examples from Python's `math` module."
+    },
+    {
+      "id": "migrated-024",
+      "type": "table",
+      "headers": [
+        "**Function**",
+        "**Purpose**",
+        "**Example**",
+        "**Result**"
+      ],
+      "rows": [
+        [
+          "math.sqrt()",
+          "Calculates a square root",
+          "math.sqrt(36)",
+          "6.0"
+        ],
+        [
+          "math.floor()",
+          "Rounds down to an integer",
+          "math.floor(7.9)",
+          "7"
+        ],
+        [
+          "math.ceil()",
+          "Rounds up to an integer",
+          "math.ceil(7.1)",
+          "8"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-025",
+      "type": "text",
+      "content": "After importing `math`, you can access all three functions without importing the module again."
+    },
+    {
+      "id": "migrated-026",
+      "type": "code",
+      "language": "text",
+      "source": "import math\n\nprint(math.sqrt(9))\nprint(math.floor(5.7))\nprint(math.ceil(5.7))\n"
+    },
+    {
+      "id": "migrated-027",
+      "type": "text",
+      "content": "Each function performs a different task, but all three belong to the same module.\n\nYou don't need to memorize every function that a module provides.\n\nLearning how to discover and use the right tools is an important part of becoming a programmer."
+    },
+    {
+      "id": "migrated-029",
+      "type": "challenge",
+      "title": "Experiment: Explore the math toolbox",
+      "instructions": "Compare how `floor()` and `ceil()` handle the same number.",
+      "blocks": [
+        {
+          "id": "migrated-028",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Change `measurement` to `3.9`, then `3.0`.",
+            "Try `-3.2`. Predict both results before running.",
+            "Change `number` to another nonnegative number."
+          ]
+        },
+        {
+          "id": "math-toolbox",
+          "type": "python",
+          "source": "import math\n\nnumber = 49\nmeasurement = 6.4\n\nprint(\"Square root:\", math.sqrt(number))\nprint(\"Floor:\", math.floor(measurement))\nprint(\"Ceiling:\", math.ceil(measurement))",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 9
+        }
+      ]
+    },
+    {
+      "id": "migrated-030",
+      "type": "heading",
+      "level": 2,
+      "content": "Modules Can Provide Values Too"
+    },
+    {
+      "id": "migrated-031",
+      "type": "text",
+      "content": "Modules don't just contain functions. They can also provide useful values.\n\nFor example, the `math` module contains an approximation of the mathematical constant pi (π).\n\nYou can access it using:"
+    },
+    {
+      "id": "migrated-032",
+      "type": "code",
+      "language": "text",
+      "source": "import math\n\nprint(math.pi)\n"
+    },
+    {
+      "id": "migrated-033",
+      "type": "text",
+      "content": "The output begins with:\n\n3.141592653589793\n\nNotice that `math.pi` doesn't have parentheses.\n\nThat's because `pi` is a value rather than a function.\n\nCompare these two expressions:"
+    },
+    {
+      "id": "migrated-034",
+      "type": "code",
+      "language": "text",
+      "source": "math.sqrt(25)\nmath.pi\n"
+    },
+    {
+      "id": "migrated-035",
+      "type": "text",
+      "content": "The first calls a function.\n\nThe second accesses a value.\n\nRecognizing this distinction will help you understand other Python modules and libraries."
+    },
+    {
+      "id": "migrated-036",
+      "type": "heading",
+      "level": 3,
+      "content": "Combining Module Values With Calculations"
+    },
+    {
+      "id": "migrated-037",
+      "type": "text",
+      "content": "Once you've accessed a value from a module, you can use it in your program just like other values.\n\nFor example, the circumference of a circle can be calculated by multiplying its diameter by pi."
+    },
+    {
+      "id": "migrated-038",
+      "type": "code",
+      "language": "text",
+      "source": "import math\n\ndiameter = 10\n\ncircumference = math.pi * diameter\n\nprint(circumference)\n"
+    },
+    {
+      "id": "migrated-039",
+      "type": "text",
+      "content": "Python uses the value provided by the `math` module to perform the calculation.\n\nThis saves us from having to type an approximation of pi ourselves.\n\nYou'll use a similar approach in your final challenge to calculate the area of a circle."
+    },
+    {
+      "id": "circumference",
+      "type": "python",
+      "title": "Try it 3: Use a value from a module",
+      "source": "import math\n\ndiameter = 6\ncircumference = math.pi * diameter\n\nprint(\"Pi:\", math.pi)\nprint(\"Circumference:\", round(circumference, 2), \"cm\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Run the program to find the circumference of a circle. The diameter is measured in centimeters. Change the diameter to `12`, then double it and compare the results."
+    },
+    {
+      "id": "migrated-042",
+      "type": "challenge",
+      "title": "Your turn: Square root calculator",
+      "instructions": "Write your own code:",
+      "blocks": [
+        {
+          "id": "migrated-040",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Import `math`.",
+            "Store `81` in a variable named `number`.",
+            "Calculate its square root using `math.sqrt()` and save the result as `answer`.",
+            "Display `answer`."
+          ]
+        },
+        {
+          "id": "migrated-041",
+          "type": "text",
+          "content": "Your result should be `9.0`. Change `number` to `144` and check for `12.0`."
+        },
+        {
+          "id": "square-root-calculator",
+          "type": "python",
+          "source": "# Write your square root calculator here.",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 4
+        }
+      ]
+    },
+    {
+      "id": "migrated-043",
+      "type": "heading",
+      "level": 2,
+      "content": "Importing a Specific Tool"
+    },
+    {
+      "id": "migrated-044",
+      "type": "text",
+      "content": "Sometimes your program only needs one particular function from a module.\n\nInstead of importing the entire module under its name, Python allows you to make a specific tool available directly.\n\nFor example:"
+    },
+    {
+      "id": "migrated-045",
+      "type": "code",
+      "language": "text",
+      "source": "from math import sqrt\n\nprint(sqrt(49))\n"
+    },
+    {
+      "id": "migrated-046",
+      "type": "text",
+      "content": "The instruction `from math import sqrt` tells Python to make the `sqrt` function available directly.\n\nBecause we've imported the function by name, we can call `sqrt()` without writing `math.` first.\n\nBoth approaches accomplish the same calculation, but they make different names available in your program."
+    },
+    {
+      "id": "migrated-047",
+      "type": "heading",
+      "level": 3,
+      "content": "Comparing Import Styles"
+    },
+    {
+      "id": "migrated-048",
+      "type": "table",
+      "headers": [
+        "**Import instruction**",
+        "**Function call**"
+      ],
+      "rows": [
+        [
+          "import math",
+          "math.sqrt(49)"
+        ],
+        [
+          "from math import sqrt",
+          "sqrt(49)"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-049",
+      "type": "text",
+      "content": "Both styles are valid Python.\n\nImporting a module under its name makes it easy to see where a function comes from.\n\nImporting a specific function directly can make your code shorter when you only need a particular tool.\n\nThe important thing is to understand how your import statement affects the way you access that tool later."
+    },
+    {
+      "id": "direct-import",
+      "type": "python",
+      "title": "Try it 4: Import a specific function",
+      "source": "import math\nfrom math import sqrt\n\nnumber = 100\n\nprint(\"Module:\", math.sqrt(number))\nprint(\"Direct import:\", sqrt(number))",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Both calculations use the same starting value. Run the program and compare their results. Change `number` to `169`. Then add a third calculation using `sqrt()` directly with a different nonnegative argument."
+    },
+    {
+      "id": "import-names",
+      "type": "python",
+      "title": "Experiment: Know what you are importing",
+      "source": "import math\nfrom math import floor\n\nprint(math.ceil(4.2))\nprint(floor(4.2))",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Predict which names you can use after the two import statements. Run the program. Try changing the second import to `from math import ceil` and replacing the corresponding function call with `ceil(4.2)`."
+    },
+    {
+      "id": "migrated-050",
+      "type": "heading",
+      "level": 2,
+      "content": "Where Should Imports Go?"
+    },
+    {
+      "id": "migrated-051",
+      "type": "text",
+      "content": "Programmers usually place imports near the beginning of their programs.\n\nFor example:"
+    },
+    {
+      "id": "migrated-052",
+      "type": "code",
+      "language": "text",
+      "source": "import math\n\nnumber = 100\nresult = math.sqrt(number)\n\nprint(result)\n"
+    },
+    {
+      "id": "migrated-053",
+      "type": "text",
+      "content": "Organizing code this way makes it easy to see which modules a program depends on before reading the rest of its instructions.\n\nAs your programs become more advanced, you might see several import statements grouped together at the beginning.\n\nThese imports tell you which additional tools the program needs."
+    },
+    {
+      "id": "migrated-054",
+      "type": "heading",
+      "level": 2,
+      "content": "Import Once, Use Many Times"
+    },
+    {
+      "id": "migrated-055",
+      "type": "text",
+      "content": "You don't need to import a module every time you call one of its functions.\n\nOnce you've imported `math`, you can continue using its tools during the same program run.\n\nEach editor on this page runs as a separate Python program.\n\nEvery time you click Run Code, Python starts fresh. Imports, variables, and functions from another editor or earlier run are not available automatically. Include the necessary imports at the beginning of each editor that needs them. Within that editor, you can use the imported tools as many times as you like.\n\nIf Python reports that a module name isn't defined, check whether you've included the necessary import in that program."
+    },
+    {
+      "id": "migrated-056",
+      "type": "heading",
+      "level": 2,
+      "content": "Modules and Libraries"
+    },
+    {
+      "id": "migrated-057",
+      "type": "text",
+      "content": "You'll often hear programmers use the words module and library.\n\nAlthough these terms are related, they describe slightly different ideas.\n\n**Module**\n\nA unit of Python code that provides reusable functions, values, or other tools.\n\n**Library**\n\nA broader collection of reusable code that may contain multiple modules and other components.\n\nThink of a module as one toolbox and a library as a collection of toolboxes.\n\nPython comes with a large collection of modules called the **standard library**.\n\nThe `math` module is part of this collection.\n\nOther libraries can be installed separately to give Python additional capabilities.\n\nThese libraries can provide tools for:"
+    },
+    {
+      "id": "migrated-058",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Creating graphics and animations.",
+        "Processing images and video.",
+        "Working with large amounts of information.",
+        "Communicating with other computers.",
+        "Reading electronic sensors.",
+        "Controlling robotic hardware."
+      ]
+    },
+    {
+      "id": "migrated-059",
+      "type": "text",
+      "content": "Libraries are one of the reasons Python is used in so many different fields."
+    },
+    {
+      "id": "migrated-060",
+      "type": "heading",
+      "level": 2,
+      "content": "Meet the Betabox Robotics Library"
+    },
+    {
+      "id": "migrated-061",
+      "type": "text",
+      "content": "The Betabox platform includes a Python library designed specifically for programming your robot.\n\nIt's called `betabox_robotics`.\n\nThis library contains the tools that allow your Python programs to communicate with your car's hardware.\n\nSoon, you'll encounter this import statement:"
+    },
+    {
+      "id": "migrated-062",
+      "type": "code",
+      "language": "text",
+      "source": "from betabox_robotics import BetaboxCar\n"
+    },
+    {
+      "id": "migrated-063",
+      "type": "text",
+      "content": "You already know enough Python to understand what this instruction means.\n\nFrom the `betabox_robotics` library, import `BetaboxCar`.\n\n`BetaboxCar` provides the main programming interface you'll use to interact with your car.\n\nIn Unit 2, you'll use the library to perform tasks such as:"
+    },
+    {
+      "id": "migrated-064",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Driving forward and backward.",
+        "Adjusting the steering.",
+        "Measuring distances.",
+        "Reading sensor information.",
+        "Playing sounds.",
+        "Working with the camera."
+      ]
+    },
+    {
+      "id": "migrated-065",
+      "type": "text",
+      "content": "Instead of writing the complicated code needed to communicate with each electronic component, you'll use the tools provided by the library.\n\nThis allows you to concentrate on designing your robot's behavior.\n\nWe'll explore how to use `BetaboxCar` in Unit 2."
+    },
+    {
+      "id": "betabox-preview",
+      "type": "python",
+      "title": "Preview: Read a Betabox import",
+      "source": "# from betabox_robotics import BetaboxCar",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Identify the library name and the name being imported. This is a preview of Unit 2, not a hardware exercise. Leave the import commented out for now; hardware support in these editors will be introduced later."
+    },
+    {
+      "id": "migrated-066",
+      "type": "heading",
+      "level": 2,
+      "content": "Debugging Import Problems"
+    },
+    {
+      "id": "migrated-067",
+      "type": "text",
+      "content": "Sometimes Python reports an error when you try to use an imported tool.\n\nHere are two common errors to recognize."
+    },
+    {
+      "id": "migrated-068",
+      "type": "heading",
+      "level": 3,
+      "content": "NameError"
+    },
+    {
+      "id": "migrated-069",
+      "type": "text",
+      "content": "Suppose you try to run:"
+    },
+    {
+      "id": "migrated-070",
+      "type": "code",
+      "language": "text",
+      "source": "print(math.sqrt(36))\n"
+    },
+    {
+      "id": "migrated-071",
+      "type": "text",
+      "content": "If you haven't imported `math`, Python may report a `NameError`.\n\nPython doesn't recognize the name `math` because it hasn't been made available in your current program.\n\nAdding and running the appropriate import statement solves this problem.\n\nYou might also encounter this error if you've used one import style but written a function call that belongs to another."
+    },
+    {
+      "id": "migrated-072",
+      "type": "heading",
+      "level": 3,
+      "content": "ModuleNotFoundError"
+    },
+    {
+      "id": "migrated-073",
+      "type": "text",
+      "content": "Imagine you try to import a module that Python can't find.\n\nPython may report a `ModuleNotFoundError`.\n\nThis could happen because the module's name is misspelled or because the required library isn't installed in your Python environment.\n\nThe standard-library modules used in these activities already come with Python, so you do not need to install anything. The Betabox Robotics library will be explored in Unit 2."
+    },
+    {
+      "id": "migrated-074",
+      "type": "heading",
+      "level": 3,
+      "content": "A Helpful Debugging Strategy"
+    },
+    {
+      "id": "migrated-075",
+      "type": "text",
+      "content": "When an imported tool doesn't work, check:"
+    },
+    {
+      "id": "migrated-076",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Is the module name spelled correctly?",
+        "Have you executed the import statement?",
+        "Are you using the correct function name?",
+        "Does your function call match the import style?",
+        "Is the module available in your Python environment?"
+      ]
+    },
+    {
+      "id": "migrated-077",
+      "type": "text",
+      "content": "These checks can help you identify many common import problems."
+    },
+    {
+      "id": "missing-import",
+      "type": "python",
+      "title": "Debugging lab: Missing import",
+      "source": "# number = 49\n# answer = math.sqrt(number)\n# print(answer)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Remove the ` #  ` from all three Python lines. Run this editor and read the error. Repair the program so it calculates the square root of 49. Test with 64 as well. Your results should be `7.0` and `8.0`. Leave the corrected program in the editor. Each run starts fresh, so an import from a previous exercise will not hide the mistake."
+    },
+    {
+      "id": "wrong-import-name",
+      "type": "python",
+      "title": "Debugging lab: The wrong name",
+      "source": "# from math import sqrt\n# answer = math.sqrt(100)\n# print(answer)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Uncomment the three Python lines, run the program, and fix the mismatch between the import and function call. Keep the direct import style. The corrected program should display `10.0`."
+    },
+    {
+      "id": "migrated-078",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Libraries Matter for Robotics"
+    },
+    {
+      "id": "migrated-079",
+      "type": "text",
+      "content": "Imagine how much work would be required to program a robot without using any existing libraries.\n\nYou would need to understand how every electronic component communicates, how motors receive instructions, how sensors produce measurements, and how the camera captures images.\n\nLibraries make these complicated systems easier to work with by providing reusable interfaces.\n\nHiding unnecessary technical complexity behind simpler tools is an important programming concept called **abstraction**.\n\nWhen you begin programming your Betabox car, you'll benefit from abstraction every time you use a simple Python instruction to perform a complicated hardware action.\n\nYou'll be able to focus on what your robot should do rather than how every individual electronic component works."
+    },
+    {
+      "id": "migrated-080",
+      "type": "heading",
+      "level": 2,
+      "content": "Your final challenge: Circle Area Calculator"
+    },
+    {
+      "id": "migrated-081",
+      "type": "text",
+      "content": "You've experimented with imports, module functions and values, and different import styles. Now combine those skills to calculate the area of a circle."
+    },
+    {
+      "id": "migrated-086",
+      "type": "challenge",
+      "title": "Build your circle area calculator",
+      "instructions": "Create a program that reports the radius and area of a circle.",
+      "blocks": [
+        {
+          "id": "migrated-082",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Import `math`.",
+            "Create a variable named `radius` with the value `5`.",
+            "Calculate the area using `math.pi * radius * radius`.",
+            "Store the result in a variable named `area`.",
+            "Display both values with the labels `Radius:` and `Area:`."
+          ]
+        },
+        {
+          "id": "migrated-083",
+          "type": "text",
+          "content": "Treat the radius as centimeters and area as square centimeters. You may use `round(area, 2)` when displaying the result, but keep the original calculated value in `area`.\n\n**Test your program:**"
+        },
+        {
+          "id": "migrated-084",
+          "type": "table",
+          "headers": [
+            "Radius (cm)",
+            "Expected area (cm²)"
+          ],
+          "rows": [
+            [
+              "5",
+              "78.54"
+            ],
+            [
+              "2",
+              "12.57"
+            ],
+            [
+              "10",
+              "314.16"
+            ],
+            [
+              "0",
+              "0.00"
+            ]
+          ]
+        },
+        {
+          "id": "migrated-085",
+          "type": "text",
+          "content": "Compare the results for radii of 5 and 10. How much did the area change? Return the radius to `5` when you are done."
+        },
+        {
+          "id": "circle-area",
+          "type": "python",
+          "source": "# Write your circle area calculator here.",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 4
+        }
+      ]
+    },
+    {
+      "id": "migrated-087",
+      "type": "heading",
+      "level": 3,
+      "content": "Final check"
+    },
+    {
+      "id": "migrated-088",
+      "type": "text",
+      "content": "Make sure your square root calculator and circle area challenge work. Check that any debugging code you enabled has been repaired. Run each completed editor again and check for unexpected errors before moving on."
+    },
+    {
+      "id": "migrated-089",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect."
+    },
+    {
+      "id": "migrated-090",
+      "type": "text",
+      "content": "You've now experimented with importing additional tools into your Python programs.\n\nThink about what you discovered while completing the activities on this page.\n\n**Reflection 1: Expanding Your Toolbox**\n\nWhat is the difference between a built-in function and a function provided by a module?\n\n**Reflection 2: Import Styles**\n\nHow did the way you imported `sqrt()` affect the way you called it?\n\n**Reflection 3: Debugging Imports**\n\nWhat happened when you tried to use a module that hadn't been imported? How did you fix the problem?\n\n**Reflection 4: Your Circle Area Program**\n\nWhat happened to the calculated area when you doubled the radius? Why do you think this happened?\n\n**Reflection 5: Connecting to Robotics**\n\nHow do you think the Betabox Robotics library will make programming your car easier?"
+    },
+    {
+      "id": "migrated-091",
+      "type": "heading",
+      "level": 2,
+      "content": "Unit 1 Complete!"
+    },
+    {
+      "id": "migrated-092",
+      "type": "text",
+      "content": "Congratulations! You now know how to expand the capabilities of your Python programs using modules and libraries, and you've completed Python Fundamentals.\n\nThroughout this unit, you've learned how to:"
+    },
+    {
+      "id": "migrated-093",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Write and run Python code in Betabox Learn.",
+        "Store and update information using variables.",
+        "Perform calculations.",
+        "Make decisions using conditional statements.",
+        "Create reusable functions.",
+        "Repeat instructions using loops.",
+        "Organize and process collections of information.",
+        "Expand your programs using libraries."
+      ]
+    },
+    {
+      "id": "migrated-094",
+      "type": "text",
+      "content": "These skills are the foundation of everything you'll do with your Betabox car.\n\nIn Unit 2: Programming Your Car, you'll begin applying your knowledge to real hardware.\n\nYou'll learn how to communicate with your robot, control its movements, read its sensors, and eventually design programs that allow it to respond to its surroundings.\n\nYou've learned how to write Python programs.\n\nNow it's time to bring those programs to life!"
+    }
+  ]
+}

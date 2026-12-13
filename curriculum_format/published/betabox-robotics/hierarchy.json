@@ -1,0 +1,65 @@
+{
+  "id": "betabox-robotics",
+  "title": "Betabox Robotics Curriculum",
+  "description": "Learn programming and robotics with Betabox.",
+  "courses": [
+    {
+      "id": "robotics-with-python",
+      "slug": "robotics-with-python",
+      "title": "Robotics with Python",
+      "description": "Learn Python by programming a physical robot.",
+      "units": [
+        {
+          "id": "python-fundamentals",
+          "slug": "python",
+          "title": "Python Fundamentals",
+          "description": "Learn the building blocks of Python programming.",
+          "lessons": [
+            {
+              "id": "your-first-python-code",
+              "slug": "your-first-python-code",
+              "title": "Your First Python Code",
+              "description": "Write your first Python programs."
+            },
+            {
+              "id": "variables-and-values",
+              "slug": "variables-and-values",
+              "title": "Variables and Values",
+              "description": "Store and work with information."
+            },
+            {
+              "id": "comparisons-and-decisions",
+              "slug": "comparisons-and-decisions",
+              "title": "Comparisons and Decisions",
+              "description": "Teach your programs to make decisions."
+            },
+            {
+              "id": "functions",
+              "slug": "functions",
+              "title": "Functions, Arguments, and Return Values",
+              "description": "Create reusable blocks of code."
+            },
+            {
+              "id": "loops",
+              "slug": "loops",
+              "title": "Loops and Repetition",
+              "description": "Repeat instructions automatically."
+            },
+            {
+              "id": "lists",
+              "slug": "lists",
+              "title": "Lists and Collections",
+              "description": "Organize and work with collections of data."
+            },
+            {
+              "id": "imports",
+              "slug": "imports",
+              "title": "Imports and Libraries",
+              "description": "Extend Python with additional tools."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

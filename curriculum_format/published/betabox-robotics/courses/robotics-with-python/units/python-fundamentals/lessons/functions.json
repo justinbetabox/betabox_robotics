@@ -1,0 +1,881 @@
+{
+  "id": "functions",
+  "blocks": [
+    {
+      "id": "migrated-001",
+      "type": "text",
+      "content": "Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before running an example, then change the code and test your predictions. Each editor is a separate program: include all necessary function definitions and calls in the same editor. Your changes are not saved automatically yet."
+    },
+    {
+      "id": "migrated-002",
+      "type": "heading",
+      "level": 2,
+      "content": "Making Your Code Reusable"
+    },
+    {
+      "id": "migrated-003",
+      "type": "text",
+      "content": "Imagine you want your Betabox car to perform the same series of actions several times.\n\nYou could write the same instructions every time you need them, but your program would quickly become difficult to read and maintain.\n\nWhat if you could give those instructions a name and use that name whenever you needed them?\n\nThat's exactly what functions allow you to do!\n\nYou've already used several Python functions throughout this course. Now you'll learn more about how they work and how to create your own.\n\n**Your goals for this lesson**\n\nBy the end, you'll be able to:"
+    },
+    {
+      "id": "migrated-004",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Call Python functions.",
+        "Give functions information using arguments.",
+        "Work with multiple arguments.",
+        "Store and use returned values.",
+        "Define your own functions.",
+        "Understand the difference between parameters and arguments.",
+        "Combine functions with calculations and conditional statements."
+      ]
+    },
+    {
+      "id": "migrated-005",
+      "type": "text",
+      "content": "You won't need your physical robot for this lesson."
+    },
+    {
+      "id": "migrated-006",
+      "type": "heading",
+      "level": 2,
+      "content": "What Is a Function?"
+    },
+    {
+      "id": "migrated-007",
+      "type": "text",
+      "content": "A function is a reusable piece of code designed to perform a particular task.\n\nThink about a calculator. You give it some information, it performs a calculation, and it provides a result.\n\nFunctions can work in a similar way.\n\nA function might receive information, perform an action, return a result, or do a combination of these things.\n\nYou've already used one of Python's most common functions:"
+    },
+    {
+      "id": "migrated-008",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Hello!\")\n"
+    },
+    {
+      "id": "migrated-009",
+      "type": "text",
+      "content": "The `print()` function performs the task of displaying information.\n\nInstead of writing all the instructions necessary to display text yourself, you simply use a function that already knows how to do it.\n\nThis is one of the reasons functions are so useful. They allow you to focus on what you want your program to accomplish instead of repeatedly writing the instructions needed to accomplish it."
+    },
+    {
+      "id": "migrated-010",
+      "type": "heading",
+      "level": 2,
+      "content": "Calling a Function"
+    },
+    {
+      "id": "migrated-011",
+      "type": "text",
+      "content": "When you tell Python to execute a function, you are **calling** the function.\n\nConsider this example:"
+    },
+    {
+      "id": "migrated-012",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Mission ready!\")\n"
+    },
+    {
+      "id": "migrated-013",
+      "type": "text",
+      "content": "The function call contains three important parts:\n\n**Function name**\n\n`print` identifies the function you want to use.\n\n**Parentheses**\n\nThe parentheses contain the information you're giving to the function.\n\n**Arguments**\n\nThe string `\"Mission ready!\"` is the information being supplied to the function.\n\nWhen Python encounters this instruction, it calls the function and displays the message."
+    },
+    {
+      "id": "migrated-014",
+      "type": "heading",
+      "level": 2,
+      "content": "Giving Functions Information"
+    },
+    {
+      "id": "migrated-015",
+      "type": "text",
+      "content": "The information you supply when calling a function is called an **argument**.\n\nArguments allow the same function to work with different information.\n\nFor example:"
+    },
+    {
+      "id": "migrated-016",
+      "type": "code",
+      "language": "text",
+      "source": "print(\"Good morning!\")\nprint(\"Good afternoon!\")\nprint(\"Good evening!\")\n"
+    },
+    {
+      "id": "migrated-017",
+      "type": "text",
+      "content": "Each instruction calls the same function, but supplies a different argument.\n\nThe function performs the same general task each time, while the result depends on the information it receives."
+    },
+    {
+      "id": "migrated-018",
+      "type": "heading",
+      "level": 3,
+      "content": "Variables as Arguments"
+    },
+    {
+      "id": "migrated-019",
+      "type": "text",
+      "content": "Arguments don't have to be values written directly inside parentheses.\n\nYou can also use variables."
+    },
+    {
+      "id": "migrated-020",
+      "type": "code",
+      "language": "text",
+      "source": "robot_name = \"Explorer\"\n\nprint(robot_name)\n"
+    },
+    {
+      "id": "migrated-021",
+      "type": "text",
+      "content": "Python looks up the value stored in `robot_name` and passes that value to the function.\n\nThis will become especially useful when programming your car.\n\nInstead of always supplying a fixed speed to a movement command, you might store the speed in a variable and change it as your program runs."
+    },
+    {
+      "id": "migrated-022",
+      "type": "heading",
+      "level": 3,
+      "content": "Multiple Arguments"
+    },
+    {
+      "id": "migrated-023",
+      "type": "text",
+      "content": "Some functions accept more than one argument.\n\nArguments are separated by commas."
+    },
+    {
+      "id": "migrated-024",
+      "type": "code",
+      "language": "text",
+      "source": "robot_name = \"Explorer\"\nspeed = 30\n\nprint(\"Robot:\", robot_name, \"Speed:\", speed)\n"
+    },
+    {
+      "id": "migrated-025",
+      "type": "text",
+      "content": "In this example, `print()` receives four arguments.\n\nCombining arguments allows you to display information in a more descriptive and organized way."
+    },
+    {
+      "id": "migrated-026",
+      "type": "heading",
+      "level": 3,
+      "content": "Functions Without Arguments"
+    },
+    {
+      "id": "migrated-027",
+      "type": "text",
+      "content": "Not every function requires information.\n\nFor example:"
+    },
+    {
+      "id": "migrated-028",
+      "type": "code",
+      "language": "text",
+      "source": "print()\n"
+    },
+    {
+      "id": "migrated-029",
+      "type": "text",
+      "content": "This instruction displays a blank line.\n\nEven though no arguments are supplied, the parentheses are still necessary to call the function.\n\nDifferent functions have different requirements. Some need a specific number of arguments, while others can work with several arguments or none at all.\n\nLearning how to use a function includes learning what information it expects."
+    },
+    {
+      "id": "call-function",
+      "type": "python",
+      "title": "Try it 1: Call a function",
+      "source": "message = \"Mission ready!\"\nspeed = 30\n\nprint(message)\nprint()\nprint(\"Planned speed:\", speed)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Run the program. Change the message and speed, then run it again. Add a third argument to the last call, such as a unit or a short description.\n\nNotice what happens when `print()` receives no arguments."
+    },
+    {
+      "id": "migrated-030",
+      "type": "heading",
+      "level": 2,
+      "content": "Python's Built-In Functions"
+    },
+    {
+      "id": "migrated-031",
+      "type": "text",
+      "content": "Python includes many functions that are ready to use without any additional setup.\n\nThese are called **built-in functions**.\n\nHere are a few you've already used or will find helpful throughout this course."
+    },
+    {
+      "id": "migrated-032",
+      "type": "table",
+      "headers": [
+        "**Function**",
+        "**Purpose**",
+        "**Example**",
+        "**Result**"
+      ],
+      "rows": [
+        [
+          "print()",
+          "Displays information",
+          "print(\"Hello\")",
+          "Displays Hello"
+        ],
+        [
+          "type()",
+          "Identifies a value's data type",
+          "type(42)",
+          "<class 'int'>"
+        ],
+        [
+          "len()",
+          "Determines length",
+          "len(\"robot\")",
+          "5"
+        ],
+        [
+          "abs()",
+          "Finds a number's absolute value",
+          "abs(-12)",
+          "12"
+        ],
+        [
+          "round()",
+          "Rounds a number",
+          "round(7.8)",
+          "8"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-033",
+      "type": "text",
+      "content": "Each function performs a different task.\n\nRather than solving these problems from scratch every time, you can call a function that already knows how to solve them."
+    },
+    {
+      "id": "built-in-functions",
+      "type": "python",
+      "title": "Try it 2: Explore built-in functions",
+      "source": "print(len(\"car\"))\nprint(abs(-25))\nprint(round(8.2))",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 5,
+      "instructions": "Predict each result. Then run the program and change the arguments to test your predictions. Try a longer word, a positive number, and a decimal closer to the next whole number.\n\n**Reminder:** `len()` measures length, `abs()` gives magnitude without the sign, and `round()` rounds a number."
+    },
+    {
+      "id": "migrated-034",
+      "type": "heading",
+      "level": 2,
+      "content": "Understanding Return Values"
+    },
+    {
+      "id": "migrated-035",
+      "type": "text",
+      "content": "Some functions give information back to the program after performing their task.\n\nThis information is called a **return value**.\n\nConsider the following example:"
+    },
+    {
+      "id": "migrated-036",
+      "type": "code",
+      "language": "text",
+      "source": "name_length = len(\"Explorer\")\n"
+    },
+    {
+      "id": "migrated-037",
+      "type": "text",
+      "content": "The `len()` function counts the characters in the string and returns the number 8.\n\nPython then stores that returned value in `name_length`.\n\nWe can display it using another function:"
+    },
+    {
+      "id": "migrated-038",
+      "type": "code",
+      "language": "text",
+      "source": "print(name_length)\n"
+    },
+    {
+      "id": "migrated-039",
+      "type": "text",
+      "content": "The output is:\n\n8\n\nNotice that calling `len()` and displaying its result are two different actions.\n\nThe function provides information, and your program decides what to do with it."
+    },
+    {
+      "id": "migrated-040",
+      "type": "heading",
+      "level": 3,
+      "content": "Saving a Function's Result"
+    },
+    {
+      "id": "migrated-041",
+      "type": "text",
+      "content": "You'll frequently encounter this pattern in Python:"
+    },
+    {
+      "id": "migrated-042",
+      "type": "code",
+      "language": "text",
+      "source": "result = function(argument)\n"
+    },
+    {
+      "id": "migrated-043",
+      "type": "text",
+      "content": "The function runs using the information you provide, and its return value is assigned to a variable.\n\nSaving the result allows you to reuse it throughout your program.\n\nFor example, a future robot program could call a sensor function, store a distance measurement, and use that measurement to decide whether the car should continue moving."
+    },
+    {
+      "id": "migrated-044",
+      "type": "heading",
+      "level": 2,
+      "content": "Using Returned Values in Calculations"
+    },
+    {
+      "id": "migrated-045",
+      "type": "text",
+      "content": "A function's return value can be used just like any other compatible value.\n\nFor example:"
+    },
+    {
+      "id": "migrated-046",
+      "type": "code",
+      "language": "text",
+      "source": "word_length = len(\"robot\")\n\ntotal = word_length * 3\n\nprint(total)\n"
+    },
+    {
+      "id": "migrated-047",
+      "type": "text",
+      "content": "The function returns 5, which is stored in `word_length`.\n\nPython then multiplies that value by 3 and displays 15.\n\nYou can also use function calls directly inside expressions:"
+    },
+    {
+      "id": "migrated-048",
+      "type": "code",
+      "language": "text",
+      "source": "print(len(\"robot\") * 3)\n"
+    },
+    {
+      "id": "migrated-049",
+      "type": "text",
+      "content": "This produces the same result.\n\nStoring values in variables is often helpful when you want to reuse a result or make a program easier to understand."
+    },
+    {
+      "id": "reuse-result",
+      "type": "python",
+      "title": "Experiment: Save and reuse a result",
+      "source": "car_name = \"Scout\"\nname_length = len(car_name)\n\nprint(\"Name length:\", name_length)\nprint(\"Doubled length:\", name_length * 2)\nprint(\"Length plus 10:\", len(car_name) + 10)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Change the name and observe how all three outputs change. Replace the multiplier with another number.\n\nTry displaying the type of `name_length` using `type()`."
+    },
+    {
+      "id": "migrated-050",
+      "type": "heading",
+      "level": 2,
+      "content": "Using Functions to Make Decisions"
+    },
+    {
+      "id": "migrated-051",
+      "type": "text",
+      "content": "Functions can also work with the conditional statements you learned in Lesson 3.\n\nConsider this example:"
+    },
+    {
+      "id": "migrated-052",
+      "type": "code",
+      "language": "text",
+      "source": "robot_name = \"Explorer\"\n\nif len(robot_name) > 6:\n    print(\"That's a long robot name!\")\nelse:\n    print(\"That's a short robot name!\")\n"
+    },
+    {
+      "id": "migrated-053",
+      "type": "text",
+      "content": "Python calls `len()` to determine the number of characters in the name.\n\nIt then compares the returned value with 6 and chooses which message to display.\n\nNotice how several ideas from previous lessons work together:"
+    },
+    {
+      "id": "migrated-054",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Variables store information.",
+        "Functions process information.",
+        "Comparisons evaluate information.",
+        "Conditional statements determine what happens next."
+      ]
+    },
+    {
+      "id": "migrated-055",
+      "type": "text",
+      "content": "As you continue learning Python, you'll combine these building blocks to create increasingly capable programs."
+    },
+    {
+      "id": "function-decision",
+      "type": "python",
+      "title": "Try it 3: Use a function in a decision",
+      "source": "car_name = \"Scout\"\n\nif len(car_name) > 5:\n    print(\"Long name.\")\nelse:\n    print(\"Short name.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Test the names `Scout`, `Betabox`, and `Go`. Make both messages appear. What happens when the name has exactly five characters?"
+    },
+    {
+      "id": "migrated-056",
+      "type": "heading",
+      "level": 2,
+      "content": "Creating Your Own Functions"
+    },
+    {
+      "id": "migrated-057",
+      "type": "text",
+      "content": "Built-in functions are useful, but they can't perform every task you might need.\n\nFortunately, Python allows you to create your own functions.\n\nTo define a function, use the keyword `def`."
+    },
+    {
+      "id": "migrated-058",
+      "type": "code",
+      "language": "text",
+      "source": "def announce_start():\n    print(\"Preparing for launch.\")\n    print(\"Mission starting!\")\n"
+    },
+    {
+      "id": "migrated-059",
+      "type": "text",
+      "content": "You've just defined a function named `announce_start`.\n\nLet's look at its structure.\n\n**The `def` keyword**\n\nThis tells Python that you're creating a function.\n\n**The function name**\n\nThis is the name you'll use whenever you want to call the function.\n\n**Parentheses**\n\nThese contain any parameters that the function requires.\n\n**The colon**\n\nThis marks the beginning of the function's body.\n\n**The indented instructions**\n\nThese are the instructions Python executes when the function is called."
+    },
+    {
+      "id": "migrated-060",
+      "type": "heading",
+      "level": 3,
+      "content": "Defining Versus Calling"
+    },
+    {
+      "id": "migrated-061",
+      "type": "text",
+      "content": "An important detail is that defining a function does not immediately execute the instructions inside it.\n\nDefining the function tells Python what it should do when the function is called.\n\nTo execute the instructions, you need to write:"
+    },
+    {
+      "id": "migrated-062",
+      "type": "code",
+      "language": "text",
+      "source": "announce_start()\n"
+    },
+    {
+      "id": "migrated-063",
+      "type": "text",
+      "content": "Each time you call the function, Python executes the instructions inside it.\n\nYou can call the same function as many times as you need."
+    },
+    {
+      "id": "define-function",
+      "type": "python",
+      "title": "Try it 4: Define a function",
+      "source": "def say_hello():\n    print(\"Hello, programmer!\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Run the program below. Does the function display anything? This program only defines the function; it does not call it. A completed program with no output is expected here."
+    },
+    {
+      "id": "call-own-function",
+      "type": "python",
+      "title": "Experiment: Call your function twice",
+      "source": "def say_hello():\n    print(\"Hello, programmer!\")\n\n\nsay_hello()\nsay_hello()",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "This editor includes the definition again because every editor runs independently. Run the program. Then change the message inside the definition and run it again. Notice that one edit changes what happens at both calls."
+    },
+    {
+      "id": "migrated-064",
+      "type": "heading",
+      "level": 2,
+      "content": "Making Functions Flexible With Parameters"
+    },
+    {
+      "id": "migrated-065",
+      "type": "text",
+      "content": "Our previous function always displays the same messages.\n\nBut what if we want a function that can work with different names or values?\n\nWe can give it a **parameter**."
+    },
+    {
+      "id": "migrated-066",
+      "type": "code",
+      "language": "text",
+      "source": "def greet(name):\n    print(\"Hello,\", name)\n"
+    },
+    {
+      "id": "migrated-067",
+      "type": "text",
+      "content": "The parameter `name` acts like a variable inside the function.\n\nWhen we call the function, we supply a value for that parameter."
+    },
+    {
+      "id": "migrated-068",
+      "type": "code",
+      "language": "text",
+      "source": "greet(\"Alex\")\ngreet(\"Jordan\")\ngreet(\"Explorer\")\n"
+    },
+    {
+      "id": "migrated-069",
+      "type": "text",
+      "content": "Each call produces a different greeting, even though we're using the same function.\n\nThis makes our function much more flexible."
+    },
+    {
+      "id": "migrated-070",
+      "type": "heading",
+      "level": 3,
+      "content": "Parameters and Arguments"
+    },
+    {
+      "id": "migrated-071",
+      "type": "text",
+      "content": "These two terms are related, but they describe different things.\n\nA **parameter** is a named input inside a function's definition.\n\nAn **argument** is the actual value supplied when calling the function.\n\nIn the definition:"
+    },
+    {
+      "id": "migrated-072",
+      "type": "code",
+      "language": "text",
+      "source": "def greet(name):\n"
+    },
+    {
+      "id": "migrated-073",
+      "type": "text",
+      "content": "The parameter is `name`.\n\nIn the function call:"
+    },
+    {
+      "id": "migrated-074",
+      "type": "code",
+      "language": "text",
+      "source": "greet(\"Alex\")\n"
+    },
+    {
+      "id": "migrated-075",
+      "type": "text",
+      "content": "The argument is `\"Alex\"`.\n\nPython assigns the supplied argument to the corresponding parameter while the function runs."
+    },
+    {
+      "id": "migrated-076",
+      "type": "heading",
+      "level": 3,
+      "content": "Using Multiple Parameters"
+    },
+    {
+      "id": "migrated-077",
+      "type": "text",
+      "content": "Your functions can also receive more than one piece of information."
+    },
+    {
+      "id": "migrated-078",
+      "type": "code",
+      "language": "text",
+      "source": "def show_status(name, speed):\n    print(\"Robot:\", name)\n    print(\"Speed:\", speed)\n"
+    },
+    {
+      "id": "migrated-079",
+      "type": "text",
+      "content": "You can call this function by supplying two arguments:"
+    },
+    {
+      "id": "migrated-080",
+      "type": "code",
+      "language": "text",
+      "source": "show_status(\"Explorer\", 30)\n"
+    },
+    {
+      "id": "migrated-081",
+      "type": "text",
+      "content": "The first argument corresponds to `name`, and the second corresponds to `speed`.\n\nThe order of these arguments matters.\n\nUse meaningful parameter names and supply values in the correct order to help avoid mistakes."
+    },
+    {
+      "id": "function-parameters",
+      "type": "python",
+      "title": "Try it 5: Pass information to your function",
+      "source": "def greet(name, mission):\n    print(\"Hello,\", name)\n    print(\"Your mission:\", mission)\n\n\ngreet(\"Alex\", \"Explore\")\ngreet(\"Scout\", \"Deliver\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 9,
+      "instructions": "Run the example. Try two different names and mission names of your own. Swap the two arguments in one call and notice what happens.\n\n**Reminder:** `name` and `mission` are parameters. The values you pass in are arguments."
+    },
+    {
+      "id": "show-speed",
+      "type": "python",
+      "title": "Your turn: Show the speed",
+      "source": "# Define show_speed and call it here.",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Define a function named `show_speed` with one parameter, `speed`. It should display `Speed:` followed by that value.\n\nCall it with 10, 25, and 50. You should see three different speed messages."
+    },
+    {
+      "id": "migrated-082",
+      "type": "heading",
+      "level": 2,
+      "content": "Returning Values From Your Own Functions"
+    },
+    {
+      "id": "migrated-083",
+      "type": "text",
+      "content": "You can also create functions that return information to the program.\n\nTo do this, use the `return` keyword."
+    },
+    {
+      "id": "migrated-084",
+      "type": "code",
+      "language": "text",
+      "source": "def triple(number):\n    return number * 3\n"
+    },
+    {
+      "id": "migrated-085",
+      "type": "text",
+      "content": "This function receives a number, multiplies it by 3, and returns the result.\n\nWe can call the function and save its return value:"
+    },
+    {
+      "id": "migrated-086",
+      "type": "code",
+      "language": "text",
+      "source": "answer = triple(4)\n\nprint(answer)\n"
+    },
+    {
+      "id": "migrated-087",
+      "type": "text",
+      "content": "The output is:\n\n12\n\nThe function performs the calculation, but the rest of the program gets to decide how to use the result."
+    },
+    {
+      "id": "migrated-088",
+      "type": "heading",
+      "level": 3,
+      "content": "Returning Boolean Values"
+    },
+    {
+      "id": "migrated-089",
+      "type": "text",
+      "content": "Functions don't have to return numbers.\n\nThey can return strings, Booleans, and other types of information too.\n\nFor example:"
+    },
+    {
+      "id": "migrated-090",
+      "type": "code",
+      "language": "text",
+      "source": "def is_battery_low(battery_percent):\n    return battery_percent < 25\n"
+    },
+    {
+      "id": "migrated-091",
+      "type": "text",
+      "content": "The function evaluates a comparison and returns either `True` or `False`.\n\nThat returned Boolean can be used directly in a decision:"
+    },
+    {
+      "id": "migrated-092",
+      "type": "code",
+      "language": "text",
+      "source": "if is_battery_low(15):\n    print(\"Battery needs charging.\")\nelse:\n    print(\"Battery level is okay.\")\n"
+    },
+    {
+      "id": "migrated-093",
+      "type": "text",
+      "content": "This is a simplified example using imaginary battery percentages, but it demonstrates how functions can help organize decision-making code."
+    },
+    {
+      "id": "return-value",
+      "type": "python",
+      "title": "Try it 6: Return a value",
+      "source": "def double(number):\n    return number * 2\n\n\nresult = double(5)\nprint(\"Result:\", result)\nprint(\"Result plus 3:\", result + 3)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 9,
+      "instructions": "Predict the output before running the program. Change the argument and try using a negative number. Then use `double()` to calculate a result directly inside `print()`.\n\nThe function returns a result that the rest of your program can use."
+    },
+    {
+      "id": "migrated-094",
+      "type": "heading",
+      "level": 2,
+      "content": "Printing Versus Returning"
+    },
+    {
+      "id": "migrated-095",
+      "type": "text",
+      "content": "One of the most important distinctions in this lesson is the difference between displaying a value and returning a value.\n\nCompare these two functions:"
+    },
+    {
+      "id": "migrated-096",
+      "type": "code",
+      "language": "text",
+      "source": "def display_total(number):\n    print(number + 10)\n\ndef calculate_total(number):\n    return number + 10\n"
+    },
+    {
+      "id": "migrated-097",
+      "type": "text",
+      "content": "Both functions calculate a number, but they do different things with it.\n\n`display_total()` shows the result on the screen.\n\n`calculate_total()` gives the result back to the program.\n\nIf you save the result of `calculate_total()` in a variable, you can use it in another calculation or decision.\n\nHowever, if you save the result of `display_total()` in a variable, you'll receive a special Python value called `None`.\n\n`None` represents the absence of a value.\n\nFunctions that finish without returning a specific value automatically return `None`.\n\nRemember that `print()` displays information for people to see, while `return` provides information for another part of the program to use."
+    },
+    {
+      "id": "print-versus-return",
+      "type": "python",
+      "title": "Experiment: Displaying versus returning",
+      "source": "def show_double(number):\n    print(number * 2)\n\n\ndef double(number):\n    return number * 2\n\n\ndisplayed = show_double(4)\nreturned = double(4)\n\nprint(\"Saved from show_double:\", displayed)\nprint(\"Saved from double:\", returned)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 15,
+      "instructions": "Compare these two functions. One displays its result, and the other returns it. Run the program and inspect what is stored in `displayed` and `returned`.\n\nTry using each stored value in a calculation. If you encounter an error, remove that experiment before moving on. Both function definitions are included so this editor works on its own."
+    },
+    {
+      "id": "migrated-098",
+      "type": "heading",
+      "level": 2,
+      "content": "Debugging Functions"
+    },
+    {
+      "id": "migrated-099",
+      "type": "text",
+      "content": "When creating functions, you may encounter some familiar mistakes.\n\nHere are a few things to check when your function isn't working:"
+    },
+    {
+      "id": "migrated-100",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Did you include the `def` keyword?",
+        "Does the function definition end with a colon?",
+        "Are the instructions inside the function indented?",
+        "Did you call the function after defining it?",
+        "Did you supply the correct number of arguments?",
+        "Did you use `return` if the program needs to receive a result?"
+      ]
+    },
+    {
+      "id": "migrated-101",
+      "type": "text",
+      "content": "Each Run Code click starts a fresh Python program. If you change a function definition, run the editor again to use the updated definition. Include the definition and its calls in that same editor."
+    },
+    {
+      "id": "migrated-104",
+      "type": "challenge",
+      "title": "Debugging lab: Repair a function",
+      "instructions": "Complete the activity below.",
+      "blocks": [
+        {
+          "id": "migrated-102",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Remove the ` #  ` prefixes from the three lines containing Python code. Leave the comment-only line unchanged.",
+            "Run the program to see the error.",
+            "Fix the missing punctuation and indentation.",
+            "Call the repaired function with two different names."
+          ]
+        },
+        {
+          "id": "migrated-103",
+          "type": "text",
+          "content": "The broken example is commented out initially so the starter program runs without errors."
+        },
+        {
+          "id": "debugging-functions",
+          "type": "python",
+          "source": "# def welcome(name)\n# print(\"Welcome,\", name)\n#\n# welcome(\"Betabox\")",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 6
+        }
+      ]
+    },
+    {
+      "id": "migrated-105",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Functions Matter for Your Robot"
+    },
+    {
+      "id": "migrated-106",
+      "type": "text",
+      "content": "When you begin programming your Betabox car, many of the commands you use will involve calling functions.\n\nYou'll use them to control movement, measure distance, read sensors, operate the camera, and play sounds.\n\nYou'll also be able to create your own reusable functions that combine several actions.\n\nImagine designing a parking maneuver for your car.\n\nInstead of rewriting the movement instructions whenever you need to park, you could organize them inside a reusable function.\n\nThis makes your programs easier to understand, test, and improve.\n\nFunctions help programmers break complex problems into smaller, more manageable tasks."
+    },
+    {
+      "id": "migrated-107",
+      "type": "heading",
+      "level": 2,
+      "content": "Time to Experiment!"
+    },
+    {
+      "id": "migrated-108",
+      "type": "text",
+      "content": "You've experimented with built-in functions, supplied arguments, saved returned values, and created functions of your own. Now combine those skills to create three helper functions for an imaginary robot mission. These exercises use simulated information and will not move the physical robot."
+    },
+    {
+      "id": "migrated-113",
+      "type": "challenge",
+      "title": "Your challenge: Mission Helper Functions",
+      "instructions": "Create three functions that could help an imaginary robot prepare for a mission.",
+      "blocks": [
+        {
+          "id": "migrated-109",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "`show_mission(mission)`: display the mission name.",
+            "`is_close(distance)`: return `True` if the distance is less than 20, otherwise return `False`.",
+            "`double_speed(speed)`: return twice the given speed."
+          ]
+        },
+        {
+          "id": "migrated-110",
+          "type": "text",
+          "content": "Call `show_mission()` with a name of your choice. Store the results of the other two functions in variables and display them with descriptive labels.\n\nUse these test cases to check your functions:"
+        },
+        {
+          "id": "migrated-111",
+          "type": "table",
+          "headers": [
+            "Function call",
+            "Expected result"
+          ],
+          "rows": [
+            [
+              "`is_close(12)`",
+              "`True`"
+            ],
+            [
+              "`is_close(20)`",
+              "`False`"
+            ],
+            [
+              "`is_close(35)`",
+              "`False`"
+            ],
+            [
+              "`double_speed(15)`",
+              "`30`"
+            ],
+            [
+              "`double_speed(25)`",
+              "`50`"
+            ]
+          ]
+        },
+        {
+          "id": "migrated-112",
+          "type": "text",
+          "content": "**Extra challenge:** Use the Boolean returned by `is_close()` in an `if` statement to display an appropriate mission warning. These are pretend readings and settings, not physical robot commands."
+        },
+        {
+          "id": "mission-helpers",
+          "type": "python",
+          "source": "# Define your three mission helper functions here.\n\n# Call your functions, save their results, and display them here.",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 5
+        }
+      ]
+    },
+    {
+      "id": "migrated-114",
+      "type": "heading",
+      "level": 3,
+      "content": "Final check"
+    },
+    {
+      "id": "migrated-115",
+      "type": "text",
+      "content": "Finish your exercises and repair the debugging example. Run each of your mission helper test cases and compare the results with the table. Run each completed editor again to check for unexpected errors. Remember that every execution starts fresh. Correct any issues before moving on."
+    },
+    {
+      "id": "migrated-116",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect."
+    },
+    {
+      "id": "migrated-117",
+      "type": "text",
+      "content": "You've now created your own reusable Python functions.\n\nThink about what you discovered while working through the activities on this page.\n\n**Reflection 1: Defining and Calling**\n\nWhat happened when you defined your first function? How was that different from calling it?\n\n**Reflection 2: Parameters and Arguments**\n\nChoose one function from the activities on this page. What were its parameters, and what arguments did you supply when calling it?\n\n**Reflection 3: Printing and Returning**\n\nWhat happened when you tried to store the result of a function that used `print()` instead of `return`?\n\n**Reflection 4: Your Mission Helpers**\n\nHow did you verify that your mission helper functions worked correctly? What happened when you tested a distance of exactly 20?\n\n**Reflection 5: Thinking Like a Programmer**\n\nImagine your robot needs to perform the same complicated task several times. How could creating a function make that program easier to write and maintain?"
+    },
+    {
+      "id": "migrated-118",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "migrated-119",
+      "type": "text",
+      "content": "Congratulations! You can now create reusable pieces of code that receive information, perform tasks, and return results.\n\nFunctions will become an essential part of nearly every program you write for your Betabox car.\n\nIn **Lesson 5: Loops and Repetition**, you'll learn how to repeat instructions automatically without writing the same code over and over again.\n\nReady to continue? Head to Lesson 5!"
+    }
+  ]
+}

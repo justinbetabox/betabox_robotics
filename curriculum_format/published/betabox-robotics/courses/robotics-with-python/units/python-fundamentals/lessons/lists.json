@@ -1,0 +1,954 @@
+{
+  "id": "lists",
+  "blocks": [
+    {
+      "id": "migrated-001",
+      "type": "text",
+      "content": "Use the Run Code button beneath each editor to execute your program and see its output. Predict what will happen before running an example, then change the code and test your predictions. Each editor is a separate program and starts fresh each time you run it. Your changes are not saved automatically yet."
+    },
+    {
+      "id": "migrated-002",
+      "type": "heading",
+      "level": 2,
+      "content": "Organizing Information"
+    },
+    {
+      "id": "migrated-003",
+      "type": "text",
+      "content": "Throughout this unit, you've used variables to store information in your Python programs.\n\nBut what happens when you need to store an entire group of values?\n\nImagine your Betabox car collects five distance measurements while exploring a room. You could create a separate variable for every measurement, but what if your car collected 100 measurements instead?\n\nManaging all those individual variables would quickly become difficult.\n\nPython provides a better way to organize related information using **collections**.\n\nIn this lesson, you'll explore lists and become familiar with two other useful collections: tuples and dictionaries.\n\n**Your goals for this lesson**\n\nBy the end, you'll be able to:"
+    },
+    {
+      "id": "migrated-004",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Create lists containing multiple values.",
+        "Access items using indexes.",
+        "Determine the length of a collection.",
+        "Change and add items in a list.",
+        "Process collections using loops.",
+        "Recognize the differences between lists, tuples, and dictionaries.",
+        "Analyze a collection of simulated sensor readings."
+      ]
+    },
+    {
+      "id": "migrated-005",
+      "type": "text",
+      "content": "You won't need your physical robot for this lesson."
+    },
+    {
+      "id": "migrated-006",
+      "type": "heading",
+      "level": 2,
+      "content": "What Is a List?"
+    },
+    {
+      "id": "migrated-007",
+      "type": "text",
+      "content": "A list is a collection that stores multiple values together under one name.\n\nImagine your robot collects three distance measurements.\n\nInstead of creating three separate variables, you could write:"
+    },
+    {
+      "id": "migrated-008",
+      "type": "code",
+      "language": "text",
+      "source": "distances = [42, 36, 28]\n"
+    },
+    {
+      "id": "migrated-009",
+      "type": "text",
+      "content": "You've just created a list!\n\nThe variable `distances` contains three numbers. Each number is separated by a comma, and the entire collection is surrounded by square brackets.\n\nEach individual value in a list is called an **item** or **element**.\n\nYou can display the entire list by writing:"
+    },
+    {
+      "id": "migrated-010",
+      "type": "code",
+      "language": "text",
+      "source": "print(distances)\n"
+    },
+    {
+      "id": "migrated-011",
+      "type": "text",
+      "content": "Python displays:"
+    },
+    {
+      "id": "migrated-012",
+      "type": "code",
+      "language": "text",
+      "source": "[42, 36, 28]\n"
+    },
+    {
+      "id": "migrated-013",
+      "type": "text",
+      "content": "Lists make it possible to organize and process related information without creating a separate variable for every value."
+    },
+    {
+      "id": "migrated-014",
+      "type": "heading",
+      "level": 2,
+      "content": "What Can a List Contain?"
+    },
+    {
+      "id": "migrated-015",
+      "type": "text",
+      "content": "Lists aren't limited to numbers. They can contain different kinds of information.\n\nHere is a list of whole numbers:"
+    },
+    {
+      "id": "migrated-016",
+      "type": "code",
+      "language": "text",
+      "source": "speeds = [20, 40, 60]\n"
+    },
+    {
+      "id": "migrated-017",
+      "type": "text",
+      "content": "Here is a list of strings:"
+    },
+    {
+      "id": "migrated-018",
+      "type": "code",
+      "language": "text",
+      "source": "directions = [\"left\", \"forward\", \"right\"]\n"
+    },
+    {
+      "id": "migrated-019",
+      "type": "text",
+      "content": "Here is a list of Booleans:"
+    },
+    {
+      "id": "migrated-020",
+      "type": "code",
+      "language": "text",
+      "source": "sensor_states = [True, False, True]\n"
+    },
+    {
+      "id": "migrated-021",
+      "type": "text",
+      "content": "Python even allows different data types within the same list.\n\nHowever, lists are often easier to work with when their items represent the same kind of information.\n\nFor example, a collection of distance measurements would typically contain numbers rather than a mixture of numbers and unrelated text."
+    },
+    {
+      "id": "create-collections",
+      "type": "python",
+      "title": "Try it 1: Create collections",
+      "source": "speeds = [15, 25, 35]\ncolors = [\"yellow\", \"purple\", \"orange\"]\nsensor_states = [False, True, False]\n\nprint(speeds)\nprint(colors)\nprint(sensor_states)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Run the program. Add a fourth item to each list and run it again. Choose a value of the same type as the other items."
+    },
+    {
+      "id": "migrated-022",
+      "type": "heading",
+      "level": 2,
+      "content": "Accessing Individual Items"
+    },
+    {
+      "id": "migrated-023",
+      "type": "text",
+      "content": "Sometimes you'll want to work with an entire list. Other times, you'll only need one particular item.\n\nPython identifies each item in a list using its position, called an **index**.\n\nRemember zero-based indexing from Lesson 5?\n\nPython begins counting positions at zero.\n\nConsider this list:"
+    },
+    {
+      "id": "migrated-024",
+      "type": "code",
+      "language": "text",
+      "source": "colors = [\"red\", \"green\", \"blue\"]\n"
+    },
+    {
+      "id": "migrated-025",
+      "type": "text",
+      "content": "Each item has an index:"
+    },
+    {
+      "id": "migrated-026",
+      "type": "table",
+      "headers": [
+        "**Index**",
+        "**0**",
+        "**1**",
+        "**2**"
+      ],
+      "rows": [
+        [
+          "Value",
+          "red",
+          "green",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-027",
+      "type": "text",
+      "content": "To access an individual item, write the variable name followed by its index inside square brackets."
+    },
+    {
+      "id": "migrated-028",
+      "type": "code",
+      "language": "text",
+      "source": "print(colors[0])\n"
+    },
+    {
+      "id": "migrated-029",
+      "type": "text",
+      "content": "The output is:\n\nred\n\nIf you wanted to access the second item, you would use:"
+    },
+    {
+      "id": "migrated-030",
+      "type": "code",
+      "language": "text",
+      "source": "print(colors[1])\n"
+    },
+    {
+      "id": "migrated-031",
+      "type": "text",
+      "content": "The output would be:\n\ngreen\n\nNotice that the second item has an index of 1, not 2.\n\nThis is one of the most important details to remember when working with lists."
+    },
+    {
+      "id": "pick-reading",
+      "type": "python",
+      "title": "Try it 2: Pick a reading",
+      "source": "sensor_values = [315, 420, 275]\n\nprint(sensor_values[2])\nprint(sensor_values[0])\nprint(sensor_values[1])",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Predict the three outputs before running. Then change the indexes so the readings appear in their original order. Try adding another measurement and displaying it too."
+    },
+    {
+      "id": "migrated-032",
+      "type": "heading",
+      "level": 2,
+      "content": "Finding the Length of a List"
+    },
+    {
+      "id": "migrated-033",
+      "type": "text",
+      "content": "Sometimes you need to know how many items a collection contains.\n\nIn Lesson 4, you used the `len()` function to determine the length of a string.\n\nThe same function works with lists."
+    },
+    {
+      "id": "migrated-034",
+      "type": "code",
+      "language": "text",
+      "source": "distances = [42, 36, 28, 15]\n\nprint(len(distances))\n"
+    },
+    {
+      "id": "migrated-035",
+      "type": "text",
+      "content": "The output is:\n\n4\n\nThe list contains four items.\n\nHowever, its nonnegative indexes are 0, 1, 2, and 3.\n\nThe length of a nonempty list is always one greater than its final nonnegative index.\n\nThis means you can calculate the final index using:"
+    },
+    {
+      "id": "migrated-036",
+      "type": "code",
+      "language": "text",
+      "source": "len(distances) - 1\n"
+    },
+    {
+      "id": "final-item",
+      "type": "python",
+      "title": "Try it 3: Find the final item",
+      "source": "readings = [24, 38, 51, 63]\n\nprint(\"Number of readings:\", len(readings))\nprint(\"Final index:\", len(readings) - 1)\nprint(\"Final reading:\", readings[len(readings) - 1])",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 6,
+      "instructions": "Add or remove an item from `readings` while keeping at least one item. Does the final line still display the last reading?"
+    },
+    {
+      "id": "migrated-037",
+      "type": "heading",
+      "level": 2,
+      "content": "What Happens When an Index Doesn't Exist?"
+    },
+    {
+      "id": "migrated-038",
+      "type": "text",
+      "content": "Imagine you have this list:"
+    },
+    {
+      "id": "migrated-039",
+      "type": "code",
+      "language": "text",
+      "source": "colors = [\"red\", \"green\", \"blue\"]\n"
+    },
+    {
+      "id": "migrated-040",
+      "type": "text",
+      "content": "What would happen if you tried to access `colors[3]`?\n\nAlthough the list contains three items, none of them has an index of 3.\n\nPython would report an error called an `IndexError`.\n\nThis means you've requested a position that doesn't exist.\n\nWhen you encounter an `IndexError`, check how many items the collection contains and remember that indexing starts at zero.\n\nYou'll practice identifying and correcting this mistake in the editor below."
+    },
+    {
+      "id": "debug-index",
+      "type": "python",
+      "title": "Debugging lab: Fix a missing index",
+      "source": "sensor_values = [150, 300, 225]\n\n# print(sensor_values[3])",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "The commented instruction should display the first reading. Remove the ` #  ` before `print()` and run the program. Read the error and fix the index. Once it works, display all three readings individually."
+    },
+    {
+      "id": "migrated-041",
+      "type": "heading",
+      "level": 2,
+      "content": "Changing Items in a List"
+    },
+    {
+      "id": "migrated-042",
+      "type": "text",
+      "content": "Lists are designed to be changed.\n\nImagine you've created a collection of planned speed settings for your robot."
+    },
+    {
+      "id": "migrated-043",
+      "type": "code",
+      "language": "text",
+      "source": "speeds = [20, 40, 60]\n"
+    },
+    {
+      "id": "migrated-044",
+      "type": "text",
+      "content": "You decide that the second speed should be 30 instead of 40.\n\nYou can update that individual item using its index."
+    },
+    {
+      "id": "migrated-045",
+      "type": "code",
+      "language": "text",
+      "source": "speeds[1] = 30\n\nprint(speeds)\n"
+    },
+    {
+      "id": "migrated-046",
+      "type": "text",
+      "content": "The updated list is:"
+    },
+    {
+      "id": "migrated-047",
+      "type": "code",
+      "language": "text",
+      "source": "[20, 30, 60]\n"
+    },
+    {
+      "id": "migrated-048",
+      "type": "text",
+      "content": "Notice that the other items remain unchanged.\n\nJust as you can assign a new value to a variable, you can assign a new value to a particular position in a list."
+    },
+    {
+      "id": "edit-list",
+      "type": "python",
+      "title": "Try it 4: Edit a list",
+      "source": "speeds = [15, 25, 35]\nprint(\"Before:\", speeds)\n\nspeeds[1] = 45\n\nprint(\"After:\", speeds)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Run the example and compare the two outputs. Change the assignment so it updates the third speed instead."
+    },
+    {
+      "id": "change-values",
+      "type": "python",
+      "title": "Your turn: Change two items",
+      "source": "values = [10, 20, 30]\n\n# Change the first value here.\n\n# Change the third value here.\n\nprint(values)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Use two index assignments to change the first value to `15` and the third to `35`. Leave the middle value alone. Expected output: `[15, 20, 35]`."
+    },
+    {
+      "id": "migrated-049",
+      "type": "heading",
+      "level": 2,
+      "content": "Adding New Items"
+    },
+    {
+      "id": "migrated-050",
+      "type": "text",
+      "content": "Sometimes your program needs to collect additional information as it runs.\n\nPython provides a tool called `append()` that adds a new item to the end of a list."
+    },
+    {
+      "id": "migrated-051",
+      "type": "code",
+      "language": "text",
+      "source": "distances = [42, 36]\n\ndistances.append(28)\n\nprint(distances)\n"
+    },
+    {
+      "id": "migrated-052",
+      "type": "text",
+      "content": "The result is:"
+    },
+    {
+      "id": "migrated-053",
+      "type": "code",
+      "language": "text",
+      "source": "[42, 36, 28]\n"
+    },
+    {
+      "id": "migrated-054",
+      "type": "text",
+      "content": "The original items remain in the collection, and the new item appears at the end."
+    },
+    {
+      "id": "migrated-055",
+      "type": "heading",
+      "level": 3,
+      "content": "What Is a Method?"
+    },
+    {
+      "id": "migrated-056",
+      "type": "text",
+      "content": "Notice how we called `append()`:"
+    },
+    {
+      "id": "migrated-057",
+      "type": "code",
+      "language": "text",
+      "source": "distances.append(28)\n"
+    },
+    {
+      "id": "migrated-058",
+      "type": "text",
+      "content": "The period (`.`) tells Python to access a tool associated with the value stored in `distances`.\n\nHere, `append()` is a tool provided by the list itself, rather than a built-in function like `print()`.\n\nA function associated with an object is called a **method**.\n\nYou'll see this same pattern frequently when programming your Betabox car. Many of its commands will involve calling methods associated with a robot object."
+    },
+    {
+      "id": "migrated-059",
+      "type": "heading",
+      "level": 2,
+      "content": "Starting With an Empty List"
+    },
+    {
+      "id": "migrated-060",
+      "type": "text",
+      "content": "A list doesn't need to contain any information when it's first created.\n\nYou can create an empty list using:"
+    },
+    {
+      "id": "migrated-061",
+      "type": "code",
+      "language": "text",
+      "source": "readings = []\n"
+    },
+    {
+      "id": "migrated-062",
+      "type": "text",
+      "content": "Your program can then add information whenever it becomes available."
+    },
+    {
+      "id": "migrated-063",
+      "type": "code",
+      "language": "text",
+      "source": "readings.append(35)\nreadings.append(29)\nreadings.append(17)\n\nprint(readings)\n"
+    },
+    {
+      "id": "migrated-064",
+      "type": "text",
+      "content": "The result is:"
+    },
+    {
+      "id": "migrated-065",
+      "type": "code",
+      "language": "text",
+      "source": "[35, 29, 17]\n"
+    },
+    {
+      "id": "migrated-066",
+      "type": "text",
+      "content": "This is particularly useful when you don't know how much information your program will collect ahead of time.\n\nFor example, a robot could begin with an empty list and add a new distance measurement each time it checks its surroundings."
+    },
+    {
+      "id": "collect-readings",
+      "type": "python",
+      "title": "Try it 5: Collect new readings",
+      "source": "readings = []\nprint(\"Starting list:\", readings)\n\nreadings.append(37)\nprint(readings)\nprint(\"Total readings:\", len(readings))",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Predict the output and run the program. Add two more `append()` instructions before the final two lines. Run again and compare the list and its length. Each run starts with an empty list, so running the unchanged code twice does not accumulate readings."
+    },
+    {
+      "id": "migrated-067",
+      "type": "heading",
+      "level": 2,
+      "content": "Looping Through a List"
+    },
+    {
+      "id": "migrated-068",
+      "type": "text",
+      "content": "Lists become especially useful when combined with loops.\n\nIn Lesson 5, you used `for` loops and `range()` to repeat instructions.\n\nA `for` loop can also work directly with a list."
+    },
+    {
+      "id": "migrated-069",
+      "type": "code",
+      "language": "text",
+      "source": "directions = [\"left\", \"forward\", \"right\"]\n\nfor direction in directions:\n    print(direction)\n"
+    },
+    {
+      "id": "migrated-070",
+      "type": "text",
+      "content": "The output is:\n\nleft\n\nforward\n\nright\n\nEach time the loop repeats, Python takes the next item from the list and assigns it to the loop variable.\n\nYou don't need to specify how many times the loop should repeat. Python automatically works through every item in the collection.\n\nIf you add more directions to the list, the same loop will process them without requiring any changes.\n\nThis makes loops a powerful tool for working with collections of different sizes."
+    },
+    {
+      "id": "process-sequence",
+      "type": "python",
+      "title": "Try it 6: Process a sequence",
+      "source": "directions = [\"forward\", \"left\", \"right\"]\n\nfor direction in directions:\n    print(\"Next direction:\", direction)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 5,
+      "instructions": "Add two more directions to the list. Does the loop need to change? These are text labels, not movement commands."
+    },
+    {
+      "id": "migrated-071",
+      "type": "heading",
+      "level": 2,
+      "content": "Building Lists With Loops"
+    },
+    {
+      "id": "migrated-072",
+      "type": "text",
+      "content": "Loops can also help you create collections.\n\nImagine you want a list containing the first four multiples of five, beginning with zero.\n\nRather than entering every number yourself, you could write:"
+    },
+    {
+      "id": "migrated-073",
+      "type": "code",
+      "language": "text",
+      "source": "numbers = []\n\nfor number in range(4):\n    numbers.append(number * 5)\n\nprint(numbers)\n"
+    },
+    {
+      "id": "migrated-074",
+      "type": "text",
+      "content": "The result is:"
+    },
+    {
+      "id": "migrated-075",
+      "type": "code",
+      "language": "text",
+      "source": "[0, 5, 10, 15]\n"
+    },
+    {
+      "id": "migrated-076",
+      "type": "text",
+      "content": "Each iteration performs a calculation and adds the result to the list.\n\nNotice how several concepts you've already learned work together:"
+    },
+    {
+      "id": "migrated-077",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Variables store information.",
+        "Loops repeat instructions.",
+        "Calculations produce new values.",
+        "Lists collect the results."
+      ]
+    },
+    {
+      "id": "migrated-078",
+      "type": "text",
+      "content": "Combining these tools allows you to solve increasingly complicated problems."
+    },
+    {
+      "id": "generate-collection",
+      "type": "python",
+      "title": "Try it 7: Generate a collection",
+      "source": "numbers = []\n\nfor number in range(4):\n    numbers.append(number + 2)\n\nprint(numbers)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Experiment with the number of repetitions and the value added on each iteration. Predict your resulting list before running."
+    },
+    {
+      "id": "build-list",
+      "type": "python",
+      "title": "Your turn: Build a list",
+      "source": "# Build your list here.",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Create an empty list named `readings`. Use a `for` loop with `range(5)` to add `number * 10` each time. Display the finished list. Expected output: `[0, 10, 20, 30, 40]`."
+    },
+    {
+      "id": "migrated-079",
+      "type": "heading",
+      "level": 2,
+      "content": "Analyzing Information With Loops and Decisions"
+    },
+    {
+      "id": "migrated-080",
+      "type": "text",
+      "content": "Imagine your robot has collected several distance measurements.\n\nYour program needs to determine whether any of those measurements represent a nearby obstacle."
+    },
+    {
+      "id": "migrated-081",
+      "type": "code",
+      "language": "text",
+      "source": "distances = [65, 40, 15, 30]\n\nfor distance in distances:\n    print(\"Distance:\", distance)\n\n    if distance < 20:\n        print(\"Obstacle detected!\")\n"
+    },
+    {
+      "id": "migrated-082",
+      "type": "text",
+      "content": "Python examines each distance individually.\n\nWhenever a distance is less than 20, the program displays an additional warning.\n\nThe program doesn't need a separate conditional statement for every measurement. The loop applies the same decision to every item.\n\nThis is a simple example of **data analysis**, which involves examining information to discover something useful.\n\nThe measurements and threshold here are imaginary training values. Your physical car will not move during this activity."
+    },
+    {
+      "id": "simulate-sensor",
+      "type": "python",
+      "title": "Try it 8: Simulate a sensor check",
+      "source": "distances = [55, 19, 20, 21]\n\nfor distance in distances:\n    print(\"Distance:\", distance, \"cm\")\n    if distance < 20:\n        print(\"Obstacle detected!\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Change the distances and test values just below, exactly at, and just above the practice threshold of 20 cm. Which produce a warning? These are simulated readings, not hardware commands."
+    },
+    {
+      "id": "migrated-083",
+      "type": "heading",
+      "level": 2,
+      "content": "Meet the Tuple"
+    },
+    {
+      "id": "migrated-084",
+      "type": "text",
+      "content": "Lists aren't the only way to organize groups of values.\n\nAnother useful Python collection is called a **tuple**.\n\nTuples look similar to lists, but they're commonly written using parentheses."
+    },
+    {
+      "id": "migrated-085",
+      "type": "code",
+      "language": "text",
+      "source": "position = (10, 20, 30)\n"
+    },
+    {
+      "id": "migrated-086",
+      "type": "text",
+      "content": "Just like a list, a tuple can contain multiple values.\n\nYou can access individual items using indexes:"
+    },
+    {
+      "id": "migrated-087",
+      "type": "code",
+      "language": "text",
+      "source": "print(position[0])\n"
+    },
+    {
+      "id": "migrated-088",
+      "type": "text",
+      "content": "You can also determine its length using `len()` or process its items using a loop."
+    },
+    {
+      "id": "migrated-089",
+      "type": "heading",
+      "level": 3,
+      "content": "How Are Tuples Different?"
+    },
+    {
+      "id": "migrated-090",
+      "type": "text",
+      "content": "The most important difference is that tuples cannot have their individual items replaced after they are created.\n\nLists are mutable, meaning their contents can be changed.\n\nTuples are immutable, meaning their items cannot be reassigned.\n\nTuples are useful for representing groups of values that belong together, such as coordinates or a set of measurements returned by a sensor.\n\nYou don't need to master tuples just yet. For now, focus on recognizing them and understanding how to access their values."
+    },
+    {
+      "id": "tuple-example",
+      "type": "python",
+      "title": "Try it 9: Explore a tuple",
+      "source": "sensor_values = (120, 250, 180)\n\nprint(\"Type:\", type(sensor_values))\nprint(\"Selected reading:\", sensor_values[1])\n\nfor value in sensor_values:\n    print(value)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Change an index to select a different reading. Add another value inside the tuple definition and see how the loop behaves."
+    },
+    {
+      "id": "migrated-091",
+      "type": "heading",
+      "level": 2,
+      "content": "Meet the Dictionary"
+    },
+    {
+      "id": "migrated-092",
+      "type": "text",
+      "content": "Lists and tuples organize information using numbered positions.\n\nSometimes it's more useful to organize information using descriptive names.\n\nPython provides another collection called a **dictionary**.\n\nConsider this example:"
+    },
+    {
+      "id": "migrated-093",
+      "type": "code",
+      "language": "text",
+      "source": "robot_info = {\n    \"name\": \"Explorer\",\n    \"speed\": 30,\n    \"ready\": True\n}\n"
+    },
+    {
+      "id": "migrated-094",
+      "type": "text",
+      "content": "A dictionary is surrounded by curly brackets and contains pairs of information.\n\nEach pair consists of a **key** and a **value**.\n\nIn this example:"
+    },
+    {
+      "id": "migrated-095",
+      "type": "table",
+      "headers": [
+        "**Key**",
+        "**Value**"
+      ],
+      "rows": [
+        [
+          "\"name\"",
+          "\"Explorer\""
+        ],
+        [
+          "\"speed\"",
+          "30"
+        ],
+        [
+          "\"ready\"",
+          "True"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-096",
+      "type": "text",
+      "content": "Instead of using a numbered index, you access information using its key."
+    },
+    {
+      "id": "migrated-097",
+      "type": "code",
+      "language": "text",
+      "source": "print(robot_info[\"name\"])\n"
+    },
+    {
+      "id": "migrated-098",
+      "type": "text",
+      "content": "The output is:\n\nExplorer\n\nSimilarly:"
+    },
+    {
+      "id": "migrated-099",
+      "type": "code",
+      "language": "text",
+      "source": "print(robot_info[\"speed\"])\n"
+    },
+    {
+      "id": "migrated-100",
+      "type": "text",
+      "content": "The output is:\n\n30\n\nDictionaries can make programs easier to understand because the keys describe what each value represents.\n\nLater, you may encounter dictionaries containing information returned by your robot's sensors or vision system."
+    },
+    {
+      "id": "dictionary-example",
+      "type": "python",
+      "title": "Try it 10: Explore a dictionary",
+      "source": "car_info = {\n    \"name\": \"Scout\",\n    \"speed\": 25,\n    \"ready\": True,\n}\n\nprint(type(car_info))\nprint(car_info[\"name\"])\nprint(car_info[\"speed\"])\nprint(car_info[\"ready\"])",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 11,
+      "instructions": "Change the selected key in the first `print()` that accesses the dictionary. Then edit the dictionary’s initial speed and run it again."
+    },
+    {
+      "id": "migrated-101",
+      "type": "heading",
+      "level": 2,
+      "content": "Comparing Python Collections"
+    },
+    {
+      "id": "migrated-102",
+      "type": "text",
+      "content": "You've now been introduced to three different ways of organizing information."
+    },
+    {
+      "id": "migrated-103",
+      "type": "table",
+      "headers": [
+        "**Feature**",
+        "**List**",
+        "**Tuple**",
+        "**Dictionary**"
+      ],
+      "rows": [
+        [
+          "Common symbols",
+          "[]",
+          "()",
+          "{}"
+        ],
+        [
+          "Access items using",
+          "Indexes",
+          "Indexes",
+          "Keys"
+        ],
+        [
+          "Can replace individual values?",
+          "Yes",
+          "No",
+          "Yes"
+        ],
+        [
+          "Example use",
+          "Distance readings",
+          "Coordinates",
+          "Robot information"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-104",
+      "type": "text",
+      "content": "There are many more things you can do with Python collections, but these basics will prepare you for the activities ahead.\n\nWhen choosing a collection, consider how you want to organize and access your information."
+    },
+    {
+      "id": "migrated-105",
+      "type": "heading",
+      "level": 2,
+      "content": "Common Collection Mistakes"
+    },
+    {
+      "id": "migrated-106",
+      "type": "text",
+      "content": "As you begin using collections, watch for a few common mistakes.\n\n**Using an incorrect index**\n\nRemember that the first item is at index 0. Check that the requested position exists.\n\n**Forgetting commas**\n\nItems in a list or tuple must be separated correctly.\n\n**Using incorrect brackets**\n\nLists normally use square brackets, tuples commonly use parentheses, and dictionaries use curly brackets.\n\n**Confusing indexes and keys**\n\nLists and tuples use numbered positions. Dictionaries use keys to identify values.\n\n**Trying to change a tuple**\n\nIf you need to replace individual items in a collection, a list may be a better choice.\n\nWhen working with an unfamiliar collection, displaying it with `print()` can help you understand its structure."
+    },
+    {
+      "id": "migrated-107",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Collections Matter for Robotics"
+    },
+    {
+      "id": "migrated-108",
+      "type": "text",
+      "content": "Robots often work with large amounts of information.\n\nYour Betabox car might need to remember:"
+    },
+    {
+      "id": "migrated-109",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "A series of distance measurements.",
+        "Multiple readings from its grayscale sensors.",
+        "A sequence of sounds to play.",
+        "Information about objects detected by its camera.",
+        "A collection of movements that form a complete route."
+      ]
+    },
+    {
+      "id": "migrated-110",
+      "type": "text",
+      "content": "Collections give you a way to organize that information and work with it efficiently.\n\nCombined with loops, functions, and conditional statements, they provide the foundation for many more advanced robotics programs."
+    },
+    {
+      "id": "migrated-111",
+      "type": "heading",
+      "level": 2,
+      "content": "Final Challenge: Sensor Reading Analyzer"
+    },
+    {
+      "id": "migrated-112",
+      "type": "text",
+      "content": "Imagine your car collected these distances in centimeters: `[45, 32, 18, 27, 12]`.\n\nWrite a program that:"
+    },
+    {
+      "id": "migrated-113",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Stores the readings in a list named `distances`.",
+        "Displays the number of readings.",
+        "Uses a `for` loop to display every distance.",
+        "Displays `Obstacle detected!` whenever a reading is below 20.",
+        "Counts those detections and displays the total after the loop."
+      ]
+    },
+    {
+      "id": "migrated-114",
+      "type": "text",
+      "content": "**Hint:** Start your obstacle counter at zero before the loop. Update it only when the warning condition is true.\n\nEach qualifying reading counts as one detection in this simulation, even if multiple readings could represent the same real object. These are imaginary readings, not hardware commands."
+    },
+    {
+      "id": "sensor-analyzer",
+      "type": "python",
+      "title": "Your program",
+      "source": "# Write your Sensor Reading Analyzer here.",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Use the requirements above to write and test your own analyzer."
+    },
+    {
+      "id": "migrated-115",
+      "type": "heading",
+      "level": 3,
+      "content": "Test your analyzer"
+    },
+    {
+      "id": "migrated-116",
+      "type": "text",
+      "content": "Change only your list of distances and rerun your program for these cases. Check the number of readings, warning messages, and final count."
+    },
+    {
+      "id": "migrated-117",
+      "type": "table",
+      "headers": [
+        "Distances (cm)",
+        "Readings",
+        "Expected detections"
+      ],
+      "rows": [
+        [
+          "`[45, 32, 18, 27, 12]`",
+          "5",
+          "2"
+        ],
+        [
+          "`[19, 20, 21]`",
+          "3",
+          "1"
+        ],
+        [
+          "`[5, 10, 15]`",
+          "3",
+          "3"
+        ],
+        [
+          "`[20, 30, 50]`",
+          "3",
+          "0"
+        ],
+        [
+          "`[]`",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-118",
+      "type": "text",
+      "content": "Run your program twice with the same list. Make sure the count doesn't carry over from the previous run. Restore the original readings when finished."
+    },
+    {
+      "id": "migrated-119",
+      "type": "heading",
+      "level": 3,
+      "content": "Before you finish"
+    },
+    {
+      "id": "migrated-120",
+      "type": "text",
+      "content": "Complete both practice exercises and the final challenge. Make sure your debugging exercise no longer causes an error. Run each completed editor independently and check for unexpected errors. Your edits are not saved automatically yet; copy any code you want to keep before leaving the page."
+    },
+    {
+      "id": "migrated-121",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect."
+    },
+    {
+      "id": "migrated-122",
+      "type": "text",
+      "content": "You've now experimented with several ways of organizing information in Python.\n\nThink about what you discovered while completing the activities on this page.\n\n**Reflection 1: Organizing Information**\n\nWhy might storing several sensor measurements in a list be more useful than creating a separate variable for every measurement?\n\n**Reflection 2: Working With Indexes**\n\nWhat caused the `IndexError` in your debugging exercise, and how did you correct it?\n\n**Reflection 3: Choosing a Collection**\n\nWhat is one important difference between a list, a tuple, and a dictionary? When might you use each one?\n\n**Reflection 4: Your Sensor Reading Analyzer**\n\nHow many obstacles did your original program detect? What happened when you changed the distance measurements?\n\n**Reflection 5: Combining Your Skills**\n\nWhich Python concepts from earlier lessons did you use to complete the final challenge? How did those concepts work together?"
+    },
+    {
+      "id": "migrated-123",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "migrated-124",
+      "type": "text",
+      "content": "Congratulations! You can now organize information using lists, tuples, and dictionaries, and process collections using loops and decisions.\n\nYou've brought together many of the Python skills you've learned so far in your Sensor Reading Analyzer.\n\nIn **Lesson 7: Imports and Libraries**, you'll discover how to extend your programs using reusable tools and meet the Betabox Robotics library you'll use in Unit 2.\n\nReady to continue? Head to Lesson 7!"
+    }
+  ]
+}

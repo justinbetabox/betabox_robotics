@@ -1,0 +1,838 @@
+{
+  "id": "comparisons-and-decisions",
+  "blocks": [
+    {
+      "id": "migrated-001",
+      "type": "text",
+      "content": "Use the Run Code button beneath each editor to execute your program and see its output. Predict the result before you run each example, then change values and test your predictions. Each editor is a separate program. Your changes are not saved automatically yet."
+    },
+    {
+      "id": "migrated-002",
+      "type": "heading",
+      "level": 2,
+      "content": "Teaching Your Program to Make Decisions"
+    },
+    {
+      "id": "migrated-003",
+      "type": "text",
+      "content": "So far, your Python programs have followed instructions from top to bottom. You've learned how to display information, perform calculations, and store values in variables.\n\nBut what happens when a program needs to choose between different actions?\n\nImagine your Betabox car is driving toward a wall. Continuing forward without considering what's ahead would probably result in a collision.\n\nInstead, the car needs to answer questions about its surroundings."
+    },
+    {
+      "id": "migrated-004",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Is an obstacle nearby?",
+        "Is the battery running low?",
+        "Is the car ready to begin its mission?"
+      ]
+    },
+    {
+      "id": "migrated-005",
+      "type": "text",
+      "content": "The answers to these questions can help the program decide what to do next.\n\nIn this lesson, you'll learn how to give your programs the ability to make decisions.\n\n**Your goals for this lesson**\n\nBy the end, you'll be able to:"
+    },
+    {
+      "id": "migrated-006",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Compare numbers and variables.",
+        "Understand the results of Boolean expressions.",
+        "Use `if`, `else`, and `elif` statements.",
+        "Organize instructions using indentation.",
+        "Combine conditions using `and`, `or`, and `not`.",
+        "Create programs that respond differently to changing information."
+      ]
+    },
+    {
+      "id": "migrated-007",
+      "type": "text",
+      "content": "You won't need your physical robot for this lesson."
+    },
+    {
+      "id": "migrated-008",
+      "type": "heading",
+      "level": 2,
+      "content": "Asking Questions With Comparisons"
+    },
+    {
+      "id": "migrated-009",
+      "type": "text",
+      "content": "A comparison is an expression that asks a question about two values.\n\nFor example:"
+    },
+    {
+      "id": "migrated-010",
+      "type": "code",
+      "language": "text",
+      "source": "12 > 8\n"
+    },
+    {
+      "id": "migrated-011",
+      "type": "text",
+      "content": "This expression asks whether 12 is greater than 8.\n\nPython evaluates the expression and produces:"
+    },
+    {
+      "id": "migrated-012",
+      "type": "code",
+      "language": "text",
+      "source": "True\n"
+    },
+    {
+      "id": "migrated-013",
+      "type": "text",
+      "content": "What if we reversed the numbers?"
+    },
+    {
+      "id": "migrated-014",
+      "type": "code",
+      "language": "text",
+      "source": "8 > 12\n"
+    },
+    {
+      "id": "migrated-015",
+      "type": "text",
+      "content": "The result would be:"
+    },
+    {
+      "id": "migrated-016",
+      "type": "code",
+      "language": "text",
+      "source": "False\n"
+    },
+    {
+      "id": "migrated-017",
+      "type": "text",
+      "content": "Remember Booleans from the previous lesson? Comparisons are one of the main ways programs generate Boolean values."
+    },
+    {
+      "id": "migrated-018",
+      "type": "heading",
+      "level": 3,
+      "content": "Comparison Operators"
+    },
+    {
+      "id": "migrated-019",
+      "type": "text",
+      "content": "Python provides six common comparison operators."
+    },
+    {
+      "id": "migrated-020",
+      "type": "table",
+      "headers": [
+        "**Operator**",
+        "**Meaning**",
+        "**Example**",
+        "**Result**"
+      ],
+      "rows": [
+        [
+          "==",
+          "Equal to",
+          "6 == 6",
+          "True"
+        ],
+        [
+          "!=",
+          "Not equal to",
+          "4 != 9",
+          "True"
+        ],
+        [
+          "<",
+          "Less than",
+          "3 < 7",
+          "True"
+        ],
+        [
+          ">",
+          "Greater than",
+          "5 > 10",
+          "False"
+        ],
+        [
+          "<=",
+          "Less than or equal to",
+          "8 <= 8",
+          "True"
+        ],
+        [
+          ">=",
+          "Greater than or equal to",
+          "2 >= 5",
+          "False"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-021",
+      "type": "text",
+      "content": "These operators allow Python to evaluate information and determine whether something is true or false."
+    },
+    {
+      "id": "migrated-022",
+      "type": "heading",
+      "level": 3,
+      "content": "Assignment Is Not Comparison"
+    },
+    {
+      "id": "migrated-023",
+      "type": "text",
+      "content": "Pay special attention to the difference between `=` and `==`.\n\nIn the previous lesson, you learned how to assign values to variables."
+    },
+    {
+      "id": "migrated-024",
+      "type": "code",
+      "language": "text",
+      "source": "speed = 30\n"
+    },
+    {
+      "id": "migrated-025",
+      "type": "text",
+      "content": "This instruction assigns the value 30 to `speed`.\n\nHowever:"
+    },
+    {
+      "id": "migrated-026",
+      "type": "code",
+      "language": "text",
+      "source": "speed == 30\n"
+    },
+    {
+      "id": "migrated-027",
+      "type": "text",
+      "content": "This expression asks whether the value stored in `speed` is equal to 30.\n\nA single equals sign assigns information. Two equals signs compare information.\n\nMixing these up is a common mistake when learning Python."
+    },
+    {
+      "id": "make-comparisons",
+      "type": "python",
+      "title": "Try it 1: Make comparisons",
+      "source": "a = 9\nb = 12\n\nprint(\"Equal:\", a == b)\nprint(\"Not equal:\", a != b)\nprint(\"Less than:\", a < b)\nprint(\"Greater than:\", a > b)\nprint(\"Less than or equal:\", a <= b)\nprint(\"Greater than or equal:\", a >= b)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 10,
+      "instructions": "Predict the six results, then run the program. Change the two numbers so some of your results become different.\n\n**Reminder:** Use `==` to compare two values, not `=`."
+    },
+    {
+      "id": "migrated-028",
+      "type": "heading",
+      "level": 2,
+      "content": "Comparing Variables"
+    },
+    {
+      "id": "migrated-029",
+      "type": "text",
+      "content": "Comparisons become much more useful when information is stored in variables.\n\nImagine a robot has measured the distance to an object."
+    },
+    {
+      "id": "migrated-030",
+      "type": "code",
+      "language": "text",
+      "source": "distance = 35\n\nprint(distance < 20)\n"
+    },
+    {
+      "id": "migrated-031",
+      "type": "text",
+      "content": "Python uses the value stored in `distance` to evaluate the comparison.\n\nBecause 35 is not less than 20, the program displays `False`.\n\nHowever, if the distance changes to 12, the same comparison produces `True`.\n\nThe comparison itself doesn't need to change. Only the information being compared changes.\n\nThis is particularly useful in robotics because sensor measurements are constantly changing."
+    },
+    {
+      "id": "migrated-032",
+      "type": "heading",
+      "level": 2,
+      "content": "Making Decisions With If Statements"
+    },
+    {
+      "id": "migrated-033",
+      "type": "text",
+      "content": "A comparison can tell us whether something is true or false, but how can we use that information to perform an action?\n\nPython provides the `if` statement.\n\nAn `if` statement runs a group of instructions only when its condition is true.\n\nFor example:"
+    },
+    {
+      "id": "migrated-034",
+      "type": "code",
+      "language": "text",
+      "source": "temperature = 85\n\nif temperature > 80:\n    print(\"Temperature is high!\")\n"
+    },
+    {
+      "id": "migrated-035",
+      "type": "text",
+      "content": "Python first checks whether `temperature` is greater than 80.\n\nBecause the condition is true, Python displays the message.\n\nIf the temperature were 65 instead, Python would skip that instruction.\n\nNothing would be displayed, and that would be perfectly normal.\n\nThe program is following the condition you gave it."
+    },
+    {
+      "id": "migrated-036",
+      "type": "heading",
+      "level": 3,
+      "content": "Understanding the Structure"
+    },
+    {
+      "id": "migrated-037",
+      "type": "text",
+      "content": "An `if` statement has three important parts.\n\n**The keyword**\n\nThe word `if` tells Python that you're describing a condition.\n\n**The condition**\n\nThe expression following `if` determines whether the instructions should run.\n\n**The colon**\n\nThe colon (`:`) marks the beginning of the instructions associated with the condition.\n\nThe instructions themselves must be indented."
+    },
+    {
+      "id": "migrated-038",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Indentation Matters"
+    },
+    {
+      "id": "migrated-039",
+      "type": "text",
+      "content": "Indentation refers to the spaces at the beginning of a line of code.\n\nUnlike some programming languages, Python uses indentation to understand how instructions are grouped together.\n\nConsider this example:"
+    },
+    {
+      "id": "migrated-040",
+      "type": "code",
+      "language": "text",
+      "source": "temperature = 85\n\nif temperature > 80:\n    print(\"Temperature is high!\")\n    print(\"Cooling recommended.\")\n\nprint(\"Temperature check complete.\")\n"
+    },
+    {
+      "id": "migrated-041",
+      "type": "text",
+      "content": "The first two messages are indented beneath the `if` statement.\n\nThey only appear when the temperature is greater than 80.\n\nThe final message is not indented, so it appears regardless of the temperature.\n\nPython programmers typically use four spaces for each level of indentation.\n\nIncorrect indentation can cause errors or make your program behave differently than intended.\n\nPay attention to how your code lines up as you complete the editor activities."
+    },
+    {
+      "id": "conditional-instructions",
+      "type": "python",
+      "title": "Try it 2: Run an instruction conditionally",
+      "source": "distance = 12\n\nif distance < 20:\n    print(\"Object nearby!\")\n    print(\"Slow down.\")\n\nprint(\"Distance check finished.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Run the program, then change `distance` to 35 and run it again. Which messages disappear? Which message remains?\n\nTry indenting the final `print()` to match the other two. Run the experiment again, then restore its original indentation."
+    },
+    {
+      "id": "migrated-042",
+      "type": "heading",
+      "level": 2,
+      "content": "Choosing Between Two Actions"
+    },
+    {
+      "id": "migrated-043",
+      "type": "text",
+      "content": "Sometimes you want your program to perform one action when a condition is true and another when it is false.\n\nThat's where `else` comes in."
+    },
+    {
+      "id": "migrated-044",
+      "type": "code",
+      "language": "text",
+      "source": "distance = 45\n\nif distance < 25:\n    print(\"Obstacle nearby.\")\nelse:\n    print(\"Path is clear.\")\n"
+    },
+    {
+      "id": "migrated-045",
+      "type": "text",
+      "content": "Python evaluates the condition.\n\nIf it is true, Python runs the instructions beneath `if`.\n\nOtherwise, Python runs the instructions beneath `else`.\n\nOnly one of these two groups of instructions will execute."
+    },
+    {
+      "id": "migrated-046",
+      "type": "heading",
+      "level": 3,
+      "content": "What Is a Branch?"
+    },
+    {
+      "id": "migrated-047",
+      "type": "text",
+      "content": "Each possible path through a decision is called a branch.\n\nYou can think of a decision as a fork in a road.\n\nDepending on the condition, the program follows one path or the other.\n\nIn robotics, branching allows the same program to respond appropriately to different situations.\n\nA car might continue moving when its path is clear or stop when an obstacle is detected.\n\nFor now, we'll practice displaying messages instead of controlling motors."
+    },
+    {
+      "id": "two-actions",
+      "type": "python",
+      "title": "Try it 3: Choose between two actions",
+      "source": "distance = 25\n\nif distance < 20:\n    print(\"Stop!\")\nelse:\n    print(\"Path is clear.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Change the distance until you see both possible messages, one at a time. Test exactly 20 as well.\n\nCan you make the warning include 20 without changing the threshold?"
+    },
+    {
+      "id": "temperature-alert",
+      "type": "python",
+      "title": "Your turn: Temperature alert",
+      "source": "# Write your temperature alert here.",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 4,
+      "instructions": "Create a variable called `temperature`. Write an `if` and `else` statement that displays `Temperature is high!` when the value is greater than 80, and `Temperature is okay.` otherwise.\n\nTest 75, 80, and 85. Make sure both branches work."
+    },
+    {
+      "id": "migrated-048",
+      "type": "heading",
+      "level": 2,
+      "content": "Making More Than Two Choices"
+    },
+    {
+      "id": "migrated-049",
+      "type": "text",
+      "content": "What if your program needs more than two possible responses?\n\nPython provides `elif`, which stands for \"else if.\"\n\nAn `elif` statement lets you check another condition when the previous condition is false.\n\nImagine a program that classifies the amount of charge remaining in a battery."
+    },
+    {
+      "id": "migrated-050",
+      "type": "code",
+      "language": "text",
+      "source": "battery_percent = 35\n\nif battery_percent < 10:\n    print(\"Battery critical!\")\nelif battery_percent < 40:\n    print(\"Battery low.\")\nelse:\n    print(\"Battery okay.\")\n"
+    },
+    {
+      "id": "migrated-051",
+      "type": "text",
+      "content": "Python checks the conditions from top to bottom.\n\nFirst, it checks whether the battery percentage is below 10.\n\nThat condition is false, so it checks whether the percentage is below 40.\n\nThat condition is true, so it displays:\n\nBattery low.\n\nThe remaining branch is skipped."
+    },
+    {
+      "id": "migrated-052",
+      "type": "heading",
+      "level": 3,
+      "content": "Why the Order Matters"
+    },
+    {
+      "id": "migrated-053",
+      "type": "text",
+      "content": "What would happen if we checked whether the battery percentage was below 40 before checking whether it was below 10?\n\nA battery percentage of 5 satisfies both conditions.\n\nHowever, Python runs only the first matching branch in an `if`, `elif`, and `else` structure.\n\nThe program might display the low battery message instead of the more urgent critical battery message.\n\nWhen designing decisions, consider which conditions should be checked first."
+    },
+    {
+      "id": "three-actions",
+      "type": "python",
+      "title": "Try it 4: Choose between three actions",
+      "source": "battery_voltage = 7.5\n\nif battery_voltage < 7.0:\n    print(\"Battery critical!\")\nelif battery_voltage < 7.4:\n    print(\"Battery low.\")\nelse:\n    print(\"Battery okay.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 9,
+      "instructions": "These pretend battery voltages use example thresholds, not real battery safety settings.\n\nTry 6.8, 7.0, 7.2, 7.4, and 7.6. Make each message appear at least once.\n\nNow swap the two conditions and their messages. What happens to a reading of 6.8? Restore the original order before moving on."
+    },
+    {
+      "id": "migrated-054",
+      "type": "heading",
+      "level": 2,
+      "content": "Using Boolean Variables as Conditions"
+    },
+    {
+      "id": "migrated-055",
+      "type": "text",
+      "content": "A condition doesn't always need a comparison.\n\nRemember that a Boolean variable already contains either `True` or `False`.\n\nFor example:"
+    },
+    {
+      "id": "migrated-056",
+      "type": "code",
+      "language": "text",
+      "source": "mission_ready = True\n\nif mission_ready:\n    print(\"Mission approved!\")\n"
+    },
+    {
+      "id": "migrated-057",
+      "type": "text",
+      "content": "Because `mission_ready` contains `True`, Python runs the indented instruction.\n\nIf the value changes to `False`, Python skips it.\n\nYou don't need to write:"
+    },
+    {
+      "id": "migrated-058",
+      "type": "code",
+      "language": "text",
+      "source": "if mission_ready == True:\n"
+    },
+    {
+      "id": "migrated-059",
+      "type": "text",
+      "content": "Although that comparison is valid, using the Boolean variable directly is simpler and easier to read."
+    },
+    {
+      "id": "boolean-conditions",
+      "type": "python",
+      "title": "Try it 5: Use Boolean variables",
+      "source": "car_ready = True\n\nif car_ready:\n    print(\"Car is ready!\")\nelse:\n    print(\"Car is not ready.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Change `car_ready` between `True` and `False`. Observe which message appears.\n\n**Reminder:** Boolean values do not need quotation marks."
+    },
+    {
+      "id": "migrated-060",
+      "type": "heading",
+      "level": 2,
+      "content": "Combining Multiple Conditions"
+    },
+    {
+      "id": "migrated-061",
+      "type": "text",
+      "content": "Some decisions depend on more than one piece of information.\n\nFor example, a robot might need enough battery power and a clear path before beginning a mission.\n\nPython allows us to combine conditions using three logical operators: `and`, `or`, and `not`."
+    },
+    {
+      "id": "migrated-062",
+      "type": "heading",
+      "level": 3,
+      "content": "And: Both Conditions Must Be True"
+    },
+    {
+      "id": "migrated-063",
+      "type": "text",
+      "content": "Use `and` when all the conditions involved must be true for an action to happen."
+    },
+    {
+      "id": "migrated-064",
+      "type": "code",
+      "language": "text",
+      "source": "battery_okay = True\npath_clear = True\n\nif battery_okay and path_clear:\n    print(\"Begin mission!\")\n"
+    },
+    {
+      "id": "migrated-065",
+      "type": "text",
+      "content": "If either variable becomes false, the program will not display the message.\n\nBoth requirements must be satisfied."
+    },
+    {
+      "id": "logical-and",
+      "type": "python",
+      "title": "Experiment: Combine conditions with and",
+      "source": "battery_voltage = 7.8\ncar_ready = True\n\nif battery_voltage >= 7.4 and car_ready:\n    print(\"Ready to start!\")\nelse:\n    print(\"Wait before starting.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Try all four combinations of `car_ready` and `battery_voltage >= 7.4`. For the voltage, use 7.2 and 7.8. Find the combination that allows the mission to start. These are practice values only."
+    },
+    {
+      "id": "migrated-066",
+      "type": "heading",
+      "level": 3,
+      "content": "Or: At Least One Condition Must Be True"
+    },
+    {
+      "id": "migrated-067",
+      "type": "text",
+      "content": "Use `or` when any one of the conditions is enough to trigger an action."
+    },
+    {
+      "id": "migrated-068",
+      "type": "code",
+      "language": "text",
+      "source": "obstacle_detected = True\nemergency_stop = False\n\nif obstacle_detected or emergency_stop:\n    print(\"Stop the car!\")\n"
+    },
+    {
+      "id": "migrated-069",
+      "type": "text",
+      "content": "The message appears if an obstacle is detected, an emergency stop is requested, or both happen."
+    },
+    {
+      "id": "logical-or",
+      "type": "python",
+      "title": "Experiment: Combine conditions with or",
+      "source": "object_close = True\nbattery_low = False\n\nif object_close or battery_low:\n    print(\"Car should stop.\")\nelse:\n    print(\"Car can continue.\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 8,
+      "instructions": "Test every combination of the two Boolean variables. Which combination allows the car to continue?"
+    },
+    {
+      "id": "migrated-070",
+      "type": "heading",
+      "level": 3,
+      "content": "Not: Reverse a Boolean Value"
+    },
+    {
+      "id": "migrated-071",
+      "type": "text",
+      "content": "The operator `not` reverses the result of a Boolean expression.\n\n`not True` produces `False`.\n\n`not False` produces `True`.\n\nFor example:"
+    },
+    {
+      "id": "migrated-072",
+      "type": "code",
+      "language": "text",
+      "source": "path_clear = False\n\nif not path_clear:\n    print(\"Find another route.\")\n"
+    },
+    {
+      "id": "migrated-073",
+      "type": "text",
+      "content": "Because `path_clear` is false, `not path_clear` becomes true.\n\nThe program displays the message."
+    },
+    {
+      "id": "logical-not",
+      "type": "python",
+      "title": "Experiment: Reverse a condition with not",
+      "source": "car_ready = False\n\nif not car_ready:\n    print(\"Check the car before starting.\")\nelse:\n    print(\"Ready!\")",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 7,
+      "instructions": "Run the program twice, once with `car_ready` set to `True` and once with it set to `False`. Notice how `not` affects the decision."
+    },
+    {
+      "id": "migrated-074",
+      "type": "heading",
+      "level": 3,
+      "content": "Comparing Logical Operators"
+    },
+    {
+      "id": "migrated-075",
+      "type": "table",
+      "headers": [
+        "**First value**",
+        "**Second value**",
+        "**and**",
+        "**or**"
+      ],
+      "rows": [
+        [
+          "True",
+          "True",
+          "True",
+          "True"
+        ],
+        [
+          "True",
+          "False",
+          "False",
+          "True"
+        ],
+        [
+          "False",
+          "True",
+          "False",
+          "True"
+        ],
+        [
+          "False",
+          "False",
+          "False",
+          "False"
+        ]
+      ]
+    },
+    {
+      "id": "migrated-076",
+      "type": "text",
+      "content": "A table like this is called a truth table. It shows the possible combinations of Boolean values and their results.\n\nUnderstanding these operators will help you create more flexible robot programs."
+    },
+    {
+      "id": "migrated-077",
+      "type": "heading",
+      "level": 2,
+      "content": "Testing Your Decisions"
+    },
+    {
+      "id": "migrated-078",
+      "type": "text",
+      "content": "Writing a decision is only part of the programming process.\n\nYou also need to make sure it behaves correctly in different situations.\n\nImagine you've programmed a warning that appears when the distance to an object is less than 20 centimeters.\n\nYou could test it with three values:"
+    },
+    {
+      "id": "migrated-079",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "10 centimeters",
+        "20 centimeters",
+        "30 centimeters"
+      ]
+    },
+    {
+      "id": "migrated-080",
+      "type": "text",
+      "content": "Notice that the middle value is especially interesting.\n\nIs 20 less than 20?\n\nNo, it isn't.\n\nIf you wanted the warning to appear at exactly 20 centimeters as well, you would need to use `<=` instead of `<`.\n\nValues near the point where a decision changes are called boundary values. Testing them can help you discover mistakes that might otherwise go unnoticed."
+    },
+    {
+      "id": "test-boundary",
+      "type": "python",
+      "title": "Experiment: Test the boundary",
+      "source": "distance = 20\nwarning_distance = 20\n\nprint(\"Warning:\", distance < warning_distance)",
+      "editable": true,
+      "runnable": true,
+      "show_line_numbers": true,
+      "min_lines": 5,
+      "instructions": "The imaginary obstacle warning uses a distance threshold of 20 cm.\n\nTry `distance` values of 15, 20, and 25. Notice what happens at exactly 20. Change `<` to `<=` and test again."
+    },
+    {
+      "id": "migrated-081",
+      "type": "heading",
+      "level": 2,
+      "content": "Debugging Conditional Statements"
+    },
+    {
+      "id": "migrated-082",
+      "type": "text",
+      "content": "When a decision doesn't work as expected, check the following:"
+    },
+    {
+      "id": "migrated-083",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Did you use `==` when comparing values for equality?",
+        "Did you include a colon after the condition?",
+        "Are the instructions indented correctly?",
+        "Are your conditions written in the correct order?",
+        "Did you use the correct comparison or logical operator?"
+      ]
+    },
+    {
+      "id": "migrated-084",
+      "type": "text",
+      "content": "A program can run without reporting an error and still make the wrong decision.\n\nThat's why testing different situations is so important."
+    },
+    {
+      "id": "migrated-087",
+      "type": "challenge",
+      "title": "Debugging lab: Repair the decision",
+      "instructions": "The commented lines below contain a broken conditional statement.",
+      "blocks": [
+        {
+          "id": "migrated-085",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Remove the ` #  ` at the beginning of the two `if` and `print` lines.",
+            "Run the program to see the error.",
+            "Fix the missing punctuation and indentation. Run it again.",
+            "Test whether the message disappears when `distance` is 30."
+          ]
+        },
+        {
+          "id": "migrated-086",
+          "type": "text",
+          "content": "The broken lines are commented out at first so the starter program can run without errors."
+        },
+        {
+          "id": "debug-decision",
+          "type": "python",
+          "source": "distance = 10\n\n# if distance < 20\n# print(\"Stop!\")",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 5
+        }
+      ]
+    },
+    {
+      "id": "migrated-088",
+      "type": "heading",
+      "level": 2,
+      "content": "Why Decisions Matter for Your Robot"
+    },
+    {
+      "id": "migrated-089",
+      "type": "text",
+      "content": "Without decisions, a robot would simply follow a predetermined set of instructions.\n\nIt might drive forward, turn, and stop, but it wouldn't necessarily respond to changes in its surroundings.\n\nBy combining variables, sensor readings, and conditional statements, we can begin creating programs that react to the environment.\n\nThese skills will eventually help your car avoid obstacles, follow lines, recognize objects, and perform more complex tasks."
+    },
+    {
+      "id": "migrated-090",
+      "type": "heading",
+      "level": 2,
+      "content": "Time to Experiment!"
+    },
+    {
+      "id": "migrated-091",
+      "type": "text",
+      "content": "You've experimented with comparisons, branches, Boolean expressions, logical operators, and boundary values. Now combine those ideas in a mission-check program.\n\nTest your program with different values and make sure every possible branch works. The readings and thresholds used in this activity are practice values, not instructions for operating the physical robot."
+    },
+    {
+      "id": "migrated-096",
+      "type": "challenge",
+      "title": "Your challenge: Mission Check",
+      "instructions": "Write a program to help an **imaginary** car decide if it is ready to start a mission. Use the variables `car_ready`, `battery_voltage`, and `distance`.\n\nCheck these requirements **in order**:",
+      "blocks": [
+        {
+          "id": "migrated-092",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "If the car is not ready, display `Car is not ready.`",
+            "Otherwise, if the battery voltage is below 7.0, display `Battery too low.`",
+            "Otherwise, if the distance is below 20, display `Obstacle detected.`",
+            "Otherwise, display `Ready for mission!`"
+          ]
+        },
+        {
+          "id": "migrated-093",
+          "type": "text",
+          "content": "Exactly one message should appear per run. Use an `if`, `elif`, and `else` structure.\n\nTry these test cases by changing the values in your program:"
+        },
+        {
+          "id": "migrated-094",
+          "type": "table",
+          "headers": [
+            "Car ready",
+            "Battery voltage",
+            "Distance (cm)",
+            "Expected message"
+          ],
+          "rows": [
+            [
+              "`False`",
+              "6.5",
+              "10",
+              "Car is not ready."
+            ],
+            [
+              "`True`",
+              "6.5",
+              "10",
+              "Battery too low."
+            ],
+            [
+              "`True`",
+              "7.5",
+              "10",
+              "Obstacle detected."
+            ],
+            [
+              "`True`",
+              "7.5",
+              "30",
+              "Ready for mission!"
+            ],
+            [
+              "`True`",
+              "7.0",
+              "20",
+              "Ready for mission!"
+            ]
+          ]
+        },
+        {
+          "id": "migrated-095",
+          "type": "text",
+          "content": "**Extra challenge:** Add a Boolean variable named `emergency_stop`. If it is true, the program should display `Emergency stop!` before considering any other condition. Test it when all the other requirements are satisfied.\n\nThese readings and thresholds are for practice only, not real robot operating or battery safety settings."
+        },
+        {
+          "id": "mission-check",
+          "type": "python",
+          "source": "# Start your mission-check program here.\ncar_ready = True\nbattery_voltage = 7.5\ndistance = 30\n\n# Write your decision statements below.",
+          "editable": true,
+          "runnable": true,
+          "show_line_numbers": true,
+          "min_lines": 7
+        }
+      ]
+    },
+    {
+      "id": "migrated-097",
+      "type": "heading",
+      "level": 3,
+      "content": "Final check"
+    },
+    {
+      "id": "migrated-098",
+      "type": "text",
+      "content": "Run each completed exercise again. Check that the debugging exercise is fixed and your mission-check program produces the expected message for each of the five test cases. Each run starts fresh, so include all required variables and conditions in the same editor. Correct any unexpected errors before moving on."
+    },
+    {
+      "id": "migrated-099",
+      "type": "heading",
+      "level": 2,
+      "content": "Let's Reflect."
+    },
+    {
+      "id": "migrated-100",
+      "type": "text",
+      "content": "Now that you've experimented with Python decisions, think about what you discovered.\n\n**Reflection 1: Making Comparisons**\n\nWhat is the difference between using `=` and `==`? Why is that distinction important?\n\n**Reflection 2: Following Different Paths**\n\nDescribe an example from the activities on this page where changing a variable caused your program to follow a different branch.\n\n**Reflection 3: Testing Boundaries**\n\nWhat happened when you tested a value exactly equal to the number in one of your conditions? How would changing the comparison operator affect the result?\n\n**Reflection 4: Combining Conditions**\n\nDescribe a situation where a robot should use `and` and another situation where it should use `or`.\n\n**Reflection 5: Your Mission Check**\n\nHow did you test that every possible mission-check message could appear? Why did the order of your conditions matter?"
+    },
+    {
+      "id": "migrated-101",
+      "type": "heading",
+      "level": 2,
+      "content": "Lesson Complete!"
+    },
+    {
+      "id": "migrated-102",
+      "type": "text",
+      "content": "Congratulations! Your programs can now do more than follow a fixed sequence of instructions.\n\nYou can compare information, combine conditions, and create programs that make decisions.\n\nThese skills are essential for building robots that respond to the world around them.\n\nIn **Lesson 4: Functions, Arguments, and Return Values**, you'll learn how to organize instructions into reusable pieces of code, give them information, and receive results.\n\nReady to continue? Head to Lesson 4!"
+    }
+  ]
+}

@@ -171,6 +171,13 @@ def main() -> None:
     for account in BETABOX_ACCOUNTS:
         create_workspace(account)
 
+    print("Initializing published curriculum storage...")
+
+    from betabox_robotics.curriculum_format.installer import initialize_storage
+    from betabox_robotics.curriculum_format.storage import CurriculumStorage
+
+    initialize_storage(CurriculumStorage())
+
     print("Provisioning Betabox curriculum...")
 
     populate_curriculum(

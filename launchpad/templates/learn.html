@@ -27,7 +27,20 @@ endblock %} {% block interior_styles %}
 </style>
 {% endblock %} {% block page_content %}
 
+{% if catalog_error %}
+    <p role="status">Some installed curriculum is unavailable. Contact your administrator.</p>
+{% endif %}
 <section class="learn-courses">
+    {% if installed_curricula %}
+        {% for curriculum in installed_curricula %}
+            <article class="learn-course-card">
+                <h2>{{ curriculum.title }}</h2>
+                <p>{{ curriculum.description }}</p>
+                <p>Version {{ curriculum.version }}</p>
+                <a class="button" href="{{ curriculum.href }}">Start Learning</a>
+            </article>
+        {% endfor %}
+    {% elif can_use_curriculum and not catalog_error %}
     <article class="learn-course-card">
         <h2>Python Fundamentals</h2>
 
@@ -53,6 +66,14 @@ endblock %} {% block interior_styles %}
             Start Learning
         </a>
     </article>
+    {% endif %}
+    {% if can_use_curriculum and not installed_curricula and not catalog_error %}
+        <article class="learn-course-card">
+            <h2>Curriculum Reference</h2>
+            <p>Development fixture for testing the lesson renderer.</p>
+            <a class="button" href="{{ url('reference-page') }}">Open Reference</a>
+        </article>
+    {% endif %}
 </section>
 
 {% endblock %}

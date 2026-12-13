@@ -36,6 +36,7 @@ from betabox_robotics.services.install_checks import (
     check_obsolete_audio_sudoers,
     check_offline_dns,
     check_private_curriculum,
+    check_public_curriculum,
     check_runtime_media,
     check_service_enabled,
     check_service_installed,
@@ -156,6 +157,7 @@ def collect_checks(
 
     # Required templates and optional teacher curriculum.
     checks.append(check_private_curriculum())
+    checks.append(check_public_curriculum())
 
     # Offline clock recovery installation checks.
     checks.append(check_executable("fake-hwclock"))

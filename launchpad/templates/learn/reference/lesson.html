@@ -56,7 +56,7 @@
 
                     <a
                         class="learn-sidebar-item {{ 'is-active' if is_active else '' }}"
-                        href="{{ url('reference-lesson-page', course=selection.course.slug, unit=selection.unit.slug, lesson=item.slug) }}"
+                        href="{{ lesson_url(item) if lesson_url is defined else url('reference-lesson-page', course=selection.course.slug, unit=selection.unit.slug, lesson=item.slug) }}"
                         {% if is_active %}
                             aria-current="page"
                         {% endif %}

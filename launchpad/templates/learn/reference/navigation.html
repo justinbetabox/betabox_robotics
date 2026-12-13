@@ -22,7 +22,7 @@
         <div class="learn-course-intro-content">
 
             <p class="eyebrow">
-                Development Reference
+                {{ 'Development Reference' if page.eyebrow == 'Reference Curriculum' else 'Betabox Curriculum' }}
             </p>
 
             <h2 class="page-title">
@@ -38,7 +38,9 @@
                     {{ cards | length }} {{ section_title }}
                 </span>
                 <span>Offline Curriculum</span>
-                <span>Development Preview</span>
+                {% if page.eyebrow == 'Reference Curriculum' %}
+                    <span>Development Preview</span>
+                {% endif %}
             </div>
 
         </div>

@@ -84,6 +84,12 @@ def _without_args(
     return wrapped
 
 
+def _curriculum_main(argv: list[str] | None = None) -> int:
+    from betabox_robotics.curriculum_format.admin import main
+
+    return main(argv)
+
+
 COMMANDS: dict[
     str,
     tuple[
@@ -91,6 +97,10 @@ COMMANDS: dict[
         CommandHandler,
     ],
 ] = {
+    "curriculum": (
+        "Validate, install and manage published curricula",
+        _curriculum_main,
+    ),
     "install-check": (
         "Run installation checks that do not require rebooted hardware",
         install_check_main,

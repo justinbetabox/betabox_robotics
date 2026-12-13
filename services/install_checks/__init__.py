@@ -4,6 +4,7 @@ from .clock import (
 )
 from .curriculum import (
     check_private_curriculum,
+    check_public_curriculum,
 )
 from .execution import (
     check_execution_account_groups,
@@ -63,6 +64,7 @@ __all__ = [
     "check_obsolete_audio_sudoers",
     "check_offline_dns",
     "check_private_curriculum",
+    "check_public_curriculum",
     "check_runtime_media",
     "check_service_enabled",
     "check_service_installed",

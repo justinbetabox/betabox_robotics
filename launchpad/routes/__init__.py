@@ -13,6 +13,7 @@ from .information import setup_information_routes
 from .jupyter import setup_jupyter_routes
 from .learn import setup_learn_routes
 from .curriculum import setup_curriculum_routes
+from .installed_curriculum import setup_installed_curriculum_routes
 from .media import setup_media_routes
 from .preferences import setup_preferences_routes
 from .services import setup_services_routes
@@ -31,6 +32,7 @@ def setup_routes(
     setup_jupyter_routes(app)
     setup_learn_routes(app)
     setup_curriculum_routes(app)
+    setup_installed_curriculum_routes(app)
     setup_vision_routes(app)
     setup_media_routes(app)
     setup_calibration_routes(app)

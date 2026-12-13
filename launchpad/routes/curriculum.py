@@ -80,6 +80,7 @@ def render_navigation(
     back_url,
     back_label,
     section_title,
+    eyebrow="Reference Curriculum",
 ):
     return aiohttp_jinja2.render_template(
         "learn/reference/navigation.html",
@@ -87,7 +88,7 @@ def render_navigation(
         {
             "page": {
                 "title": title,
-                "eyebrow": "Reference Curriculum",
+                "eyebrow": eyebrow,
                 "main_class": (
                     "page-layout learn-course-layout"
                 ),

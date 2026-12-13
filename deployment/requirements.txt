@@ -3,3 +3,4 @@ aiohttp-jinja2==1.6
 aiortc==1.15.0
 ipykernel==7.3.0
 pamela==1.2.0
+jsonschema>=4.18,<5

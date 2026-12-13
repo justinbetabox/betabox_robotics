@@ -59,3 +59,18 @@ def check_private_curriculum(
             "Private source ownership and permissions correct."
         ),
     )
+
+
+def check_public_curriculum() -> CheckResult:
+    """Verify initialized published curriculum storage and active metadata."""
+    from betabox_robotics import __version__
+    from betabox_robotics.curriculum_format.admin import check_storage
+    from jsonschema import ValidationError
+
+    name = "curriculum:published"
+    try:
+        result = check_storage(sdk_version=__version__)
+    except (OSError, ValueError, ValidationError, RecursionError) as exc:
+        return CheckResult(name=name, ok=False, message=str(exc))
+    return CheckResult(name=name, ok=True,
+                       message=f"Published storage verified: {len(result.releases)} active curricula")

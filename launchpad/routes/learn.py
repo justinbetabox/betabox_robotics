@@ -82,6 +82,29 @@ _execution_lock = asyncio.Lock()
 async def learn_page(
     request: web.Request,
 ) -> web.Response:
+    from .installed_curriculum import ERRORS, installed_catalog, logger
+
+    cards = []
+    catalog_error = False
+    can_use_curriculum = request[LAUNCHPAD_CONTEXT_KEY].can(Permission.CODE)
+    if can_use_curriculum:
+        try:
+            catalog = await installed_catalog()
+            catalog_error = bool(catalog.issues)
+            for issue in catalog.issues:
+                logger.warning("Unavailable curriculum %s: %s", issue.curriculum_id, issue.message)
+            for release in catalog.releases:
+                cards.append({
+                    "title": release.title,
+                    "description": release.manifest["curriculum"]["description"],
+                    "version": release.version,
+                    "href": str(request.app.router["installed-curriculum-page"].url_for(
+                        curriculum_id=release.curriculum_id, version=release.version)),
+                })
+        except ERRORS:
+            logger.exception("Unable to discover installed curricula")
+            catalog_error = True
+
     return aiohttp_jinja2.render_template(
         "learn.html",
         request,
@@ -91,6 +114,9 @@ async def learn_page(
                 "eyebrow": "Betabox Curriculum",
                 "main_class": "page-layout learn-layout",
             },
+            "installed_curricula": cards,
+            "catalog_error": catalog_error,
+            "can_use_curriculum": can_use_curriculum,
         },
     )
 

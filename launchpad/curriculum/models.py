@@ -23,13 +23,11 @@ class LessonSelection:
     next_lesson: dict | None
 
 
-class Curriculum:
-    """Read-only interface to validated curriculum documents."""
+class CurriculumNavigation:
+    """Shared navigation over validated curriculum metadata."""
 
-    def __init__(self, manifest, documents, asset_payload):
+    def __init__(self, manifest):
         self._manifest = deepcopy(manifest)
-        self._documents = deepcopy(documents)
-        self._asset_payload = dict(asset_payload)
 
         self._assets = {
             asset["id"]: asset
@@ -59,10 +57,6 @@ class Curriculum:
         )
 
     @property
-    def lesson_count(self):
-        return len(self._documents)
-
-    @property
     def asset_count(self):
         return len(self._assets)
 
@@ -71,15 +65,8 @@ class Curriculum:
             self._assets.get(asset_id)
         )
 
-    def get_asset_content(self, asset_id):
-        """Return metadata and verified bytes for a declared asset."""
-
-        asset = self.get_asset(asset_id)
-
-        if asset is None:
-            return None
-
-        return asset, self._asset_payload[asset["path"]]
+    def _document_for_path(self, path):
+        raise NotImplementedError
 
     def get_course(self, course_slug):
         for course in self.courses:
@@ -148,9 +135,7 @@ class Curriculum:
                         course=course,
                         unit=unit,
                         lesson=lesson,
-                        document=deepcopy(
-                            self._documents[path]
-                        ),
+                        document=self._document_for_path(path),
                         course_number=course_number,
                         unit_number=unit_number,
                         lesson_number=index + 1,
@@ -159,3 +144,25 @@ class Curriculum:
                     )
 
         return None
+
+
+class Curriculum(CurriculumNavigation):
+    """Small, trusted reference fixture with in-memory payloads."""
+
+    def __init__(self, manifest, documents, asset_payload):
+        super().__init__(manifest)
+        self._documents = deepcopy(documents)
+        self._asset_payload = dict(asset_payload)
+
+    @property
+    def lesson_count(self):
+        return len(self._documents)
+
+    def _document_for_path(self, path):
+        return deepcopy(self._documents[path])
+
+    def get_asset_content(self, asset_id):
+        asset = self.get_asset(asset_id)
+        if asset is None:
+            return None
+        return asset, self._asset_payload[asset["path"]]

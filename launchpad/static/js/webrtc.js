@@ -108,6 +108,40 @@ export class VideoConnection {
 
             await peerConnection.setLocalDescription(offer);
 
+            // Our signaling protocol does not support trickle ICE.
+            // Gather local candidates before sending the offer.
+            await new Promise((resolve, reject) => {
+                if (peerConnection.iceGatheringState === "complete") {
+                    resolve();
+                    return;
+                }
+
+                const cleanup = () => {
+                    window.clearTimeout(timeout);
+                    peerConnection.removeEventListener(
+                        "icegatheringstatechange", checkState
+                    );
+                };
+
+                const checkState = () => {
+                    if (peerConnection.iceGatheringState === "complete") {
+                        cleanup();
+                        resolve();
+                    }
+                };
+
+                const timeout = window.setTimeout(() => {
+                    cleanup();
+                    reject(new Error("ICE gathering timed out"));
+                }, 10000);
+
+                peerConnection.addEventListener(
+                    "icegatheringstatechange", checkState
+                );
+
+                checkState();
+            });
+
             const localDescription = peerConnection.localDescription;
 
             if (localDescription === null) {

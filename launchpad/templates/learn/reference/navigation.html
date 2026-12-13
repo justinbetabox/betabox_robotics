@@ -1,0 +1,100 @@
+{% extends "interior.html" %}
+
+{% block body_class %}
+    interior-body learn-page learn-course-page
+{% endblock %}
+
+{% block interior_styles %}
+    <link
+        rel="stylesheet"
+        href="{{ url('static', filename='css/learn.css') }}"
+    >
+{% endblock %}
+
+{% block page_content %}
+<div class="learn-course">
+
+    <a class="back-link" href="{{ back_url }}">
+        ← {{ back_label }}
+    </a>
+
+    <section class="learn-course-intro">
+        <div class="learn-course-intro-content">
+
+            <p class="eyebrow">
+                Development Reference
+            </p>
+
+            <h2 class="page-title">
+                {{ title }}
+            </h2>
+
+            <p class="page-description">
+                {{ description }}
+            </p>
+
+            <div class="learn-course-details">
+                <span>
+                    {{ cards | length }} {{ section_title }}
+                </span>
+                <span>Offline Curriculum</span>
+                <span>Development Preview</span>
+            </div>
+
+        </div>
+
+        <div
+            class="learn-course-symbol"
+            aria-hidden="true"
+        >
+            &lt;/&gt;
+        </div>
+    </section>
+
+    <section class="learn-course-lessons">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">
+                    Curriculum Navigation
+                </p>
+
+                <h2 class="section-title">
+                    {{ section_title }}
+                </h2>
+            </div>
+        </div>
+
+        <div class="learn-lesson-grid">
+
+            {% for card in cards %}
+                <a
+                    class="action-card accent-green learn-lesson-card"
+                    href="{{ card.href }}"
+                >
+                    <span class="action-card-category">
+                        {{ card.label }}
+                        {{ "%02d" | format(card.number) }}
+                    </span>
+
+                    <h3>{{ card.title }}</h3>
+
+                    <p>{{ card.description }}</p>
+
+                    <div class="action-card-footer">
+                        <span>Open {{ card.label }}</span>
+
+                        <span
+                            class="action-card-arrow"
+                            aria-hidden="true"
+                        >
+                            →
+                        </span>
+                    </div>
+                </a>
+            {% endfor %}
+
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "learn/reference/lesson.html" %}
+
+{% from "learn/reference/blocks.html" import render_blocks %}
+
+{% block lesson_content %}
+
+    <div class="curriculum-document">
+
+        {{ render_blocks(
+            selection.document.blocks,
+            format_text,
+            format_inline,
+            asset_url
+        ) }}
+
+    </div>
+
+{% endblock %}
+
+{% block lesson_scripts %}
+    <script
+        type="module"
+        src="{{ url('static', filename='js/learn.js') }}"
+    ></script>
+{% endblock %}

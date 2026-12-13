@@ -1,0 +1,1165 @@
+/* ==================================================
+   Structured curriculum lesson layout
+   ================================================== */
+
+.reference-lesson-page .learn-lesson-shell {
+    gap: 1rem;
+}
+
+.reference-lesson-page .learn-lesson-scroll {
+    padding: 0;
+    scrollbar-gutter: auto;
+}
+
+.reference-lesson-page .learn-sidebar-item {
+    min-height: 44px;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.88rem;
+}
+
+.reference-lesson-page .learn-sidebar-unit {
+    padding: 0.85rem;
+}
+
+.reference-lesson-page .learn-sidebar-title {
+    font-size: 1rem;
+}
+
+/* ==================================================
+   Lesson title banner
+   ================================================== */
+
+.curriculum-lesson-banner {
+    padding: clamp(1.75rem, 4vw, 3rem) 1.5rem;
+
+    background: var(--color-surface-inset);
+    border-bottom: 1px solid var(--color-border);
+
+    text-align: center;
+}
+
+.reference-lesson-page .curriculum-banner-course {
+    margin: 0 0 0.5rem;
+
+    color: var(--color-primary);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.reference-lesson-page .curriculum-banner-position {
+    margin: 0 0 0.75rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.curriculum-lesson-title {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   Instructional content
+   ================================================== */
+
+.curriculum-lesson-body {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 824px;
+    min-width: 0;
+
+    margin-inline: auto;
+
+    padding:
+        clamp(1.5rem, 4vw, 3rem)
+        clamp(1.25rem, 4vw, 2rem)
+        3rem;
+
+    overflow-wrap: anywhere;
+}
+
+.curriculum-section {
+    margin-block: 0 2.25rem;
+}
+
+.curriculum-section:last-child {
+    margin-bottom: 0;
+}
+
+.curriculum-section h2 {
+    margin: 0 0 1rem;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.curriculum-section h3 {
+    font-size: 1.25rem;
+    font-weight: 750;
+}
+
+.curriculum-section p {
+    line-height: 1.75;
+}
+
+.curriculum-section hr {
+    margin-block: 2rem;
+
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.curriculum-preview-notice {
+    padding: 0.85rem 1rem;
+
+    background: var(--color-surface-subtle);
+    border-left: 3px solid var(--color-primary);
+
+    color: var(--color-text-muted);
+}
+
+.curriculum-preview-blocks {
+    padding-inline-start: 1.5rem;
+}
+
+/* ==================================================
+   Responsive lesson layout
+   ================================================== */
+
+@media (min-width: 801px) and (min-height: 501px) {
+    .reference-lesson-page
+    .learn-lesson-shell:not([data-sidebar-collapsed="true"]) {
+        grid-template-columns:
+            clamp(230px, 23vw, 290px)
+            minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 800px), (max-height: 500px) {
+    .reference-lesson-page
+    .learn-lesson-shell[data-sidebar-collapsed="true"]
+    .learn-sidebar {
+        width: auto;
+
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        overflow: hidden;
+    }
+
+    .reference-lesson-page
+    .learn-lesson-shell[data-sidebar-collapsed="true"]
+    .learn-sidebar-header {
+        position: static;
+
+        padding: 0.8rem 1rem;
+
+        background: var(--brand-blue-darker);
+        color: var(--brand-white);
+    }
+
+    .reference-lesson-page
+    .learn-lesson-shell[data-sidebar-collapsed="true"]
+    .learn-sidebar-toggle {
+        width: 32px;
+        height: 32px;
+
+        background: rgb(255 255 255 / 12%);
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .curriculum-lesson-banner {
+        padding: 1.5rem 1rem;
+    }
+
+    .curriculum-lesson-body {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .curriculum-lesson-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* ==================================================
+   Structured content blocks
+   ================================================== */
+
+.curriculum-document {
+    min-width: 0;
+}
+
+.curriculum-block {
+    min-width: 0;
+    margin-block: 0 1.25rem;
+}
+
+.curriculum-block:last-child {
+    margin-bottom: 0;
+}
+
+/* Headings */
+
+.curriculum-block-heading h2 {
+    margin: 2.25rem 0 0.85rem;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.curriculum-block-heading h3 {
+    margin: 1.75rem 0 0.75rem;
+
+    font-size: 1.3rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.curriculum-block-heading h4 {
+    margin: 1.5rem 0 0.5rem;
+
+    font-size: 1.1rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.curriculum-document > .curriculum-block-heading:first-child
+:is(h2, h3, h4) {
+    margin-top: 0;
+}
+
+/* Instructional text */
+
+.curriculum-block-text p {
+    margin-block: 0 1rem;
+    line-height: 1.75;
+}
+
+.curriculum-block-text p:last-child {
+    margin-bottom: 0;
+}
+
+.curriculum-block-text strong {
+    font-weight: 750;
+}
+
+/* Lists */
+
+.curriculum-block-list ul,
+.curriculum-block-list ol {
+    margin-block: 0.75rem;
+
+    padding-inline-start: 1.75rem;
+}
+
+.curriculum-block-list li {
+    padding-inline-start: 0.15rem;
+    line-height: 1.7;
+}
+
+.curriculum-block-list li + li {
+    margin-top: 0.4rem;
+}
+
+/* Section dividers */
+
+.curriculum-block-divider hr {
+    margin-block: 2rem;
+
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Callouts */
+
+.curriculum-callout {
+    --callout-accent: var(--color-primary);
+
+    padding: 1rem 1.25rem;
+
+    background: var(--color-surface-subtle);
+
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--callout-accent);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-callout-note {
+    --callout-accent: var(--color-text-muted);
+}
+
+.curriculum-callout-tip {
+    --callout-accent: #268153;
+}
+
+.curriculum-callout-warning {
+    --callout-accent: #d19a24;
+}
+
+.curriculum-callout-important {
+    --callout-accent: #ca5555;
+}
+
+.curriculum-callout-label {
+    color: var(--color-text-muted);
+
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.reference-lesson-page .curriculum-callout-title {
+    margin-block: 0.4rem 0.5rem;
+
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.curriculum-callout-content p:first-child {
+    margin-top: 0.5rem;
+}
+
+.curriculum-callout-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Read-only source code */
+
+.curriculum-code {
+    overflow: hidden;
+
+    background: var(--color-surface-inset);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-code-label {
+    padding: 0.5rem 0.85rem;
+
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.reference-lesson-page .curriculum-code pre {
+    margin: 0;
+    padding: 1rem;
+
+    overflow-x: auto;
+
+    border: none;
+    border-radius: 0;
+
+    white-space: pre;
+    overflow-wrap: normal;
+
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.curriculum-code code {
+    font-family: monospace;
+}
+
+/* Temporary development placeholders */
+
+.curriculum-block-placeholder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+
+    color: var(--color-text-muted);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-small);
+
+    font-size: 0.85rem;
+}
+
+.curriculum-block-placeholder small {
+    font-size: 0.75rem;
+}
+
+/* ==================================================
+   Structured Python programming activities
+   ================================================== */
+
+.reference-lesson-page .curriculum-python {
+    margin-block: 1.5rem;
+
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+
+    background: var(--color-surface-subtle);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.reference-lesson-page .curriculum-python h3 {
+    margin-top: 0;
+
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.curriculum-python-instructions p:last-child {
+    margin-bottom: 1rem;
+}
+
+.reference-lesson-page .curriculum-python .learn-editor {
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-python .learn-editor-container {
+    background: var(--color-surface);
+}
+
+.curriculum-python .learn-editor-container .cm-editor {
+    min-height: 0;
+
+    font-size: 0.95rem;
+}
+
+.curriculum-python .learn-editor-container .cm-content,
+.curriculum-python .learn-editor-container .cm-gutter {
+    min-height: calc(
+        var(--learn-editor-min-lines, 5) * 1.6em + 8px
+    );
+}
+
+.curriculum-python .learn-editor-container .cm-scroller {
+    max-height: 70dvh;
+
+    line-height: 1.6;
+}
+
+.curriculum-python
+.learn-editor-container[data-line-numbers="false"]
+.cm-lineNumbers {
+    display: none;
+}
+
+.curriculum-python-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 0.65rem;
+    margin-block: 0.75rem 1rem;
+}
+
+.curriculum-python-actions .curriculum-reset-button {
+    background: var(--color-surface);
+    color: var(--color-primary);
+
+    border: 1px solid var(--color-border-strong);
+}
+
+.curriculum-python-actions
+.curriculum-reset-button:not(:disabled):hover {
+    background: var(--color-primary-subtle);
+}
+
+.reference-lesson-page .curriculum-output-label {
+    margin: 1rem 0 0.5rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.reference-lesson-page .curriculum-python .learn-output {
+    margin-top: 0;
+
+    background: var(--color-surface-inset);
+}
+
+/* ==================================================
+   Syntax-highlighted static code
+   ================================================== */
+
+.curriculum-code pre[hidden] {
+    display: none;
+}
+
+.curriculum-code-highlight {
+    min-width: 0;
+}
+
+.curriculum-code-highlight .cm-editor {
+    font-size: 0.9rem;
+}
+
+.curriculum-code-highlight .cm-scroller {
+    max-height: 60dvh;
+
+    overflow: auto;
+    line-height: 1.65;
+}
+
+.curriculum-code-highlight .cm-content {
+    padding-block: 0.75rem;
+}
+
+.curriculum-code-highlight .cm-line {
+    padding-inline: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .reference-lesson-page .curriculum-python {
+        padding: 0.85rem;
+    }
+
+    .curriculum-python-actions .button {
+        flex: 1 1 auto;
+    }
+}
+
+/* ==================================================
+   Configurable Python editor dimensions
+   ================================================== */
+
+.reference-lesson-page .learn-editor-container .cm-editor {
+    min-height: 0;
+}
+
+.reference-lesson-page .learn-editor-container .cm-scroller {
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.reference-lesson-page .learn-editor-container .cm-content {
+    line-height: 1.6;
+}
+
+.reference-lesson-page .learn-editor-container
+.cm-content[contenteditable="false"] {
+    cursor: default;
+}
+
+/* ==================================================
+   Curriculum images
+   ================================================== */
+
+.curriculum-image {
+    width: 100%;
+    min-width: 0;
+
+    margin: 1.5rem auto;
+}
+
+.curriculum-image-small {
+    max-width: 33.333%;
+}
+
+.curriculum-image-medium {
+    max-width: 66.667%;
+}
+
+.curriculum-image-full {
+    max-width: 100%;
+}
+
+.curriculum-image img {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    height: auto;
+
+    margin-inline: auto;
+
+    border-radius: var(--radius-small);
+}
+
+.curriculum-image figcaption,
+.curriculum-media figcaption {
+    margin-top: 0.75rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ==================================================
+   Video and audio
+   ================================================== */
+
+.curriculum-media {
+    width: 100%;
+    min-width: 0;
+
+    margin: 1.5rem auto;
+}
+
+.curriculum-media h3 {
+    margin: 0 0 0.85rem;
+}
+
+.curriculum-video video {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: 70vh;
+
+    background: #000;
+    border-radius: var(--radius-small);
+}
+
+.curriculum-audio audio {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ==================================================
+   Media transcripts
+   ================================================== */
+
+.curriculum-transcript {
+    margin-top: 0.85rem;
+    padding: 0.85rem 1rem;
+
+    background: var(--color-surface-subtle);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-transcript summary {
+    color: var(--color-primary);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.curriculum-transcript p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==================================================
+   Downloadable resources
+   ================================================== */
+
+.curriculum-download {
+    margin-block: 1.25rem;
+    padding: 1rem;
+
+    background: var(--color-surface-subtle);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-download-description p:first-child {
+    margin-top: 0;
+}
+
+.curriculum-download-button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.65rem;
+
+    max-width: 100%;
+
+    white-space: normal;
+    text-align: left;
+}
+
+/* ==================================================
+   Responsive media
+   ================================================== */
+
+@media (max-width: 600px) {
+    .curriculum-image-small,
+    .curriculum-image-medium {
+        max-width: 100%;
+    }
+
+    .curriculum-download-button {
+        width: 100%;
+    }
+}
+
+/* ==================================================
+   Curriculum tables
+   ================================================== */
+
+.curriculum-table-scroll {
+    max-width: 100%;
+    min-width: 0;
+
+    margin-block: 1.25rem;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-table-scroll:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.curriculum-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    color: var(--color-text);
+
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.curriculum-table caption {
+    padding: 0.85rem 1rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.875rem;
+    text-align: left;
+    caption-side: bottom;
+}
+
+.curriculum-table th,
+.curriculum-table td {
+    min-width: 6rem;
+
+    padding: 0.75rem 1rem;
+
+    border-bottom: 1px solid var(--color-border);
+
+    text-align: left;
+    vertical-align: top;
+}
+
+.curriculum-table th {
+    background: var(--color-surface-inset);
+
+    font-weight: 750;
+}
+
+.curriculum-table tbody tr:nth-child(even) {
+    background: var(--color-surface-subtle);
+}
+
+.curriculum-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.curriculum-table:has(caption) tbody tr:last-child td {
+    border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+    .curriculum-table {
+        font-size: 0.875rem;
+    }
+
+    .curriculum-table th,
+    .curriculum-table td {
+        padding: 0.65rem 0.75rem;
+    }
+}
+
+/* ==================================================
+   Shared curriculum activities
+   ================================================== */
+
+.curriculum-activity {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 1.5rem 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.reference-lesson-page .curriculum-activity h3 {
+    margin: 0 0 0.85rem;
+
+    font-size: 1.2rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.curriculum-activity-label {
+    margin-bottom: 0.5rem;
+
+    color: var(--color-primary);
+
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   Checklists and quiz choices
+   ================================================== */
+
+.curriculum-choices {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+}
+
+.curriculum-choice {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    align-items: start;
+
+    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+
+    min-width: 0;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-choice:hover {
+    border-color: var(--color-border-strong);
+}
+
+.curriculum-choice:has(input:checked) {
+    background: var(--color-primary-subtle);
+    border-color: var(--color-primary);
+}
+
+.curriculum-choice input {
+    position: relative;
+    z-index: 1;
+
+    width: 1.15rem;
+    height: 1.15rem;
+
+    margin: 0.2rem 0 0;
+
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.curriculum-choice:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.curriculum-choice-content {
+    min-width: 0;
+
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.curriculum-choice-content p {
+    margin: 0 0 0.5rem;
+}
+
+.curriculum-choice-content p:last-child {
+    margin-bottom: 0;
+}
+
+.curriculum-choice-hit {
+    position: absolute;
+    inset: 0;
+
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   Questions and student responses
+   ================================================== */
+
+.curriculum-question-prompt {
+    margin-bottom: 1rem;
+
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.65;
+}
+
+.curriculum-question-prompt p:first-child {
+    margin-top: 0;
+}
+
+.curriculum-question-prompt p:last-child {
+    margin-bottom: 0;
+}
+
+.curriculum-response {
+    box-sizing: border-box;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0.8rem 0.9rem;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+textarea.curriculum-response {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.curriculum-response::placeholder {
+    color: var(--color-text-muted);
+}
+
+.curriculum-response:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.curriculum-question-prompt:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   Quizzes
+   ================================================== */
+
+.reference-lesson-page .curriculum-selection-instructions {
+    margin: 0 0 0.85rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+
+/* ==================================================
+   Collapsible content
+   ================================================== */
+
+.curriculum-collapsible {
+    min-width: 0;
+
+    margin-block: 1.25rem;
+
+    background: var(--color-surface-subtle);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+.curriculum-collapsible > summary {
+    padding: 0.9rem 1.1rem;
+
+    color: var(--color-primary);
+
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.curriculum-collapsible > summary:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.curriculum-collapsible[open] > summary {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.curriculum-collapsible-content {
+    min-width: 0;
+
+    padding: 1.25rem;
+}
+
+
+/* ==================================================
+   Responsive column layouts
+   ================================================== */
+
+.curriculum-block-columns {
+    container-type: inline-size;
+}
+
+.curriculum-columns {
+    display: grid;
+
+    align-items: start;
+
+    gap: 1.25rem;
+
+    min-width: 0;
+    margin-block: 1.5rem;
+}
+
+.curriculum-columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.curriculum-columns-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.curriculum-column {
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+}
+
+.curriculum-column > .curriculum-block:first-child
+:is(h2, h3, h4) {
+    margin-top: 0;
+}
+
+.curriculum-column > .curriculum-block:first-child
+:is(.curriculum-activity, .curriculum-python, .curriculum-image) {
+    margin-top: 0;
+}
+
+.curriculum-column > .curriculum-block:last-child {
+    margin-bottom: 0;
+}
+
+@container (max-width: 36rem) {
+    .curriculum-columns-2,
+    .curriculum-columns-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ==================================================
+   Challenges
+   ================================================== */
+
+.curriculum-challenge {
+    border-inline-start: 4px solid var(--color-primary);
+}
+
+.curriculum-challenge-instructions p:first-child {
+    margin-top: 0;
+}
+
+.curriculum-challenge-instructions p:last-child {
+    margin-bottom: 0;
+}
+
+.curriculum-challenge-content {
+    min-width: 0;
+
+    margin-top: 1.25rem;
+}
+
+.curriculum-challenge-content
+> .curriculum-block:first-child
+> .curriculum-python {
+    margin-top: 0;
+}
+
+.curriculum-challenge-content
+> .curriculum-block:last-child
+> .curriculum-python {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   Responsive activity layouts
+   ================================================== */
+
+@media (max-width: 600px) {
+    .curriculum-activity {
+        padding: 1rem;
+    }
+
+    .curriculum-choice {
+        gap: 0.65rem;
+        padding: 0.7rem;
+    }
+
+    .curriculum-columns-2,
+    .curriculum-columns-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .curriculum-collapsible-content {
+        padding: 0.85rem;
+    }
+}

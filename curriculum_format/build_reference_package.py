@@ -227,6 +227,9 @@ def build_lessons(hierarchy):
         if lesson["id"] == reference["id"]:
             document = reference
 
+        elif lesson["id"] == "renderer-test-lab":
+            document = example("renderer-test-lab.json")
+
         else:
             document = {
                 "id": lesson["id"],
@@ -249,6 +252,56 @@ def build_lessons(hierarchy):
                 ],
             }
 
+        if lesson["id"] == "variables-and-values":
+            document["blocks"].extend([
+                {
+                    "id": "editor-configuration-test",
+                    "type": "heading",
+                    "level": 2,
+                    "content": "Editor Configuration Tests",
+                },
+                {
+                    "id": "editable-runnable",
+                    "type": "python",
+                    "title": "Editable and Runnable",
+                    "source": "print('Editable and runnable')",
+                    "editable": True,
+                    "runnable": True,
+                    "show_line_numbers": True,
+                    "min_lines": 5,
+                },
+                {
+                    "id": "readonly-runnable",
+                    "type": "python",
+                    "title": "Read-only and Runnable",
+                    "source": "print('Read-only demonstration')",
+                    "editable": False,
+                    "runnable": True,
+                    "show_line_numbers": True,
+                    "min_lines": 3,
+                },
+                {
+                    "id": "editable-not-runnable",
+                    "type": "python",
+                    "title": "Editable Without Execution",
+                    "source": "# Practice writing Python here.",
+                    "editable": True,
+                    "runnable": False,
+                    "show_line_numbers": False,
+                    "min_lines": 10,
+                },
+                {
+                    "id": "readonly-not-runnable",
+                    "type": "python",
+                    "title": "Read-only Without Execution",
+                    "source": "print('Read-only example')",
+                    "editable": False,
+                    "runnable": False,
+                    "show_line_numbers": False,
+                    "min_lines": 3,
+                },
+            ])
+
         lessons[path] = document
 
         print(f"Generated lesson: {path}")
@@ -264,6 +317,24 @@ def build_package(output, minimum_sdk_version):
     output.parent.mkdir(parents=True, exist_ok=True)
 
     hierarchy = example("hierarchy.json")
+
+    # Append a development-only renderer verification lesson.
+    python_unit = next(
+        unit
+        for course in hierarchy["courses"]
+        for unit in course["units"]
+        if unit["id"] == "python-fundamentals"
+    )
+
+    python_unit["lessons"].append({
+        "id": "renderer-test-lab",
+        "slug": "renderer-test-lab",
+        "title": "Renderer Test Lab",
+        "description": (
+            "Development tests for responsive layouts, "
+            "nested activities, editors, media, and themes."
+        ),
+    })
 
     hierarchy["id"] = "betabox-format-reference"
     hierarchy["title"] = "Betabox Curriculum Format Reference"

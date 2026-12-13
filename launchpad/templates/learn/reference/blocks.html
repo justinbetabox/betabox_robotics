@@ -1,0 +1,542 @@
+{% macro render_blocks(blocks, format_text, format_inline, asset_url=none) %}
+
+    {% for block in blocks %}
+
+        <div
+            class="curriculum-block curriculum-block-{{ block.type }}"
+            id="block-{{ block.id }}"
+            data-block-id="{{ block.id }}"
+            data-block-type="{{ block.type }}"
+        >
+
+            {% if block.type == "heading" %}
+
+                {% if block.level == 2 %}
+                    <h2>{{ block.content }}</h2>
+                {% elif block.level == 3 %}
+                    <h3>{{ block.content }}</h3>
+                {% elif block.level == 4 %}
+                    <h4>{{ block.content }}</h4>
+                {% endif %}
+
+            {% elif block.type == "text" %}
+
+                {{ format_text(block.content) }}
+
+            {% elif block.type == "list" %}
+
+                {% if block.ordered %}
+                    <ol>
+                        {% for item in block["items"] %}
+                            <li>{{ format_inline(item) }}</li>
+                        {% endfor %}
+                    </ol>
+                {% else %}
+                    <ul>
+                        {% for item in block["items"] %}
+                            <li>{{ format_inline(item) }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+            {% elif block.type == "divider" %}
+
+                <hr>
+
+            {% elif block.type == "callout" %}
+
+                <aside
+                    class="curriculum-callout curriculum-callout-{{ block.variant }}"
+                >
+                    <div class="curriculum-callout-label">
+                        {{ block.variant | capitalize }}
+                    </div>
+
+                    {% if block.title is defined %}
+                        <p class="curriculum-callout-title">
+                            {{ block.title }}
+                        </p>
+                    {% endif %}
+
+                    <div class="curriculum-callout-content">
+                        {{ format_text(block.content) }}
+                    </div>
+                </aside>
+
+            {% elif block.type == "python" %}
+
+                {% set editable = block.editable | default(true) %}
+                {% set runnable = block.runnable | default(true) %}
+                {% set line_numbers = block.show_line_numbers | default(true) %}
+                {% set min_lines = block.min_lines | default(5) %}
+
+                <div class="learn-activity curriculum-python">
+
+                    {% if block.title is defined %}
+                        <h3>{{ block.title }}</h3>
+                    {% endif %}
+
+                    {% if block.instructions is defined %}
+                        <div class="curriculum-python-instructions">
+                            {{ format_text(block.instructions) }}
+                        </div>
+                    {% endif %}
+
+                    <label for="editor-{{ block.id }}">
+                        Python
+                    </label>
+
+                    <textarea
+                        class="learn-editor"
+                        id="editor-{{ block.id }}"
+                        rows="{{ min_lines }}"
+                        data-curriculum-editor="true"
+                        data-runnable="{{ 'true' if runnable else 'false' }}"
+                        data-line-numbers="{{ 'true' if line_numbers else 'false' }}"
+                        spellcheck="false"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        {% if not editable %}readonly{% endif %}
+                    >
+{{ block.source }}</textarea>
+
+                    {% if runnable or editable %}
+                        <div class="curriculum-python-actions">
+
+                            {% if runnable %}
+                                <button
+                                    class="button"
+                                    type="button"
+                                    data-action="run"
+                                    disabled
+                                >
+                                    Run Code
+                                </button>
+                            {% endif %}
+
+                            {% if editable %}
+                                <button
+                                    class="button curriculum-reset-button"
+                                    type="button"
+                                    data-action="reset"
+                                    disabled
+                                >
+                                    Reset Code
+                                </button>
+                            {% endif %}
+
+                        </div>
+                    {% endif %}
+
+                    {% if runnable %}
+                        <p class="curriculum-output-label">
+                            Output
+                        </p>
+
+                        <pre
+                            class="learn-output"
+                            aria-live="polite"
+                        >Ready.</pre>
+                    {% endif %}
+
+                </div>
+
+            {% elif block.type == "code" %}
+
+                <div class="curriculum-code" data-language="{{ block.language }}">
+
+                    <div class="curriculum-code-label">
+                        {{ "Python" if block.language == "python" else "Text" }}
+                    </div>
+
+                    <pre><code>{{ block.source }}</code></pre>
+
+                </div>
+
+            {% elif block.type == "image" %}
+
+                <figure class="curriculum-image curriculum-image-{{ block.size | default('full') }}">
+
+                    <img
+                        src="{{ asset_url(block.asset_id) }}"
+                        alt="{{ block.alt }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    {% if block.caption is defined %}
+                        <figcaption>
+                            {{ format_inline(block.caption) }}
+                        </figcaption>
+                    {% endif %}
+
+                </figure>
+
+            {% elif block.type == "video" %}
+
+                <figure class="curriculum-media curriculum-video">
+
+                    {% if block.title is defined %}
+                        <h3>{{ block.title }}</h3>
+                    {% endif %}
+
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        aria-label="{{ block.title | default('Lesson video') }}"
+                        src="{{ asset_url(block.asset_id) }}"
+                        {% if block.poster_asset_id is defined %}
+                            poster="{{ asset_url(block.poster_asset_id) }}"
+                        {% endif %}
+                    >
+                        {% if block.captions_asset_id is defined %}
+                            <track
+                                kind="captions"
+                                label="Captions"
+                                src="{{ asset_url(block.captions_asset_id) }}"
+                            >
+                        {% endif %}
+
+                        Your browser does not support video playback.
+                    </video>
+
+                    {% if block.caption is defined %}
+                        <figcaption>
+                            {{ format_inline(block.caption) }}
+                        </figcaption>
+                    {% endif %}
+
+                    {% if block.transcript is defined %}
+                        <details class="curriculum-transcript">
+                            <summary>View transcript</summary>
+
+                            {{ format_text(block.transcript) }}
+                        </details>
+                    {% endif %}
+
+                </figure>
+
+            {% elif block.type == "audio" %}
+
+                <figure class="curriculum-media curriculum-audio">
+
+                    {% if block.title is defined %}
+                        <h3>{{ block.title }}</h3>
+                    {% endif %}
+
+                    <audio
+                        controls
+                        preload="none"
+                        aria-label="{{ block.title | default('Lesson audio') }}"
+                        src="{{ asset_url(block.asset_id) }}"
+                    >
+                        Your browser does not support audio playback.
+                    </audio>
+
+                    {% if block.caption is defined %}
+                        <figcaption>
+                            {{ format_inline(block.caption) }}
+                        </figcaption>
+                    {% endif %}
+
+                    {% if block.transcript is defined %}
+                        <details class="curriculum-transcript">
+                            <summary>View transcript</summary>
+
+                            {{ format_text(block.transcript) }}
+                        </details>
+                    {% endif %}
+
+                </figure>
+
+            {% elif block.type == "download" %}
+
+                <div class="curriculum-download">
+
+                    {% if block.description is defined %}
+                        <div class="curriculum-download-description">
+                            {{ format_text(block.description) }}
+                        </div>
+                    {% endif %}
+
+                    <a
+                        class="button curriculum-download-button"
+                        href="{{ asset_url(block.asset_id) }}"
+                        download
+                    >
+                        <span aria-hidden="true">↓</span>
+                        {{ block.label }}
+                    </a>
+
+                </div>
+
+            {% elif block.type == "table" %}
+
+                <div
+                    class="curriculum-table-scroll"
+                    role="region"
+                    aria-label="Lesson table"
+                    tabindex="0"
+                >
+                    <table class="curriculum-table">
+
+                        {% if block.caption is defined %}
+                            <caption>
+                                {{ format_inline(block.caption) }}
+                            </caption>
+                        {% endif %}
+
+                        <thead>
+                            <tr>
+                                {% for header in block.headers %}
+                                    <th scope="col">
+                                        {{ format_inline(header) }}
+                                    </th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for row in block.rows %}
+                                <tr>
+                                    {% for cell in row %}
+                                        <td>{{ format_inline(cell) }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% elif block.type == "checklist" %}
+
+                <fieldset
+                    class="curriculum-activity curriculum-checklist"
+                    aria-label="{{ block.title | default('Checklist') }}"
+                >
+                    {% if block.title is defined %}
+                        <h3>{{ block.title }}</h3>
+                    {% endif %}
+
+                    <div class="curriculum-choices">
+                        {% for item in block["items"] %}
+                            {% set input_id = "check-" ~ block.id ~ "-" ~ loop.index %}
+
+                            <div class="curriculum-choice">
+                                <input
+                                    type="checkbox"
+                                    id="{{ input_id }}"
+                                    data-item-id="{{ item.id }}"
+                                    aria-labelledby="{{ input_id }}-label"
+                                    autocomplete="off"
+                                >
+
+                                <div
+                                    class="curriculum-choice-content"
+                                    id="{{ input_id }}-label"
+                                >
+                                    {{ format_text(item.content) }}
+                                </div>
+
+                                <label
+                                    class="curriculum-choice-hit"
+                                    for="{{ input_id }}"
+                                    aria-hidden="true"
+                                ></label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+            {% elif block.type == "question" %}
+
+                {% set response = block.response | default("long") %}
+
+                <div class="curriculum-activity curriculum-question">
+
+                    <div
+                        class="curriculum-activity-label"
+                        aria-hidden="true"
+                    >
+                        Question
+                    </div>
+
+                    <div
+                        class="curriculum-question-prompt"
+                        id="question-prompt-{{ block.id }}"
+                    >
+                        {{ format_text(block.prompt) }}
+                    </div>
+
+                    {% if response == "short" %}
+
+                        <input
+                            class="curriculum-response"
+                            type="text"
+                            id="response-{{ block.id }}"
+                            aria-labelledby="question-prompt-{{ block.id }}"
+                            placeholder="Write your response..."
+                            autocomplete="off"
+                        >
+
+                    {% elif response == "long" %}
+
+                        <textarea
+                            class="curriculum-response"
+                            id="response-{{ block.id }}"
+                            aria-labelledby="question-prompt-{{ block.id }}"
+                            placeholder="Write your response..."
+                            autocomplete="off"
+                            rows="4"
+                        ></textarea>
+
+                    {% endif %}
+
+                </div>
+
+            {% elif block.type == "quiz" %}
+
+                {% set selection = block.selection | default("single") %}
+
+                <fieldset
+                    class="curriculum-activity curriculum-quiz"
+                    data-selection="{{ selection }}"
+                    aria-labelledby="quiz-prompt-{{ block.id }}"
+                >
+                    <div
+                        class="curriculum-activity-label"
+                        aria-hidden="true"
+                    >
+                        Quiz
+                    </div>
+
+                    <div
+                        class="curriculum-question-prompt"
+                        id="quiz-prompt-{{ block.id }}"
+                    >
+                        {{ format_text(block.prompt) }}
+                    </div>
+
+                    <p class="curriculum-selection-instructions">
+                        {% if selection == "multiple" %}
+                            Select all that apply.
+                        {% else %}
+                            Select one answer.
+                        {% endif %}
+                    </p>
+
+                    <div class="curriculum-choices">
+                        {% for choice in block.choices %}
+
+                            {% set input_id = "choice-" ~ block.id ~ "-" ~ loop.index %}
+
+                            <div class="curriculum-choice">
+                                <input
+                                    type="{{ 'checkbox' if selection == 'multiple' else 'radio' }}"
+                                    id="{{ input_id }}"
+                                    name="quiz-{{ block.id }}"
+                                    value="{{ choice.id }}"
+                                    data-choice-id="{{ choice.id }}"
+                                    aria-labelledby="{{ input_id }}-label"
+                                    autocomplete="off"
+                                >
+
+                                <div
+                                    class="curriculum-choice-content"
+                                    id="{{ input_id }}-label"
+                                >
+                                    {{ format_text(choice.content) }}
+                                </div>
+
+                                <label
+                                    class="curriculum-choice-hit"
+                                    for="{{ input_id }}"
+                                    aria-hidden="true"
+                                ></label>
+                            </div>
+
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+            {% elif block.type == "collapsible" %}
+
+                <details
+                    class="curriculum-collapsible"
+                    {% if block.initially_open | default(false) %}open{% endif %}
+                >
+                    <summary>{{ block.title }}</summary>
+
+                    <div class="curriculum-collapsible-content">
+                        {{ render_blocks(
+                            block.blocks,
+                            format_text,
+                            format_inline,
+                            asset_url
+                        ) }}
+                    </div>
+                </details>
+
+            {% elif block.type == "columns" %}
+
+                <div
+                    class="curriculum-columns curriculum-columns-{{ block.columns | length }}"
+                >
+                    {% for column in block.columns %}
+                        <div class="curriculum-column">
+                            {{ render_blocks(
+                                column.blocks,
+                                format_text,
+                                format_inline,
+                                asset_url
+                            ) }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+            {% elif block.type == "challenge" %}
+
+                <section
+                    class="curriculum-activity curriculum-challenge"
+                    aria-labelledby="challenge-title-{{ block.id }}"
+                >
+                    <div class="curriculum-activity-label">
+                        Challenge
+                    </div>
+
+                    <h3 id="challenge-title-{{ block.id }}">
+                        {{ block.title }}
+                    </h3>
+
+                    <div class="curriculum-challenge-instructions">
+                        {{ format_text(block.instructions) }}
+                    </div>
+
+                    {% if block.blocks is defined and block.blocks %}
+                        <div class="curriculum-challenge-content">
+                            {{ render_blocks(
+                                block.blocks,
+                                format_text,
+                                format_inline,
+                                asset_url
+                            ) }}
+                        </div>
+                    {% endif %}
+                </section>
+
+            {% else %}
+
+                <div class="curriculum-block-placeholder">
+                    <span>{{ block.type | capitalize }} block</span>
+                    <small>Rendering support pending.</small>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% endmacro %}

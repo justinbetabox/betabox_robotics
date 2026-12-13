@@ -3,6 +3,7 @@ import {
     basicSetup,
     python,
     Compartment,
+    EditorState,
     oneDark,
 } from "../vendor/codemirror/codemirror.bundle.js";
 
@@ -101,11 +102,43 @@ function initializeEditor(textarea) {
 
     textarea.after(container);
 
+    const readOnly = textarea.readOnly;
+
+    const showLineNumbers =
+        textarea.dataset.lineNumbers !== "false";
+
+    const configuredRows = Number(textarea.rows);
+
+    const minimumLines = Math.max(
+        3,
+        Math.min(
+            40,
+            Number.isFinite(configuredRows)
+                ? configuredRows
+                : 5,
+        ),
+    );
+
+    const displayTheme = EditorView.theme({
+        ".cm-content": {
+            minHeight: `${minimumLines * 1.6 + 0.5}em`,
+        },
+        ".cm-gutters": {
+            minHeight: `${minimumLines * 1.6 + 0.5}em`,
+        },
+        ".cm-lineNumbers": {
+            display: showLineNumbers ? "" : "none",
+        },
+    });
+
     const editor = new EditorView({
         doc: textarea.value,
         extensions: [
             basicSetup,
             python(),
+            EditorState.readOnly.of(readOnly),
+            EditorView.editable.of(!readOnly),
+            displayTheme,
             themeCompartment.of(editorTheme(activeTheme())),
             EditorView.updateListener.of((update) => {
                 if (update.docChanged) {
@@ -116,22 +149,72 @@ function initializeEditor(textarea) {
         parent: container,
     });
 
+    // Preserve the original source independently of student edits.
+    const originalSource = editor.state.doc.toString();
+
     textarea.hidden = true;
 
     const activity = textarea.closest(".learn-activity");
 
     if (activity) {
-        const button = activity.querySelector("button");
+        const isCurriculumEditor =
+            textarea.dataset.curriculumEditor === "true";
+
+        const runButton = isCurriculumEditor
+            ? activity.querySelector('[data-action="run"]')
+            : activity.querySelector("button");
+
+        const resetButton = activity.querySelector(
+            '[data-action="reset"]'
+        );
+
         const output = activity.querySelector(".learn-output");
 
-        if (button && output) {
-            output.textContent = "Ready.";
+        const runnable =
+            textarea.dataset.runnable !== "false";
 
-            button.addEventListener("click", () => {
-                runPython(editor, button, output);
+        if (output) {
+            output.textContent = "Ready.";
+        }
+
+        if (runButton && output && runnable) {
+            runButton.addEventListener("click", async () => {
+                if (resetButton) {
+                    resetButton.disabled = true;
+                }
+
+                try {
+                    await runPython(editor, runButton, output);
+                } finally {
+                    if (resetButton) {
+                        resetButton.disabled = textarea.readOnly;
+                    }
+                }
             });
 
-            button.disabled = false;
+            runButton.disabled = false;
+        }
+
+        if (resetButton && !textarea.readOnly) {
+            resetButton.addEventListener("click", () => {
+                editor.dispatch({
+                    changes: {
+                        from: 0,
+                        to: editor.state.doc.length,
+                        insert: originalSource,
+                    },
+                });
+
+                textarea.value = originalSource;
+
+                if (output) {
+                    output.textContent = "Ready.";
+                }
+
+                editor.focus();
+            });
+
+            resetButton.disabled = false;
         }
     }
 

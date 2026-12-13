@@ -1,0 +1,190 @@
+{% extends "interior.html" %}
+
+{% block body_class %}
+    interior-body learn-page learn-lesson-page reference-lesson-page
+{% endblock %}
+
+{% block interior_styles %}
+    <link
+        rel="stylesheet"
+        href="{{ url('static', filename='css/learn.css') }}"
+    >
+    <link
+        rel="stylesheet"
+        href="{{ url('static', filename='css/curriculum.css') }}"
+    >
+{% endblock %}
+
+{% block page_content %}
+<div class="learn-lesson-shell" id="learn-lesson-shell">
+
+    <aside class="learn-sidebar">
+
+        <div class="learn-sidebar-header">
+            <h2 class="learn-sidebar-title">
+                Instruction Set
+            </h2>
+
+            <button
+                id="learn-sidebar-toggle"
+                class="learn-sidebar-toggle"
+                type="button"
+                aria-label="Collapse lesson navigation"
+                aria-controls="learn-sidebar-body"
+                aria-expanded="true"
+                title="Collapse lesson navigation"
+            >
+                <span aria-hidden="true">‹</span>
+            </button>
+        </div>
+
+        <div
+            class="learn-sidebar-body"
+            id="learn-sidebar-body"
+        >
+            <div class="learn-sidebar-unit">
+                Unit {{ selection.unit_number }}
+                · {{ selection.unit.title }}
+            </div>
+
+            <nav
+                class="learn-sidebar-nav"
+                aria-label="Lesson navigation"
+            >
+                {% for item in selection.unit.lessons %}
+                    {% set is_active = item.id == selection.lesson.id %}
+
+                    <a
+                        class="learn-sidebar-item {{ 'is-active' if is_active else '' }}"
+                        href="{{ url('reference-lesson-page', course=selection.course.slug, unit=selection.unit.slug, lesson=item.slug) }}"
+                        {% if is_active %}
+                            aria-current="page"
+                        {% endif %}
+                    >
+                        <span class="learn-sidebar-number">
+                            {{ "%02d" | format(loop.index) }}
+                        </span>
+
+                        <span class="learn-sidebar-label">
+                            {{ item.title }}
+                        </span>
+
+                        {% if is_active %}
+                            <span
+                                class="learn-sidebar-arrow"
+                                aria-hidden="true"
+                            >
+                                →
+                            </span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </nav>
+
+            <div class="learn-sidebar-footer">
+                <a href="{{ unit_url }}">
+                    ← Unit Overview
+                </a>
+            </div>
+        </div>
+
+    </aside>
+
+    <article class="learn-lesson-content">
+
+        <div
+            class="learn-lesson-scroll"
+            role="region"
+            aria-label="Lesson content"
+            tabindex="0"
+        >
+
+            <header class="curriculum-lesson-banner">
+
+                <p class="curriculum-banner-course">
+                    {{ selection.course.title }}
+                </p>
+
+                <p class="curriculum-banner-position">
+                    Unit {{ selection.unit_number }}
+                    · Lesson {{ selection.lesson_number }}
+                </p>
+
+                <h2 class="curriculum-lesson-title">
+                    {{ selection.lesson.title }}
+                </h2>
+
+            </header>
+
+            <div class="curriculum-lesson-body">
+
+                {% block lesson_content %}
+                {% endblock %}
+
+            </div>
+
+        </div>
+
+        <footer class="learn-lesson-navigation">
+
+            {% if previous_url %}
+                <a
+                    class="button"
+                    href="{{ previous_url }}"
+                >
+                    ← Previous Lesson
+                </a>
+            {% else %}
+                <span
+                    class="learn-navigation-disabled"
+                    aria-disabled="true"
+                >
+                    ← Previous Lesson
+                </span>
+            {% endif %}
+
+            <div class="learn-navigation-center">
+
+                <span class="learn-lesson-position">
+                    Lesson {{ selection.lesson_number }}
+                    of {{ selection.unit.lessons | length }}
+                </span>
+
+                <a href="{{ unit_url }}">
+                    Unit Overview
+                </a>
+
+            </div>
+
+            {% if next_url %}
+                <a
+                    class="button"
+                    href="{{ next_url }}"
+                >
+                    Next Lesson →
+                </a>
+            {% else %}
+                <span
+                    class="learn-navigation-disabled"
+                    aria-disabled="true"
+                >
+                    Next Lesson →
+                </span>
+            {% endif %}
+
+        </footer>
+
+    </article>
+
+</div>
+{% endblock %}
+
+{% block interior_scripts %}
+    <script
+        type="module"
+        src="{{ url('static', filename='js/lesson-layout.js') }}"
+    ></script>
+
+    {% block lesson_scripts %}
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,543 @@
+{
+  "id": "renderer-test-lab",
+  "blocks": [
+    {
+      "id": "lab-notice",
+      "type": "callout",
+      "variant": "important",
+      "title": "Development Test Lab",
+      "content": "This lesson tests the curriculum renderer. It is not intended for classroom use. The included Python programs do not move or control the robot."
+    },
+    {
+      "id": "table-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "1. Wide Tables"
+    },
+    {
+      "id": "table-instructions",
+      "type": "text",
+      "content": "The following table should scroll horizontally without expanding the entire lesson page."
+    },
+    {
+      "id": "wide-table",
+      "type": "table",
+      "headers": [
+        "Column 1",
+        "Column 2",
+        "Column 3",
+        "Column 4",
+        "Column 5",
+        "Column 6",
+        "Column 7",
+        "Column 8",
+        "Column 9",
+        "Column 10",
+        "Column 11",
+        "Column 12"
+      ],
+      "rows": [
+        [
+          "Row 1, Cell 1",
+          "Row 1, Cell 2",
+          "Row 1, Cell 3",
+          "Row 1, Cell 4",
+          "Row 1, Cell 5",
+          "Row 1, Cell 6",
+          "Row 1, Cell 7",
+          "Row 1, Cell 8",
+          "Row 1, Cell 9",
+          "Row 1, Cell 10",
+          "Row 1, Cell 11",
+          "Row 1, Cell 12"
+        ],
+        [
+          "Row 2, Cell 1",
+          "Row 2, Cell 2",
+          "Row 2, Cell 3",
+          "Row 2, Cell 4",
+          "Row 2, Cell 5",
+          "Row 2, Cell 6",
+          "Row 2, Cell 7",
+          "Row 2, Cell 8",
+          "Row 2, Cell 9",
+          "Row 2, Cell 10",
+          "Row 2, Cell 11",
+          "Row 2, Cell 12"
+        ],
+        [
+          "Row 3, Cell 1",
+          "Row 3, Cell 2",
+          "Row 3, Cell 3",
+          "Row 3, Cell 4",
+          "Row 3, Cell 5",
+          "Row 3, Cell 6",
+          "Row 3, Cell 7",
+          "Row 3, Cell 8",
+          "Row 3, Cell 9",
+          "Row 3, Cell 10",
+          "Row 3, Cell 11",
+          "Row 3, Cell 12"
+        ],
+        [
+          "Row 4, Cell 1",
+          "Row 4, Cell 2",
+          "Row 4, Cell 3",
+          "Row 4, Cell 4",
+          "Row 4, Cell 5",
+          "Row 4, Cell 6",
+          "Row 4, Cell 7",
+          "Row 4, Cell 8",
+          "Row 4, Cell 9",
+          "Row 4, Cell 10",
+          "Row 4, Cell 11",
+          "Row 4, Cell 12"
+        ]
+      ],
+      "caption": "**Wide table:** 12 columns and four rows."
+    },
+    {
+      "id": "divider-1",
+      "type": "divider"
+    },
+    {
+      "id": "columns-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "2. Responsive Columns"
+    },
+    {
+      "id": "two-column-test",
+      "type": "columns",
+      "columns": [
+        {
+          "blocks": [
+            {
+              "id": "left-heading",
+              "type": "heading",
+              "level": 3,
+              "content": "Left Column"
+            },
+            {
+              "id": "left-text",
+              "type": "text",
+              "content": "This is the first column."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "id": "right-heading",
+              "type": "heading",
+              "level": 3,
+              "content": "Right Column"
+            },
+            {
+              "id": "right-text",
+              "type": "text",
+              "content": "This is the second column."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-column-test",
+      "type": "columns",
+      "columns": [
+        {
+          "blocks": [
+            {
+              "id": "column-a-heading",
+              "type": "heading",
+              "level": 3,
+              "content": "Column A"
+            },
+            {
+              "id": "column-a-text",
+              "type": "text",
+              "content": "First column."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "id": "column-b-heading",
+              "type": "heading",
+              "level": 3,
+              "content": "Column B"
+            },
+            {
+              "id": "column-b-text",
+              "type": "text",
+              "content": "Second column."
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "id": "column-c-heading",
+              "type": "heading",
+              "level": 3,
+              "content": "Column C"
+            },
+            {
+              "id": "column-c-text",
+              "type": "text",
+              "content": "Third column."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "divider-2",
+      "type": "divider"
+    },
+    {
+      "id": "editors-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "3. Independent Python Editors"
+    },
+    {
+      "id": "editors-instructions",
+      "type": "text",
+      "content": "Change and run both editors. Resetting one must not change the other."
+    },
+    {
+      "id": "editor-a",
+      "type": "python",
+      "title": "Editor A",
+      "source": "print('Output from editor A')",
+      "min_lines": 3
+    },
+    {
+      "id": "editor-b",
+      "type": "python",
+      "title": "Editor B",
+      "source": "print('Output from editor B')",
+      "min_lines": 8,
+      "show_line_numbers": false
+    },
+    {
+      "id": "divider-3",
+      "type": "divider"
+    },
+    {
+      "id": "nested-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "4. Nested Programming Activities"
+    },
+    {
+      "id": "nested-challenge",
+      "type": "challenge",
+      "title": "Three-Level Nested Challenge",
+      "instructions": "Expand the section below, then run both nested Python programs independently.",
+      "blocks": [
+        {
+          "id": "closed-editor-section",
+          "type": "collapsible",
+          "title": "Reveal Python Editors",
+          "initially_open": false,
+          "blocks": [
+            {
+              "id": "nested-editor-columns",
+              "type": "columns",
+              "columns": [
+                {
+                  "blocks": [
+                    {
+                      "id": "nested-editor-a",
+                      "type": "python",
+                      "title": "Nested Editor A",
+                      "source": "print('Nested A')",
+                      "min_lines": 3
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "nested-editor-b",
+                      "type": "python",
+                      "title": "Nested Editor B",
+                      "source": "print('Nested B')",
+                      "min_lines": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-section",
+      "type": "collapsible",
+      "title": "Initially Open Section",
+      "initially_open": true,
+      "blocks": [
+        {
+          "id": "open-section-text",
+          "type": "text",
+          "content": "This content should be visible immediately."
+        }
+      ]
+    },
+    {
+      "id": "divider-4",
+      "type": "divider"
+    },
+    {
+      "id": "quiz-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "5. Independent Quiz Groups"
+    },
+    {
+      "id": "quiz-a",
+      "type": "quiz",
+      "prompt": "Select one option in Quiz A.",
+      "choices": [
+        {
+          "id": "a",
+          "content": "Option A"
+        },
+        {
+          "id": "b",
+          "content": "Option B"
+        },
+        {
+          "id": "c",
+          "content": "Option C"
+        }
+      ]
+    },
+    {
+      "id": "quiz-b",
+      "type": "quiz",
+      "prompt": "Select one option in Quiz B.",
+      "selection": "single",
+      "choices": [
+        {
+          "id": "a",
+          "content": "Option A"
+        },
+        {
+          "id": "b",
+          "content": "Option B"
+        },
+        {
+          "id": "c",
+          "content": "Option C"
+        }
+      ]
+    },
+    {
+      "id": "quiz-multiple",
+      "type": "quiz",
+      "prompt": "Select multiple options.",
+      "selection": "multiple",
+      "choices": [
+        {
+          "id": "a",
+          "content": "**Bold choice**"
+        },
+        {
+          "id": "b",
+          "content": "*Italic choice*"
+        },
+        {
+          "id": "c",
+          "content": "`Python code`"
+        }
+      ]
+    },
+    {
+      "id": "divider-5",
+      "type": "divider"
+    },
+    {
+      "id": "questions-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "6. Question Response Modes"
+    },
+    {
+      "id": "question-none",
+      "type": "question",
+      "prompt": "Discuss this question with a partner.",
+      "response": "none"
+    },
+    {
+      "id": "question-short",
+      "type": "question",
+      "prompt": "Enter a short response.",
+      "response": "short"
+    },
+    {
+      "id": "question-long",
+      "type": "question",
+      "prompt": "Enter a multiline response.",
+      "response": "long"
+    },
+    {
+      "id": "question-default",
+      "type": "question",
+      "prompt": "This question uses the default response mode."
+    },
+    {
+      "id": "divider-6",
+      "type": "divider"
+    },
+    {
+      "id": "checklist-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "7. Checklist Activities"
+    },
+    {
+      "id": "test-checklist",
+      "type": "checklist",
+      "title": "Renderer Verification",
+      "items": [
+        {
+          "id": "one",
+          "content": "Toggle the **first** item."
+        },
+        {
+          "id": "two",
+          "content": "Toggle the *second* item."
+        },
+        {
+          "id": "three",
+          "content": "Test an item containing `code`."
+        },
+        {
+          "id": "four",
+          "content": "This deliberately long checklist item should wrap onto multiple lines without changing the width of the lesson."
+        }
+      ]
+    },
+    {
+      "id": "divider-7",
+      "type": "divider"
+    },
+    {
+      "id": "media-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "8. Nested Media and Layouts"
+    },
+    {
+      "id": "nested-media-columns",
+      "type": "columns",
+      "columns": [
+        {
+          "blocks": [
+            {
+              "id": "inner-media-columns",
+              "type": "columns",
+              "columns": [
+                {
+                  "blocks": [
+                    {
+                      "id": "nested-image-a",
+                      "type": "image",
+                      "asset_id": "car-top-view",
+                      "alt": "Synthetic test pattern.",
+                      "size": "full"
+                    }
+                  ]
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "nested-image-b",
+                      "type": "image",
+                      "asset_id": "ultrasonic-sensor",
+                      "alt": "Synthetic test pattern.",
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "id": "nested-video",
+              "type": "video",
+              "asset_id": "driving-demonstration",
+              "poster_asset_id": "car-top-view",
+              "captions_asset_id": "driving-captions",
+              "title": "Nested Video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-audio-section",
+      "type": "collapsible",
+      "title": "Audio and Download Resources",
+      "blocks": [
+        {
+          "id": "nested-audio",
+          "type": "audio",
+          "asset_id": "robot-greeting",
+          "title": "Nested Audio"
+        },
+        {
+          "id": "nested-download",
+          "type": "download",
+          "asset_id": "driving-starter-code",
+          "label": "Download Python Example"
+        }
+      ]
+    },
+    {
+      "id": "divider-8",
+      "type": "divider"
+    },
+    {
+      "id": "overflow-heading",
+      "type": "heading",
+      "level": 2,
+      "content": "9. Content Overflow"
+    },
+    {
+      "id": "long-text",
+      "type": "text",
+      "content": "The following unbroken text should wrap: VeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenTextVeryLongUnbrokenText"
+    },
+    {
+      "id": "long-static-code",
+      "type": "code",
+      "language": "python",
+      "source": "message = '01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789'"
+    },
+    {
+      "id": "long-editor",
+      "type": "python",
+      "title": "Long Python Source Line",
+      "source": "message = '01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789'\nprint(message)",
+      "min_lines": 3
+    },
+    {
+      "id": "lab-complete",
+      "type": "callout",
+      "variant": "tip",
+      "title": "End of Test Lab",
+      "content": "Repeat these tests in light and dark mode and with the lesson sidebar expanded and collapsed."
+    }
+  ]
+}
